@@ -1,8 +1,6 @@
 name: Falcon World Bidirectional R/W Bridge
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
