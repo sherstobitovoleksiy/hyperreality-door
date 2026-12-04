@@ -40,6 +40,17 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute
 </div>
 <div class="card"><h2>Вход владельца</h2><div id="auth-state" class="note">Проверяю...</div></div>
 <div class="card">
+<h2>Запасной ключ: код на почту</h2>
+<p class="note">Google, Apple и почта — ключи в одну и ту же парадную. Если Google недоступен, система узнает тебя по одноразовому коду на твою почту владельца.</p>
+<input id="otp-email" type="email" placeholder="твоя почта владельца" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--platinum);font-size:15px" />
+<div style="display:flex;gap:8px;margin-top:8px">
+<button id="otp-send" style="flex:1;padding:12px;border:none;border-radius:10px;background:var(--gold);color:#070709;font-weight:700;cursor:pointer">Прислать код</button>
+<input id="otp-code" type="text" placeholder="код" style="width:110px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--platinum);font-size:15px;text-align:center" />
+<button id="otp-verify" style="padding:12px 16px;border:none;border-radius:10px;background:var(--gold);color:#070709;font-weight:700;cursor:pointer">Войти</button>
+</div>
+<div id="otp-state" class="note"></div>
+</div>
+<div class="card">
 <h2>Статус подключений (живой)</h2>
 <div id="status-rows" class="note">Проверяю...</div>
 <p class="note">Обновление каждые 15 секунд. Прямая ссылка на это окно:</p>
@@ -97,6 +108,30 @@ async function loadStatus(){
   setStatus(html||'<div class="note">Нет данных о подключениях.</div>');
  }catch(e){setStatus('<div class="note err">Брокер недоступен: '+esc(e.message)+"</div>")}
 }
+var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Z21panV3cm50b3F1b3h5d2FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDU4ODYsImV4cCI6MjA5ODA4MTg4Nn0.6gjzFgJAPKhMjbNrPa0QE2v74PW4gDWBbXbXqHiB5eY";
+document.getElementById("otp-send").addEventListener("click", async function(){
+ var em=document.getElementById("otp-email").value.trim();
+ if(!em){document.getElementById("otp-state").className="note warn";document.getElementById("otp-state").textContent="Введи почту.";return}
+ document.getElementById("otp-state").className="note warn";document.getElementById("otp-state").textContent="Отправляю код...";
+ try{
+  var r=await fetch(SUPA+"/auth/v1/otp",{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON},body:JSON.stringify({email:em,create_user:true})});
+  if(r.ok){document.getElementById("otp-state").className="note ok";document.getElementById("otp-state").textContent="Код отправлен. Проверь почту (и папку Спам)."}else{var j=await r.json().catch(function(){return{}});document.getElementById("otp-state").className="note err";document.getElementById("otp-state").textContent="Ошибка: "+(j.msg||j.message||r.status)}
+ }catch(e){document.getElementById("otp-state").className="note err";document.getElementById("otp-state").textContent="Сеть: "+e.message}
+});
+document.getElementById("otp-verify").addEventListener("click", async function(){
+ var em=document.getElementById("otp-email").value.trim();
+ var cd=document.getElementById("otp-code").value.trim();
+ if(!em||!cd){document.getElementById("otp-state").className="note warn";document.getElementById("otp-state").textContent="Почта и код.";return}
+ try{
+  var r=await fetch(SUPA+"/auth/v1/verify",{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON},body:JSON.stringify({type:"email",email:em,token:cd})});
+  var j=await r.json().catch(function(){return{}});
+  if(r.ok&&j.access_token){
+   document.getElementById("otp-state").className="note ok";
+   document.getElementById("otp-state").textContent="Владелец подтверждён по почте. Личность узнана: "+em;
+   loadStatus();
+  }else{document.getElementById("otp-state").className="note err";document.getElementById("otp-state").textContent="Не вышло: "+(j.msg||j.message||r.status)}
+ }catch(e){document.getElementById("otp-state").className="note err";document.getElementById("otp-state").textContent="Сеть: "+e.message}
+});
 checkAuth();loadStatus();setInterval(loadStatus,15000);
 </script>
 </body>
