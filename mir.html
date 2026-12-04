@@ -17,9 +17,10 @@ h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute
 #feed{min-height:40vh;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
 .msg{padding:10px 12px;border-radius:10px;background:#151720;border-left:3px solid var(--border);line-height:1.45;font-size:14px;white-space:pre-wrap}
 .msg.owner{border-left-color:var(--gold)}
-.msg.sol{border-left-color:#e07a3f}
+.msg.sol,.msg.jimmy_auditor3{border-left-color:#e07a3f}
 .msg.jimmy{border-left-color:#6ea8fe}
-.msg.gpt{border-left-color:#d8dee9}
+.msg.jimmy_auditor{border-left-color:#b48ce0}
+.msg.speaking{box-shadow:0 0 0 1px var(--gold)}
 .meta{font-size:10px;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em}
 form{display:flex;gap:8px;margin-top:10px}
 textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:15px;resize:none;height:54px;font-family:inherit}
@@ -31,8 +32,15 @@ textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--
 #voice{display:flex;gap:8px;margin-top:10px}
 #voice .btn{flex:1;padding:12px 10px;font-size:13px;letter-spacing:.04em}
 #voice .btn.on{background:linear-gradient(135deg,#c25245,#a83a2e);color:#fff}
+.taste-grid{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.taste-label{display:block;width:100%;padding:16px 14px;font-size:16px;font-weight:800;border-radius:12px;cursor:pointer;text-align:center}
+.taste-label.like{background:linear-gradient(135deg,#1d2b1f,#17341d);border:1px solid var(--green);color:#d7f2dd}
+.taste-label.dislike{background:linear-gradient(135deg,#2b1d1d,#341717);border:1px solid var(--red);color:#f2d7d7}
+.taste-label:active{transform:scale(.98)}
+.vis-input{position:absolute;width:1px;height:1px;opacity:0.01;overflow:hidden;z-index:-1}
 #thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+#thumbs img.dis{filter:grayscale(.7) sepia(.2);border-color:var(--red)}
 #taste-log{margin-top:8px;font-size:13px;line-height:1.6;white-space:pre-wrap}
 .gal{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .gal a{width:calc(50% - 5px);min-width:150px;display:block;text-decoration:none;color:var(--platinum);background:#151720;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px}
@@ -42,7 +50,6 @@ textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--
 a.tile{display:flex;align-items:center;justify-content:space-between;padding:12px;margin-bottom:8px;background:#151720;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--platinum);font-size:14px;font-weight:600}
 a.tile:hover{border-color:var(--gold)}
 a.tile span{color:var(--muted);font-size:11px}
-input[type=file]{display:none}
 </style>
 <meta name="theme-color" content="#070709" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -52,13 +59,13 @@ input[type=file]{display:none}
 </head>
 <body>
 <header>
-<h1>Мир Алексея · Единый Зал Владельца</h1>
-<span class="pill">✓ Вы уже внутри · Совет 3/3 · общая память · нуль кликов</span>
+<h1>СОВЕТ ДИРЕКТОРОВ (2 × GEMINI + MISTRAL) · ОБЩАЯ ПАМЯТЬ</h1>
+<span class="pill">✓ Вы уже внутри · Совет 3/3 · живые голоса · нуль кликов</span>
 </header>
 <main>
 
 <div class="card">
-<h2>Единый чат с общей памятью (Sol + Jimmy + GPT)</h2>
+<h2>Единый чат с общей памятью (Джимми-Архитектор · Соль-Исполнитель · Джимми-Аудитор)</h2>
 <section id="feed"></section>
 <form id="chat-form">
 <textarea id="msg-input" placeholder="Одно сообщение для всей системы..."></textarea>
@@ -66,21 +73,23 @@ input[type=file]{display:none}
 <button type="submit" id="send" class="btn">ОТПРАВИТЬ</button>
 </form>
 <div id="voice">
-<button class="btn on" id="voice-toggle">🔊 Совет Директоров вслух: ВЫКЛ</button>
+<button class="btn" id="voice-toggle">🔊 Совет Директоров вслух: ВЫКЛ</button>
 <button class="btn" id="voice-pause">⏸ Пауза</button>
 </div>
-<p class="note">Режим круглого стола: на каждое твоё сообщение три директора отвечают короткими живыми репликами по очереди. Кнопка 🔊 озвучивает заседание Совета вживую (3 разных тембра, разблокировка звука первым нажатием — требование iPhone).</p>
+<p class="note">На каждое сообщение три директора отвечают короткими живыми репликами прямо в ответе сервера. Кнопка 🔊 озвучивает заседание живыми нейронными голосами (три разных тембра, разблокировка звука синхронно первым нажатием — iOS).</p>
 </div>
 
 <div class="card">
-<h2>Вкус Алексея — загрузка прямо здесь</h2>
-<button class="btn" id="pick-btn" style="width:100%;padding:16px;font-size:16px">🦅 ВЫБРАТЬ ФОТО / ВИДЕО</button>
-<button class="btn" id="cam-btn" style="width:100%;padding:12px;font-size:13px;margin-top:8px;background:#151720;color:var(--gold);border:1px solid var(--border)">📷 СНЯТЬ НА КАМЕРУ</button>
-<input id="pick" type="file" multiple accept="image/*,video/*">
-<input id="campick" type="file" accept="image/*" capture="environment">
+<h2>Вкус Алексея — две кнопки прямой загрузки</h2>
+<div class="taste-grid">
+<label class="taste-label like" for="input-like">✦ НРАВИТСЯ АЛЕКСЕЮ · ЗАГРУЗИТЬ ФОТО / ВИДЕО</label>
+<label class="taste-label dislike" for="input-dislike">✕ НЕ НРАВИТСЯ АЛЕКСЕЮ · ЗАГРУЗИТЬ АНТИПРИМЕРЫ</label>
+</div>
+<input id="input-like" class="vis-input" type="file" multiple accept="image/*,video/*" />
+<input id="input-dislike" class="vis-input" type="file" multiple accept="image/*,video/*" capture="environment" />
 <div id="thumbs"></div>
 <div id="taste-log"></div>
-<p class="note">Каждый файл падает в папку «00_ВКУС_АЛЕКСЕЯ_СКИДЫВАТЬ_ФОТО_И_ВИДЕО_СЮДА» контура FALCON с квитанцией и SHA-256; Совет разбирает по шести слоям вкуса.</p>
+<p class="note">«Нравится» уходит в папку «00_ВКУС_АЛЕКСЕЯ_СКИДЫВАТЬ_ФОТО_И_ВИДЕО_СЮДА», «Не нравится» — в «00_НЕ НРАВИТСЯ АЛЕКСЕЮ АНТИПРИМЕРЫ СЮДА». Автоанализатор вкуса строит формулу: эталоны LIKE минус антипримеры DISLIKE.</p>
 </div>
 
 <div class="card">
@@ -100,28 +109,36 @@ input[type=file]{display:none}
 </div>
 
 </main>
+<audio id="council-audio" playsinline webkit-playsinline x5-playsinline preload="auto" style="position:absolute;width:1px;height:1px;opacity:0.01"></audio>
 <script>
 const BOARDROOM = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-unified-boardroom";
 const TASTE = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-taste-intake";
+const TTS = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-voice-tts";
 const feed = document.getElementById("feed");
 const log = document.getElementById("taste-log");
+const councilAudio = document.getElementById("council-audio");
+
+const TITLE_OF = { jimmy: "Джимми-Архитектор", jimmy_auditor: "Джимми-Аудитор", sol: "Соль-Исполнитель", owner: "Алексей (владелец)" };
+const DIRECTOR_ID_OF = { jimmy: "1", jimmy_auditor: "2", sol: "3" };
 
 function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
-async function loadFeed(){
+function addMsg(actor, text, created, cls){
+  const div = document.createElement("div");
+  div.className = "msg " + (cls || actor);
+  div.dataset.actor = actor;
+  div.innerHTML = '<div class="meta">' + esc(TITLE_OF[actor] || actor) + " · " + esc(created || "") + "</div>" + esc(text || "");
+  feed.appendChild(div);
+  feed.scrollTop = feed.scrollHeight;
+  return div;
+}
+async function loadHistory(){
   try{
-    const r = await fetch(BOARDROOM + "?limit=60");
+    const r = await fetch(BOARDROOM + "?mode=history");
     if(!r.ok) return;
     const data = await r.json();
-    const rows = data.messages || data.items || [];
+    const rows = data.history || [];
     feed.innerHTML = "";
-    for(const m of rows){
-      const actor = (m.actor || m.sender || "owner").toLowerCase();
-      const div = document.createElement("div");
-      div.className = "msg " + actor;
-      div.innerHTML = '<div class="meta">' + esc(actor) + " · " + esc(m.created_at || "") + "</div>" + esc(m.content || m.text || "");
-      feed.appendChild(div);
-    }
-    feed.scrollTop = feed.scrollHeight;
+    for(const m of rows) addMsg(String(m.actor||"owner").toLowerCase(), m.content, m.created_at);
   }catch(_){}
 }
 document.getElementById("chat-form").addEventListener("submit", async (e)=>{
@@ -132,14 +149,20 @@ document.getElementById("chat-form").addEventListener("submit", async (e)=>{
   input.value = "";
   const send = document.getElementById("send");
   send.disabled = true; send.textContent = "СОВЕТ...";
+  addMsg("owner", text, new Date().toLocaleTimeString("ru-RU"));
   try{
-    await fetch(BOARDROOM, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ mode:"round", text }) });
-  }catch(_){}
+    const r = await fetch(BOARDROOM, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ mode:"round", text }) });
+    const j = await r.json().catch(()=>({}));
+    const replies = j.replies || [];
+    for(const rep of replies){
+      const el = addMsg(rep.actor, rep.text, new Date().toLocaleTimeString("ru-RU"));
+      if(voiceOn && !paused) speakReply(rep, el);
+    }
+    if(!replies.length) addMsg("sol", "Совет формирует ответ...", new Date().toLocaleTimeString("ru-RU"));
+  }catch(_){ addMsg("sol", "Сеть: повтори отправку.", new Date().toLocaleTimeString("ru-RU")); }
   send.disabled = false; send.textContent = "ОТПРАВИТЬ";
-  await loadFeed();
 });
-loadFeed();
-setInterval(loadFeed, 5000);
+loadHistory();
 
 const mic = document.getElementById("mic");
 mic.addEventListener("click", ()=>{
@@ -154,77 +177,92 @@ mic.addEventListener("click", ()=>{
   rec.start();
 });
 
-let voiceOn = false, paused = false, spoken = new Set(), voices = [];
-function pickVoices(){
-  const all = speechSynthesis.getVoices().filter(v=>v.lang && v.lang.toLowerCase().startsWith("ru"));
-  voices = all.length >= 3 ? all.slice(0,3) : all;
+/* ЖИВЫЕ ГОЛОСА: единый <audio playsinline>, разблокировка синхронно в первой строке касания (iOS) */
+let audioUnlocked = false, voiceOn = false, paused = false, playQueue = [], playing = false;
+const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function unlockAudio(){
+  if(audioUnlocked) return true;
+  try{
+    councilAudio.src = SILENT_WAV;
+    const p = councilAudio.play();
+    if(p && p.catch) p.catch(()=>{});
+    councilAudio.pause();
+    audioUnlocked = true;
+  }catch(_){}
+  return audioUnlocked;
 }
-speechSynthesis.onvoiceschanged = pickVoices; pickVoices();
+document.addEventListener("touchstart", unlockAudio, { passive:true });
+document.addEventListener("click", unlockAudio, { passive:true });
 const vt = document.getElementById("voice-toggle");
 const vp = document.getElementById("voice-pause");
 vt.addEventListener("click", ()=>{
-  const u = new SpeechSynthesisUtterance(" ");
-  u.volume = 0; speechSynthesis.speak(u);
+  unlockAudio();
   voiceOn = !voiceOn; paused = false;
   vt.classList.toggle("on", voiceOn);
   vt.textContent = voiceOn ? "🔊 Совет Директоров вслух: ВКЛ" : "🔊 Совет Директоров вслух: ВЫКЛ";
-  if(voiceOn) speakNew();
 });
 vp.addEventListener("click", ()=>{
   paused = !paused;
-  if(paused) speechSynthesis.pause(); else speechSynthesis.resume();
+  if(paused){ try{ councilAudio.pause(); }catch(_){} }
+  else { try{ councilAudio.play(); }catch(_){} }
   vp.textContent = paused ? "▶ Продолжить" : "⏸ Пауза";
 });
-function speakNew(){
-  const msgs = [...feed.querySelectorAll(".msg")];
-  msgs.forEach((el, i)=>{
-    const key = (el.querySelector(".meta") ? el.querySelector(".meta").textContent : "") + "|" + el.textContent.length + "|" + i;
-    if(spoken.has(key)) return;
-    const actor = el.className.indexOf("sol") !== -1 ? "sol" : el.className.indexOf("jimmy") !== -1 ? "jimmy" : el.className.indexOf("gpt") !== -1 ? "gpt" : "owner";
-    if(actor === "owner") return;
-    spoken.add(key);
-    if(!voiceOn || paused) return;
-    const t = el.textContent.replace(/^[a-zёs·:0-9-]+/i, "").trim();
-    const u = new SpeechSynthesisUtterance(t.slice(0, 400));
-    u.lang = "ru-RU";
-    const idx = actor === "sol" ? 0 : actor === "jimmy" ? 1 : 2;
-    if(voices[idx]) u.voice = voices[idx];
-    u.rate = actor === "jimmy" ? 1.05 : actor === "sol" ? 0.98 : 1.0;
-    u.pitch = actor === "jimmy" ? 1.15 : actor === "sol" ? 0.9 : 1.0;
-    speechSynthesis.speak(u);
-  });
+async function speakReply(rep, el){
+  playQueue.push({ rep, el });
+  pump();
 }
-setInterval(()=>{ if(voiceOn && !paused) speakNew(); }, 6000);
+async function pump(){
+  if(playing || paused || !voiceOn) return;
+  const item = playQueue.shift();
+  if(!item) return;
+  playing = true;
+  try{
+    const r = await fetch(TTS, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ director: DIRECTOR_ID_OF[item.rep.actor] || "1", text: item.rep.text }) });
+    const j = await r.json().catch(()=>({}));
+    if(j.ok && j.data_uri){
+      item.el.classList.add("speaking");
+      await new Promise((res)=>{
+        councilAudio.src = j.data_uri;
+        councilAudio.onended = res;
+        councilAudio.onerror = res;
+        const p = councilAudio.play();
+        if(p && p.catch) p.catch(res);
+      });
+      item.el.classList.remove("speaking");
+    }
+  }catch(_){}
+  playing = false;
+  pump();
+}
 
-const pick = document.getElementById("pick"), campick = document.getElementById("campick"), thumbs = document.getElementById("thumbs");
-document.getElementById("pick-btn").onclick = ()=>{ pick.value=""; pick.click(); };
-document.getElementById("cam-btn").onclick = ()=>{ campick.value=""; campick.click(); };
-async function sendTaste(f){
-  log.textContent += "→ " + f.name + "…
-";
+/* ДВЕ КНОПКИ ВКУСА: нативные <label for>, превью, статус, полярность */
+const likeInput = document.getElementById("input-like");
+const dislikeInput = document.getElementById("input-dislike");
+const thumbs = document.getElementById("thumbs");
+function preview(f, dis){
+  if(!f.type || f.type.indexOf("image") !== 0) return;
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(f);
+  if(dis) img.className = "dis";
+  thumbs.appendChild(img);
+}
+async function sendTaste(f, polarity){
+  log.textContent += "→ " + (polarity === "DISLIKE" ? "✕ " : "✦ ") + f.name + " · приём…\n";
   const b64 = await new Promise((res, rej)=>{ const r = new FileReader(); r.onload = ()=>res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); });
-  const r = await fetch(TASTE, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ name:f.name, mime:f.type||"application/octet-stream", b64 }) });
+  const r = await fetch(TASTE, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ polarity, name:f.name, mime:f.type||"application/octet-stream", b64 }) });
   const j = await r.json().catch(()=>({ok:false}));
   if(j.ok){
-    log.textContent += "✓ " + f.name + " · квитанция принята · SHA-256 " + String(j.sha256||"").slice(0,12) + "…
-";
+    log.textContent += "✓ " + f.name + " · " + (polarity === "DISLIKE" ? "антипример" : "эталон") + " принят · SHA-256 " + String(j.sha256||"").slice(0,12) + "… · автоанализатор запущен\n";
   } else {
-    log.textContent += "✗ " + f.name + "
-";
-  }
-  if(f.type && f.type.indexOf("image") === 0){
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(f);
-    thumbs.appendChild(img);
+    log.textContent += "✗ " + f.name + " · ошибка приёма\n";
   }
 }
-async function handleTaste(list){
+async function handleTaste(list, polarity){
   const files = [...list];
-  for(const f of files){ try{ await sendTaste(f); } catch(e){ log.textContent += "✗ " + f.name + " · сеть
-"; } }
+  for(const f of files){ try{ sendTaste(f, polarity); preview(f, polarity === "DISLIKE"); } catch(e){ log.textContent += "✗ " + f.name + " · сеть\n"; } }
 }
-pick.onchange = e => handleTaste(e.target.files);
-campick.onchange = e => handleTaste(e.target.files);
+likeInput.onchange = e => handleTaste(e.target.files, "LIKE");
+dislikeInput.onchange = e => handleTaste(e.target.files, "DISLIKE");
 </script>
 </body>
 </html>
