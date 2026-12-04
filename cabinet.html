@@ -57,5 +57,9 @@ a.tile span{color:var(--muted);font-size:12px}
 <p class="note">Повторная авторизация не нужна: ключ лежит в серверном сейфе, мандат владельца закреплён в базе. Эта кнопка — только на случай, если Google сам отзовёт доступ.</p>
 </div>
 </main>
+
+<script>
+(function(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j.version&&localStorage.getItem('falcon_door_v')!==j.version){var b=document.createElement('div');b.textContent='⚡ Доступна новая версия — открыть живой кабинет';b.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:9999;background:#1a1712;border:1px solid #c8a96a;color:#c8a96a;font-weight:700;padding:12px;border-radius:12px;text-align:center;font-family:sans-serif;cursor:pointer';b.onclick=function(){localStorage.setItem('falcon_door_v',j.version);location.href='mir.html?v='+j.version;};document.body.appendChild(b);}}).catch(function(){});}catch(e){}})();
+</script>
 </body>
 </html>
