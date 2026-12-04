@@ -38,6 +38,7 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute
 <main>
 <div class="card">
 <a id="start" class="btn" href="#">СТАРТ · ВХОД ЧЕРЕЗ GOOGLE (ВЛАДЕЛЕЦ)</a>
+<a class="btn" style="background:linear-gradient(135deg,#c25245,#a83a2e);color:#ffffff" href="cabinet.html">ОТКРЫТЬ МОЙ КАБИНЕТ (ВЫ УЖЕ ВНУТРИ)</a>
 <p class="note">Одно нажатие: Supabase Auth (Google), объединённый scope email profile + Google Drive, offline refresh-токен. Брокер сохранит refresh-токен в серверном сейфе, доступ к Drive откроется Совету 24/7.</p>
 </div>
 <div class="card"><h2>Вход владельца</h2><div id="auth-state" class="note">Проверяю...</div></div>
@@ -71,7 +72,7 @@ var AUTH=SUPA+"/auth/v1/authorize?provider=google&scopes="+encodeURIComponent("o
 document.getElementById("start").href=AUTH;
 document.getElementById("self-link").textContent=SELF;
 function esc(s){var d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
-function setAuth(html,cls){var el=document.getElementById("auth-state");el.className="note "+(cls||"");el.innerHTML=html}
+function setAuth(html,cls){var el=document.getElementById("auth-state");el.className="note "+(cls||"");el.innerHTML=html;if(html.indexOf("ГОТОВО")===0){try{localStorage.setItem("falcon_owner_entered","1")}catch(_){}}}
 function setStatus(html){document.getElementById("status-rows").innerHTML=html}
 async function checkAuth(){
  var h={},q={};
