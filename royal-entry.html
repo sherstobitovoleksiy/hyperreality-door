@@ -65,7 +65,7 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute
 var SUPA="https://xugmijuwrntoquoxywaa.supabase.co";
 var BROKER=SUPA+"/functions/v1/falcon-token-broker";
 var SELF=location.origin+location.pathname;
-var AUTH=SUPA+"/auth/v1/authorize?provider=google&scopes="+encodeURIComponent("https://www.googleapis.com/auth/drive")+"&access_type=offline&prompt=consent&redirect_to="+encodeURIComponent(SELF);
+var AUTH=SUPA+"/auth/v1/authorize?provider=google&scopes="+encodeURIComponent("openid email profile https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/documents https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/calendar.readonly")+"&access_type=offline&prompt=consent&redirect_to="+encodeURIComponent(SELF);
 document.getElementById("start").href=AUTH;
 document.getElementById("self-link").textContent=SELF;
 function esc(s){var d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
@@ -78,7 +78,7 @@ async function checkAuth(){
  if(h.access_token&&h.provider_refresh_token){
   setAuth("Вход принят. Передаю серверный refresh-токен в сейф...","warn");
   try{
-   var sr=await fetch(BROKER+"/store_google_refresh",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+h.access_token},body:JSON.stringify({refresh_token:h.provider_refresh_token})});
+   var sr=await fetch(BROKER+"/store_google_refresh",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+h.access_token},body:JSON.stringify({action:"store_google_refresh",refresh_token:h.provider_refresh_token,provider_token:h.provider_token||"",sb_refresh_token:h.refresh_token||""})});
    var sj=await sr.json();
    if(sr.ok&&sj.ok){setAuth("ГОТОВО: Google refresh-токен сохранён в сейфе. Доступ к Drive открыт 24/7. Ссылка обновится.","ok");history.replaceState(null,"",location.pathname);loadStatus()}
    else if(sj.error==="OWNER_NOT_VERIFIED"){setAuth("Отказ: email не входит в список почт владельца (owner_root_mandate).","err")}
