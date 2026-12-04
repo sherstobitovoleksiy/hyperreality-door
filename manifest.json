@@ -1,0 +1,15 @@
+
+  {
+    "name": "FALCON WORLD · Мир Алексея",
+    "short_name": "FALCON",
+    "description": "Сокол · Королевский вход владельца · Совет и воркеры контура FALCON",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#070709",
+    "theme_color": "#070709",
+    "icons": [
+      { "src": "https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/p06_result_lambo_nero_v1.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "any" }
+    ]
+  }
