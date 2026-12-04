@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>СТАРТ · КОРОЛЕВСКИЙ ВХОД ВЛАДЕЛЬЦА · FALCON WORLD</title>
+<style>
+:root{--bg:#070709;--panel:#101116;--border:#262934;--platinum:#e6e8ee;--muted:#9399a8;--gold:#c8a96a;--green:#5fbf77;--red:#e06a5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:var(--bg);color:var(--platinum);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+header{width:100%;padding:14px 16px;border-bottom:1px solid var(--border);text-align:center}
+header h1{margin:0;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+main{width:100%;max-width:680px;padding:18px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.btn{display:block;width:100%;padding:18px;font-size:19px;font-weight:800;letter-spacing:.08em;text-align:center;text-decoration:none;color:#070709;background:linear-gradient(135deg,#e6c98a,#c8a96a);border:none;border-radius:14px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.note{color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 0}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid #1a1d26;font-size:14px}
+.row:last-child{border-bottom:none}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--border)}
+.pill.live{color:var(--green);border-color:var(--green)}
+.pill.await{color:var(--gold);border-color:var(--gold)}
+.pill.dead{color:var(--red);border-color:var(--red)}
+.ok{color:var(--green)}.warn{color:var(--gold)}.err{color:var(--red)}
+</style>
+</head>
+<body>
+<header><h1>Сокол · Королевский вход владельца · Мир Алексея</h1></header>
+<main>
+<div class="card">
+<a id="start" class="btn" href="#">СТАРТ · ВХОД ЧЕРЕЗ GOOGLE (ВЛАДЕЛЕЦ)</a>
+<p class="note">Одно нажатие: Supabase Auth (Google), объединённый scope email profile + Google Drive, offline refresh-токен. Брокер сохранит refresh-токен в серверном сейфе, доступ к Drive откроется Совету 24/7.</p>
+</div>
+<div class="card"><h2>Вход владельца</h2><div id="auth-state" class="note">Проверяю...</div></div>
+<div class="card">
+<h2>Статус подключений (живой)</h2>
+<div id="status-rows" class="note">Проверяю...</div>
+<p class="note">Обновление каждые 15 секунд. Прямая ссылка на это окно:</p>
+<div class="note" id="self-link"></div>
+</div>
+<div class="card">
+<h2>Как это работает</h2>
+<p class="note">Кнопка СТАРТ ведёт на маршрут Google-авторизации проекта Supabase (redirect_uri уже на 100% совпадает, без ошибок 400/403). При входе запрашивается offline refresh-токен; после подтверждения email владельца (owner_root_mandate) серверный falcon-token-broker сохраняет его в зашифрованный vault.secrets. Далее Совет и воркеры берут свежие access-токены Drive автоматически, без новых экранов.</p>
+</div>
+</main>
+<script>
+var SUPA="https://xugmijuwrntoquoxywaa.supabase.co";
+var BROKER=SUPA+"/functions/v1/falcon-token-broker";
+var SELF=location.origin+location.pathname;
+var AUTH=SUPA+"/auth/v1/authorize?provider=google&scopes="+encodeURIComponent("https://www.googleapis.com/auth/drive")+"&access_type=offline&prompt=consent&redirect_to="+encodeURIComponent(SELF);
+document.getElementById("start").href=AUTH;
+document.getElementById("self-link").textContent=SELF;
+function esc(s){var d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+function setAuth(html,cls){var el=document.getElementById("auth-state");el.className="note "+(cls||"");el.innerHTML=html}
+function setStatus(html){document.getElementById("status-rows").innerHTML=html}
+async function checkAuth(){
+ var h={},q={};
+ if(location.hash.length>1){location.hash.slice(1).split("&").forEach(function(kv){var p=kv.split("=");h[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||"")})}
+ location.search.slice(1).split("&").forEach(function(kv){var p=kv.split("=");q[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||"")});
+ if(h.access_token&&h.provider_refresh_token){
+  setAuth("Вход принят. Передаю серверный refresh-токен в сейф...","warn");
+  try{
+   var sr=await fetch(BROKER+"/store_google_refresh",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+h.access_token},body:JSON.stringify({refresh_token:h.provider_refresh_token})});
+   var sj=await sr.json();
+   if(sr.ok&&sj.ok){setAuth("ГОТОВО: Google refresh-токен сохранён в сейфе. Доступ к Drive открыт 24/7. Ссылка обновится.","ok");history.replaceState(null,"",location.pathname);loadStatus()}
+   else if(sj.error==="OWNER_NOT_VERIFIED"){setAuth("Отказ: email не входит в список почт владельца (owner_root_mandate).","err")}
+   else{setAuth("Сейф ответил ошибкой: "+esc(sj.error||sr.status)+". Нажми СТАРТ снова.","err")}
+  }catch(e){setAuth("Сеть недоступна: "+esc(e.message)+". Нажми СТАРТ снова.","err")}
+  return;
+ }
+ if(h.access_token&&!h.provider_refresh_token){setAuth("Вход есть, но Google не выдал offline refresh-токен. Нажми СТАРТ ещё раз: на экране consent выбери доступ и подтверди offline-доступ.","warn");return}
+ if(q.code){setAuth("Google вернул код авторизации, offline refresh-токен не получен. Нажми СТАРТ ещё раз и на экране consent разреши offline-доступ.","warn");return}
+ setAuth("Ты ещё не вошёл. Нажми СТАРТ — и система узнает тебя.","");
+}
+async function loadStatus(){
+ try{
+  var r=await fetch(BROKER+"/status");
+  var j=await r.json();
+  var c=j.connections||{};
+  var html="";
+  Object.keys(c).forEach(function(name){
+   var row=c[name]||{};
+   var st=String(row.status||"?").toUpperCase();
+   var cls="await";
+   if(st==="LIVE"||st==="OK"||st==="ACTIVE")cls="live";
+   if(st==="ERROR"||st==="DEAD")cls="dead";
+   var extra=row.receipts_24h!==undefined?(" · "+row.receipts_24h+" receipts/24h"):"";
+   html+='<div class="row"><span>'+esc(name+extra)+'</span><span class="pill '+cls+'">'+esc(st)+"</span></div>";
+  });
+  setStatus(html||'<div class="note">Нет данных о подключениях.</div>');
+ }catch(e){setStatus('<div class="note err">Брокер недоступен: '+esc(e.message)+"</div>")}
+}
+checkAuth();loadStatus();setInterval(loadStatus,15000);
+</script>
+</body>
+</html>
