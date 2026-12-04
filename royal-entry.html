@@ -30,6 +30,8 @@ h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="FALCON ВХОД" />
 <link rel="apple-touch-icon" href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/p06_result_lambo_nero_v1.jpg" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>var SB_URL="https://xugmijuwrntoquoxywaa.supabase.co";var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Z21panV3cm50b3F1b3h5d2FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDU4ODYsImV4cCI6MjA5ODA4MTg4Nn0.6gjzFgJAPKhMjbNrPa0QE2v74PW4gDWBbXbXqHiB5eY";</script>
 </head>
 <body>
 <header><h1>Сокол · Королевский вход владельца · Мир Алексея</h1></header>
@@ -75,7 +77,21 @@ async function checkAuth(){
  var h={},q={};
  if(location.hash.length>1){location.hash.slice(1).split("&").forEach(function(kv){var p=kv.split("=");h[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||"")})}
  location.search.slice(1).split("&").forEach(function(kv){var p=kv.split("=");q[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||"")});
- if(h.access_token&&h.provider_refresh_token){
+ 
+try{
+ var sbc=window.supabase.createClient(SB_URL,SB_ANON);
+ var g=await sbc.auth.getSession();
+ if(!(g.data&&g.data.session)&&q.code){await sbc.auth.exchangeCodeForSession(window.location.href);g=await sbc.auth.getSession();}
+ var ses=g.data&&g.data.session;
+ if(ses&&ses.provider_refresh_token){
+  setAuth("Ключ получен. Передаю в сейф...","warn");
+  var sr2=await fetch(BROKER+"/store_google_refresh",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+ses.access_token},body:JSON.stringify({action:"store_google_refresh",refresh_token:ses.provider_refresh_token,provider_token:ses.provider_token||"",sb_refresh_token:ses.refresh_token||""})});
+  var sj2=await sr2.json();
+  if(sr2.ok&&sj2.ok){setAuth("ГОТОВО: Google refresh-токен сохранён в сейфе. Доступ к Drive открыт 24/7.","ok");history.replaceState(null,"",location.pathname);loadStatus();return}
+  setAuth("Сейф ответил ошибкой: ","err");return;
+ }
+}catch(e){}
+if(h.access_token&&h.provider_refresh_token){
   setAuth("Вход принят. Передаю серверный refresh-токен в сейф...","warn");
   try{
    var sr=await fetch(BROKER+"/store_google_refresh",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+h.access_token},body:JSON.stringify({action:"store_google_refresh",refresh_token:h.provider_refresh_token,provider_token:h.provider_token||"",sb_refresh_token:h.refresh_token||""})});
