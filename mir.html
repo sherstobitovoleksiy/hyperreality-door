@@ -41,9 +41,11 @@ textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--
 .taste-label:active{transform:scale(.98)}
 .vis-input{position:absolute;width:1px;height:1px;opacity:0.01;overflow:hidden;z-index:-1}
 #thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+#thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
 #thumbs img.dis{filter:grayscale(.7) sepia(.2);border-color:var(--red)}
-#taste-log{margin-top:8px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+#thumbs .vid{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#151720;border:1px solid var(--border);border-radius:10px}
+#gal-more{display:none;width:100%;margin-top:10px;padding:12px;background:#151720;color:var(--gold);border:1px solid var(--gold);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+#taste-log{margin-top:8px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;max-height:160px;overflow-y:auto}
 .rework{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .rw-pair{display:flex;gap:8px}
 .rw-pair a{flex:1;text-decoration:none;background:#151720;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:11px;color:var(--platinum)}
@@ -83,11 +85,11 @@ a.tile span{color:var(--muted);font-size:11px}
 <button class="btn" id="voice-toggle">🔊 Совет Директоров вслух: ВЫКЛ</button>
 <button class="btn" id="voice-pause">⏸ Пауза</button>
 </div>
-<p class="note">На каждое сообщение три директора отвечают короткими живыми репликами прямо в ответе сервера. Кнопка 🔊 озвучивает заседание живыми нейронными голосами (три разных тембра, разблокировка звука синхронно первым нажатием — iOS).</p>
+<p class="note">Директора видят строгую серверную сводку базы (каноны 19–27, число эталонов вкуса, твои проекты) и отвечают по реальным данным. Кнопка 🔊 озвучивает заседание живыми нейронными голосами.</p>
 </div>
 
 <div class="card">
-<h2>Четыре контура вкуса — прямая загрузка</h2>
+<h2>Четыре контура вкуса — прямая загрузка (очередь ×3, поток без Base64)</h2>
 <div class="taste-grid">
 <label class="taste-label like" for="input-like">✦ ВКУС: ЦВЕТ, ЧЁРНЫЙ, СТРУКТУРА</label>
 <label class="taste-label face" for="input-face">👤 УСТАНОВЛЕННЫЕ ЛИЦА ПЕРСОНАЖЕЙ</label>
@@ -99,8 +101,9 @@ a.tile span{color:var(--muted);font-size:11px}
 <input id="input-rework" class="vis-input" type="file" multiple accept="image/*" />
 <input id="input-dislike" class="vis-input" type="file" multiple accept="image/*,video/*" capture="environment" />
 <div id="thumbs"></div>
+<button type="button" id="gal-more">Показать ещё</button>
 <div id="taste-log"></div>
-<p class="note">Четыре папки Falcon World: «Вкус» — только глубокий чёрный, палитра, свет и структурность (лица моделей и базовая одежда НЕ переносятся); «Установленные лица» — жёсткий замок канона персонажей; «Идея супер» — Совет сам пересобирает кадр в твой вкус с кутюром от Фэшн-Дизайнера; «Не нравится» — антипримеры для стоп-индекса.</p>
+<p class="note">Файлы идут строгой очередью по 3 за раз, прямым бинарным потоком в Storage (видео .mp4 и кадры больше 4 МБ — без Base64, память телефона не переполняется). Из фото «Вкус» берутся только глубокий чёрный, палитра, свет и структурность — лица моделей и базовая одежда не переносятся, каждый кадр идёт через Фэшн-Дизайнера.</p>
 </div>
 
 <div class="card">
@@ -154,7 +157,7 @@ async function loadHistory(){
     const data = await r.json();
     const rows = data.history || [];
     feed.innerHTML = "";
-    for(const m of rows) addMsg(String(m.actor||"owner").toLowerCase(), m.content, m.created_at);
+    for(const m of rows) addMsg(String(m.actor||"owner").toLowerCase(), m.content, (m.created_at||"").slice(11,16));
   }catch(_){}
 }
 document.getElementById("chat-form").addEventListener("submit", async (e)=>{
@@ -243,10 +246,7 @@ vp.addEventListener("click", ()=>{
   else { try{ councilAudio.play(); }catch(_){} }
   vp.textContent = paused ? "▶ Продолжить" : "⏸ Пауза";
 });
-async function speakReply(rep, el){
-  playQueue.push({ rep, el });
-  pump();
-}
+async function speakReply(rep, el){ playQueue.push({ rep, el }); pump(); }
 async function pump(){
   if(playing || paused || !voiceOn) return;
   const item = playQueue.shift();
@@ -271,36 +271,117 @@ async function pump(){
   pump();
 }
 
-/* ЧЕТЫРЕ КОНТУРА ЗАГРУЗКИ */
+/* ЧЕТЫРЕ КОНТУРА ЗАГРУЗКИ: очередь ×3, прямой бинарный поток, миниатюры 160px, страницы по 24 */
 const thumbs = document.getElementById("thumbs");
-function preview(f, dis){
-  if(!f.type || f.type.indexOf("image") !== 0) return;
-  const img = document.createElement("img");
-  img.src = URL.createObjectURL(f);
-  if(dis) img.className = "dis";
-  thumbs.appendChild(img);
+const galMore = document.getElementById("gal-more");
+const PREVIEWS = [];
+let shown = 0;
+const PAGE = 24;
+
+function makeThumb(file, dis){
+  return new Promise((res)=>{
+    if(!file.type || file.type.indexOf("image") !== 0){
+      PREVIEWS.push({ url:null, dis, name:file.name });
+      return res();
+    }
+    const obj = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const k = Math.min(1, 160 / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(img.width * k));
+        cv.height = Math.max(1, Math.round(img.height * k));
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        PREVIEWS.push({ url: cv.toDataURL("image/jpeg", 0.6), dis });
+      }catch(_){ PREVIEWS.push({ url:null, dis, name:file.name }); }
+      URL.revokeObjectURL(obj);
+      res();
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(obj); PREVIEWS.push({ url:null, dis, name:file.name }); res(); };
+    img.src = obj;
+  });
 }
-async function sendTaste(f, polarity){
-  log.textContent += "→ " + polarity + " · " + f.name + " · приём…\n";
-  const b64 = await new Promise((res, rej)=>{ const r = new FileReader(); r.onload = ()=>res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); });
-  const r = await fetch(TASTE, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ polarity, name:f.name, mime:f.type||"application/octet-stream", b64 }) });
-  const j = await r.json().catch(()=>({ok:false}));
-  if(j.ok){
-    const labels = { LIKE:"✦ эталон вкуса", FACE_CANON:"👤 лицо в замковый реестр", REWORK_IDEA:"♻️ идея в переработку Совета", DISLIKE:"✕ антипример" };
-    log.textContent += "✓ " + f.name + " · " + (labels[polarity] || polarity) + " принят · SHA-256 " + String(j.sha256||"").slice(0,12) + "…\n";
-    if(polarity === "REWORK_IDEA") log.textContent += "  Совет разбирает идею и пересобирает кадр — результат появится в разделе «Спасённые идеи» и в чате.\n";
+function renderPreviews(){
+  thumbs.innerHTML = "";
+  const slice = PREVIEWS.slice(0, shown + PAGE);
+  for(const p of slice){
+    if(p.url){
+      const im = document.createElement("img");
+      im.src = p.url;
+      if(p.dis) im.className = "dis";
+      thumbs.appendChild(im);
+    } else {
+      const d = document.createElement("div");
+      d.className = "vid";
+      d.textContent = "🎬";
+      thumbs.appendChild(d);
+    }
+  }
+  shown = Math.min(shown + PAGE, PREVIEWS.length);
+  if(shown < PREVIEWS.length){
+    galMore.style.display = "block";
+    galMore.textContent = "Показать ещё (" + (PREVIEWS.length - shown) + ")";
   } else {
-    log.textContent += "✗ " + f.name + " · ошибка приёма\n";
+    galMore.style.display = "none";
   }
 }
-async function handleTaste(list, polarity){
-  const files = [...list];
-  for(const f of files){ try{ sendTaste(f, polarity); preview(f, polarity === "DISLIKE"); } catch(e){ log.textContent += "✗ " + f.name + " · сеть\n"; } }
+galMore.addEventListener("click", renderPreviews);
+
+async function shaOf(file){
+  try{
+    if(file.size > 8 * 1024 * 1024) return "";
+    const buf = await file.arrayBuffer();
+    const d = await crypto.subtle.digest("SHA-256", buf);
+    return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }catch(_){ return ""; }
 }
-document.getElementById("input-like").onchange = e => handleTaste(e.target.files, "LIKE");
-document.getElementById("input-face").onchange = e => handleTaste(e.target.files, "FACE_CANON");
-document.getElementById("input-rework").onchange = e => handleTaste(e.target.files, "REWORK_IDEA");
-document.getElementById("input-dislike").onchange = e => handleTaste(e.target.files, "DISLIKE");
+async function uploadOne(file, polarity){
+  log.textContent += "→ " + polarity + " · " + file.name + " (" + Math.round(file.size/1024) + " КБ) · поток...
+";
+  log.scrollTop = log.scrollHeight;
+  try{
+    const sha = await shaOf(file);
+    const headers = { "content-type": file.type || "application/octet-stream", "x-polarity": polarity, "x-name": file.name, "x-mime": file.type || "application/octet-stream" };
+    if(sha) headers["x-sha256"] = sha;
+    const r = await fetch(TASTE, { method:"POST", headers, body: file });
+    const j = await r.json().catch(()=>({ok:false}));
+    if(j.ok){
+      const labels = { LIKE:"✦ эталон вкуса", FACE_CANON:"👤 лицо в замковый реестр", REWORK_IDEA:"♻️ идея в переработку Совета", DISLIKE:"✕ антипример" };
+      log.textContent += "✓ " + file.name + " · " + (labels[polarity] || polarity) + " · " + j.bytes + " Б" + (j.sha256 ? " · SHA-256 " + String(j.sha256).slice(0,12) + "…" : "") + "
+";
+      if(polarity === "REWORK_IDEA") log.textContent += "  Совет разбирает идею и пересобирает кадр — результат в разделе «Спасённые идеи».
+";
+    } else {
+      log.textContent += "✗ " + file.name + " · ошибка приёма (" + String(j.error || r.status) + ")
+";
+    }
+  }catch(e){
+    log.textContent += "✗ " + file.name + " · сеть
+";
+  }
+  log.scrollTop = log.scrollHeight;
+}
+async function handleTaste(fileList, polarity){
+  const files = [...fileList];
+  if(!files.length) return;
+  log.textContent += "▶ Очередь: " + files.length + " файл(ов), поток ×3
+";
+  await Promise.all([0,1,2].map(()=> (async()=>{
+    while(files.length){
+      const f = files.shift();
+      await makeThumb(f, polarity === "DISLIKE");
+      renderPreviews();
+      await uploadOne(f, polarity);
+    }
+  })()));
+  log.textContent += "■ Очередь завершена
+";
+}
+document.getElementById("input-like").onchange = e => { handleTaste(e.target.files, "LIKE"); e.target.value = ""; };
+document.getElementById("input-face").onchange = e => { handleTaste(e.target.files, "FACE_CANON"); e.target.value = ""; };
+document.getElementById("input-rework").onchange = e => { handleTaste(e.target.files, "REWORK_IDEA"); e.target.value = ""; };
+document.getElementById("input-dislike").onchange = e => { handleTaste(e.target.files, "DISLIKE"); e.target.value = ""; };
 </script>
 </body>
 </html>
