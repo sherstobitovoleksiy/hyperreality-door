@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ГРАВИТАЦИОННАЯ КАРТА · СОЗВЕЗДИЕ МИРА</title>
+<style>
+:root{--bg:#070709;--panel:#101116;--border:#262934;--platinum:#e6e8ee;--muted:#9399a8;--gold:#d4af37}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:var(--bg);color:var(--platinum)}
+main{padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;min-height:100vh;justify-content:center}
+h1{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0;text-align:center}
+.gr-toggle{display:flex;gap:8px}
+.gr-btn{background:#101116;border:1px solid #262934;color:#9399a8;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.gr-btn.active{border-color:var(--gold);color:#e6e8ee;box-shadow:0 0 12px rgba(212,175,55,.25)}
+canvas{width:100%;max-width:680px;height:auto;background:#070709;border:1px solid #262934;border-radius:12px;display:block}
+#gr-info{min-height:48px;max-width:680px;width:100%}
+.note{color:var(--muted);font-size:12px;line-height:1.55;margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Гравитационная карта · Созвездие Мира</h1>
+<div class="gr-toggle"><button type="button" class="gr-btn active" data-view="projects">По проектам</button><button type="button" class="gr-btn" data-view="laws">По сквозным законам</button></div>
+<canvas id="gr-canvas" width="680" height="440"></canvas>
+<div id="gr-info"><p class="note">Единый граф: 3 383 кирпича памяти · 2 014 ресурсов · 4 398 рёбер связей · 22 проекта · 105 эталонов вкуса. Клик по узлу открывает массу и статус.</p></div>
+</main>
+<script>
+(function(){
+try {
+const GR_REST = "https://xugmijuwrntoquoxywaa.supabase.co/rest/v1";
+const GR_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Z21panV3cm50b3F1b3h5d2FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDU4ODYsImV4cCI6MjA5ODA4MTg4Nn0.6gjzFgJAPKhMjbNrPa0QE2v74PW4gDWBbXbXqHiB5eY";
+let grNodes = [], grEdges = [], grView = "projects", grLayout = [];
+const grC = document.getElementById("gr-canvas"), grX = grC.getContext("2d");
+function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+async function grLoad(){
+  const h = { apikey: GR_KEY, Authorization: "Bearer " + GR_KEY };
+  const [nr, er] = await Promise.all([
+    fetch(GR_REST + "/falcon_gravity_nodes?select=*", { headers: h }),
+    fetch(GR_REST + "/falcon_gravity_edges?select=*", { headers: h })
+  ]);
+  grNodes = await nr.json(); grEdges = await er.json();
+  grDraw();
+}
+function grMassToR(m){ return Math.min(26, 3 + Math.sqrt(Math.max(1, m)) * 0.55); }
+function grDraw(){
+  const W = grC.width, H = grC.height, cx = W/2, cy = H/2;
+  grX.clearRect(0,0,W,H);
+  const nodes = grNodes.filter(n => n.view === grView);
+  const suns = nodes.filter(n => n.kind === "sun");
+  const core = nodes.find(n => n.kind === "core") || null;
+  grLayout = [];
+  if(core) grLayout.push({ n: core, x: cx, y: cy });
+  const R1 = Math.min(W,H)/2 - 60;
+  suns.forEach((s,i) => {
+    const a = (i / Math.max(1,suns.length)) * Math.PI * 2 - Math.PI/2;
+    grLayout.push({ n: s, x: cx + Math.cos(a)*R1, y: cy + Math.sin(a)*R1*0.82 });
+  });
+  nodes.filter(n => n.kind === "planet" || n.kind === "cluster").forEach(p => {
+    const par = grLayout.find(l => l.n.node_key === p.parent_key) || grLayout[0];
+    const k = grLayout.length;
+    const a = k * 2.399;
+    const rr = 34 + grMassToR(par.n.mass) + 26 + (k % 3) * 14;
+    grLayout.push({ n: p, x: par.x + Math.cos(a)*rr, y: par.y + Math.sin(a)*rr*0.9 });
+  });
+  grX.strokeStyle = "rgba(230,232,238,0.13)"; grX.lineWidth = 1;
+  grEdges.forEach(e => {
+    const a = grLayout.find(l => l.n.node_key === e.from_key), b = grLayout.find(l => l.n.node_key === e.to_key);
+    if(a && b){ grX.beginPath(); grX.moveTo(a.x,a.y); grX.lineTo(b.x,b.y); grX.stroke(); }
+  });
+  grLayout.forEach(l => {
+    const r = grMassToR(l.n.mass);
+    const gold = l.n.kind === "core" || (l.n.view === "laws" && l.n.kind === "sun");
+    const glow = grX.createRadialGradient(l.x,l.y,0,l.x,l.y,r+14);
+    glow.addColorStop(0, gold ? "rgba(212,175,55,0.45)" : "rgba(230,232,238,0.30)");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    grX.fillStyle = glow; grX.beginPath(); grX.arc(l.x,l.y,r+14,0,7); grX.fill();
+    grX.fillStyle = gold ? "#d4af37" : (l.n.kind === "sun" ? "#e6e8ee" : "#6b7080");
+    grX.beginPath(); grX.arc(l.x,l.y,Math.max(2.5,r),0,7); grX.fill();
+    if(l.n.kind === "core" || l.n.kind === "sun"){
+      grX.fillStyle = "#9399a8"; grX.font = "10px system-ui"; grX.textAlign = "center";
+      const lab = l.n.label.length > 26 ? l.n.label.slice(0,24) + "…" : l.n.label;
+      grX.fillText(lab, l.x, l.y + r + 13);
+    }
+  });
+}
+grC.addEventListener("click", (ev) => {
+  const rect = grC.getBoundingClientRect();
+  const sx = (ev.clientX - rect.left) * (grC.width / rect.width);
+  const sy = (ev.clientY - rect.top) * (grC.height / rect.height);
+  let best = null, bd = 1e9;
+  grLayout.forEach(l => { const d = (l.x-sx)*(l.x-sx)+(l.y-sy)*(l.y-sy); if(d < bd){ bd = d; best = l; } });
+  if(!best || bd > 40*40) return;
+  const n = best.n, meta = n.meta || {};
+  const kindRu = { core:"Солнце-ядро", sun:"Солнце", planet:"Орбита", cluster:"Скопление" }[n.kind] || n.kind;
+  document.getElementById("gr-info").innerHTML =
+    '<p class="note"><b style="color:#e6e8ee">' + esc(n.label) + "</b> · " + esc(kindRu) +
+    " · гравитационная масса M = " + esc(n.mass) +
+    (meta.law ? " · закон: " + esc(meta.law) : "") +
+    (meta.status ? " · статус: " + esc(meta.status) : "") +
+    (meta.type ? " · тип: " + esc(meta.type) : "") + "</p>";
+});
+document.querySelectorAll(".gr-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".gr-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); grView = b.dataset.view; grDraw();
+}));
+grLoad().catch(()=>{ document.getElementById("gr-info").innerHTML = '<p class="note">Карта летит с сервера... обнови страницу.</p>'; });
+} catch(err) { try { document.getElementById("gr-info").innerHTML = '<p class="note">Карта отдыхает.</p>'; } catch(_){} }
+})();
+</script>
+</body>
+</html>
