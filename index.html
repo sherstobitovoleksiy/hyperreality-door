@@ -1,145 +1,528 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FALCON WORLD · Единое окно Владельца</title>
-  <style>
-    :root {
-      --bg: #070709;
-      --panel: #101116;
-      --border: #262934;
-      --platinum: #e6e8ee;
-      --muted: #9399a8;
-      --gold: #c8a96a;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: var(--bg); color: var(--platinum); display: flex; flex-direction: column; min-height: 100vh; }
-    header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #0b0c10; }
-    header h1 { margin: 0; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
-    .status-pill { font-size: 12px; color: var(--platinum); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 999px; }
-    main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    #sites-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-    #sites-bar a { text-decoration: none; color: var(--platinum); background: var(--panel); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 12px; }
-    #sites-bar a:hover { border-color: var(--gold); color: var(--gold); }
-    #feed { flex: 1; min-height: 52vh; max-height: 64vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .msg { padding: 10px 12px; border-radius: 10px; background: #151720; border-left: 3px solid var(--border); line-height: 1.45; font-size: 14px; white-space: pre-wrap; }
-    .msg.owner { border-left-color: var(--gold); }
-    .msg.sol { border-left-color: #e07a3f; }
-    .msg.jimmy { border-left-color: #6ea8fe; }
-    .msg.gpt { border-left-color: #d8dee9; }
-    .meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
-    form { display: flex; gap: 10px; }
-    textarea { flex: 1; background: var(--panel); color: var(--platinum); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 15px; resize: none; height: 54px; }
-    button { background: var(--gold); color: #070709; font-weight: 700; border: none; border-radius: 10px; padding: 0 22px; font-size: 14px; cursor: pointer; }
-    a.royal{display:block;text-align:center;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:.08em;color:#070709;background:linear-gradient(135deg,#e6c98a,#c8a96a);border-radius:14px;padding:16px;margin-bottom:6px}
-  a.royal:hover{filter:brightness(1.08)}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>МИР АЛЕКСЕЯ · ЕДИНЫЙ ЗАЛ ВЛАДЕЛЬЦА</title>
+<style>
+:root{--bg:#070709;--panel:#101116;--border:#262934;--platinum:#e6e8ee;--muted:#9399a8;--gold:#c8a96a;--green:#5fbf77;--red:#e06a5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1a1712 0%,#0b0b0d 55%,#050506 100%);color:var(--platinum);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+header{width:100%;padding:16px;border-bottom:1px solid var(--border);text-align:center;background:rgba(11,12,16,.85)}
+header h1{margin:0;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pill{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--green);border:1px solid var(--green);padding:4px 12px;border-radius:999px}
+#ver-banner{display:none;width:100%;max-width:720px;margin:10px auto 0;padding:12px 16px;background:#1a1712;border:1px solid var(--gold);border-radius:12px;font-size:14px;font-weight:700;color:var(--gold);text-align:center;cursor:pointer}
+main{width:100%;max-width:720px;padding:16px 12px 40px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+#feed{min-height:40vh;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{padding:10px 12px;border-radius:10px;background:#151720;border-left:3px solid var(--border);line-height:1.45;font-size:14px;white-space:pre-wrap}
+.msg.owner{border-left-color:var(--gold)}
+.msg.sol{border-left-color:#e07a3f}
+.msg.jimmy{border-left-color:#6ea8fe}
+.msg.jimmy_auditor{border-left-color:#b48ce0}
+.msg.speaking{box-shadow:0 0 0 1px var(--gold)}
+.meta{font-size:10px;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em}
+form{display:flex;gap:8px;margin-top:10px}
+textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:15px;resize:none;height:54px;font-family:inherit}
+.btn{background:linear-gradient(135deg,#e6c98a,#c8a96a);color:#070709;font-weight:800;border:none;border-radius:10px;padding:0 18px;font-size:14px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5}
+.iconbtn{width:54px;background:#151720;color:var(--gold);font-size:20px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.iconbtn.rec{border-color:var(--red);color:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.55}}
+#voice{display:flex;gap:8px;margin-top:10px}
+#voice .btn{flex:1;padding:12px 10px;font-size:13px;letter-spacing:.04em}
+#voice .btn.on{background:linear-gradient(135deg,#c25245,#a83a2e);color:#fff}
+.taste-grid{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.taste-label{display:block;width:100%;padding:16px 14px;font-size:15.5px;font-weight:800;border-radius:12px;cursor:pointer;text-align:center}
+.taste-label.like{background:linear-gradient(135deg,#1d2b1f,#17341d);border:1px solid var(--green);color:#d7f2dd}
+.taste-label.face{background:linear-gradient(135deg,#1d2534,#141c33);border:1px solid #6ea8fe;color:#d7e3ff}
+.taste-label.rework{background:linear-gradient(135deg,#2b241d,#332a17);border:1px solid var(--gold);color:#f2e3c7}
+.taste-label.dislike{background:linear-gradient(135deg,#2b1d1d,#341717);border:1px solid var(--red);color:#f2d7d7}
+.taste-label:active{transform:scale(.98)}
+.vis-input{position:absolute;width:1px;height:1px;opacity:0.01;overflow:hidden;z-index:-1}
+#thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+#thumbs img.dis{filter:grayscale(.7) sepia(.2);border-color:var(--red)}
+#thumbs .vid{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#151720;border:1px solid var(--border);border-radius:10px}
+#gal-more{display:none;width:100%;margin-top:10px;padding:12px;background:#151720;color:var(--gold);border:1px solid var(--gold);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+#taste-log{margin-top:8px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;max-height:160px;overflow-y:auto}
+#taste-prog{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.prog-row{background:#151720;border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.prog-name{font-size:12px;font-weight:700;color:var(--platinum);display:flex;justify-content:space-between}
+.prog-name .pct{color:var(--gold)}
+.prog-bar{height:6px;background:#0b0b0d;border-radius:999px;margin-top:6px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#c8a96a,#e6c98a);border-radius:999px;transition:width .2s}
+.prog-row.done{border-color:var(--green)}
+.prog-row.fail{border-color:var(--red)}
+.prog-status{font-size:11px;color:var(--muted);margin-top:4px}
+.rework{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.rw-pair{display:flex;gap:8px}
+.rw-pair a{flex:1;text-decoration:none;background:#151720;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:11px;color:var(--platinum)}
+.rw-pair img{width:100%;height:96px;object-fit:cover;display:block}
+.rw-pair span{display:block;padding:6px 8px}
+.gal{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.gal a{width:calc(50% - 5px);min-width:150px;display:block;text-decoration:none;color:var(--platinum);background:#151720;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px}
+.gal img{width:100%;height:110px;object-fit:cover;display:block}
+.gal span{display:block;padding:8px 10px}
+.gr-frame{width:100%;height:640px;border:1px solid var(--border);border-radius:12px;background:#070709}
+.note{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0}
+a.tile{display:flex;align-items:center;justify-content:space-between;padding:12px;margin-bottom:8px;background:#151720;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--platinum);font-size:14px;font-weight:600}
+a.tile:hover{border-color:var(--gold)}
+a.tile span{color:var(--muted);font-size:11px}
 </style>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#070709" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FALCON WORLD" />
-  <link rel="apple-touch-icon" href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/p06_result_lambo_nero_v1.jpg" />
+<meta name="theme-color" content="#070709" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ЕДИНЫЙ ЗАЛ" />
+<link rel="apple-touch-icon" href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/p06_result_lambo_nero_v1.jpg" />
 </head>
 <body>
-<div id="showcase-top" style="width:100%;padding:18px 16px;background:linear-gradient(180deg,#101116,#0b0c10);border-bottom:1px solid #262934;">
-    <div style="font-size:20px;font-weight:900;color:#e6e8ee;letter-spacing:1px;">ВИТРИНА · ГОТОВЫЕ ПРОВЕРЕННЫЕ РАБОТЫ</div>
-    <div style="font-size:14px;color:#c8a96a;margin-top:6px;">10c: 3 артефакта · Совет 3/3 PASS · SHA-256 verified</div>
-    <div style="font-size:14px;color:#9399a8;margin-top:4px;">Квитанции 11–18: папка Falcon World на Google Drive</div>
-    <div style="font-size:15px;font-weight:700;color:#7ee787;margin-top:8px;">СОВЕТ 3/3: АКТИВЕН · МАНДАТ ВЛАДЕЛЬЦА: ВКЛ · НУЛЬ КЛИКОВ</div>
-  </div>
-  <header>
-    <h1>FALCON WORLD · ОДНА КНОПКА</h1>
-    <span class="status-pill" id="conn-status">СОВЕТ ДИРЕКТОРОВ (2 × GEMINI + MISTRAL) · ОБЩАЯ ПАМЯТЬ · R/W ACTIVE</span>
-  </header>
-  <main>
-    <a class="royal" href="cabinet.html" style="background:linear-gradient(135deg,#c25245,#a83a2e);color:#ffffff">ВЛАДЕЛЕЦ · ВОЙТИ В СВОЙ КАБИНЕТ (БЕЗ ВХОДА)</a>
-    <a class="royal" href="mir.html" style="background:linear-gradient(135deg,#2b3a67,#101a3a);color:#e6e8ee">✦ ЕДИНЫЙ ЗАЛ ВЛАДЕЛЬЦА · ЧАТ + СОВЕТ ВСЛУХ + ВКУС ✦</a>
-    <a class="royal" id="start-btn" href="https://xugmijuwrntoquoxywaa.supabase.co/auth/v1/authorize?provider=google&scopes=openid%20email%20profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdrive%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fgmail.readonly%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdocuments%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fspreadsheets%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.readonly&access_type=offline&prompt=consent&redirect_to=https%3A%2F%2Fsherstobitovoleksiy.github.io%2Fhyperreality-door%2Froyal-entry.html">СТАРТ · КОРОЛЕВСКИЙ ВХОД ВЛАДЕЛЬЦА</a>
-    <nav id="sites-bar"></nav>
-    <section id="feed"></section>
-    <form id="chat-form">
-      <textarea id="msg-input" placeholder="Одно сообщение для всей системы (Джимми-Архитектор · Соль-Исполнитель · Джимми-Аудитор)..."></textarea>
-      <button type="submit">ОТПРАВИТЬ</button>
-    </form>
-  </main>
-  <script>
-    const DISPATCHER = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-world-dispatcher";
-    const FALLBACK_ROOM = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room";
-    const SITES_API = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-sites";
+<header>
+<h1>СОВЕТ ДИРЕКТОРОВ (2 × GEMINI + MISTRAL) · ОБЩАЯ ПАМЯТЬ</h1>
+<span class="pill">✓ Вы уже внутри · Совет 3/3 · живые голоса · 4 контура вкуса · нуль кликов</span>
+</header>
+<div id="ver-banner">⚡ Доступна новая версия кабинета — нажмите, чтобы обновиться</div>
+<main>
 
-    async function loadSites() {
-      try {
-        const r = await fetch(SITES_API);
-        if (!r.ok) return;
-        const data = await r.json();
-        const bar = document.getElementById("sites-bar");
-        bar.innerHTML = "";
-        for (const site of (data.sites || [])) {
-          if (!site.url) continue;
-          const a = document.createElement("a");
-          a.href = site.url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.textContent = site.title || site.url;
-          bar.appendChild(a);
-        }
-      } catch (_) {}
-    }
+<div class="card">
+<h2>Единый чат с общей памятью (Джимми-Архитектор · Соль-Исполнитель · Джимми-Аудитор)</h2>
+<section id="feed"></section>
+<form id="chat-form">
+<textarea id="msg-input" placeholder="Одно сообщение для всей системы..."></textarea>
+<button type="button" id="mic" class="iconbtn" title="Сказать голосом">🎙</button>
+<button type="submit" id="send" class="btn">ОТПРАВИТЬ</button>
+</form>
+<div id="voice">
+<button class="btn" id="voice-toggle">🔊 Совет Директоров вслух: ВЫКЛ</button>
+<button class="btn" id="voice-pause">⏸ Пауза</button>
+</div>
+<p class="note">Директора видят строгую серверную сводку базы (каноны 19–29, число эталонов вкуса, твои проекты) и отвечают по реальным данным. Кнопка 🔊 озвучивает заседание живыми нейронными голосами.</p>
+</div>
 
-    async function loadFeed() {
-      let resp = await fetch(DISPATCHER + "?limit=60").catch(() => null);
-      if (!resp || !resp.ok) resp = await fetch(FALLBACK_ROOM + "?limit=60").catch(() => null);
-      if (!resp || !resp.ok) return;
-      const data = await resp.json();
-      const rows = data.messages || data.items || [];
-      const feed = document.getElementById("feed");
-      feed.innerHTML = "";
-      for (const m of rows) {
-        const actor = (m.actor || m.sender || "owner").toLowerCase();
-        const div = document.createElement("div");
-        div.className = "msg " + actor;
-        div.innerHTML = `<div class="meta">${actor} · ${m.created_at || ""}</div>` + escapeHtml(m.content || m.text || "");
-        feed.appendChild(div);
-      }
-      feed.scrollTop = feed.scrollHeight;
-    }
+<div class="card">
+<h2>Четыре контура вкуса — прямая загрузка (очередь ×3, поток без Base64, живые прогресс-бары)</h2>
+<div class="taste-grid">
+<label class="taste-label like" for="input-like">✦ ВКУС: ЦВЕТ, ЧЁРНЫЙ, СТРУКТУРА</label>
+<label class="taste-label face" for="input-face">👤 УСТАНОВЛЕННЫЕ ЛИЦА ПЕРСОНАЖЕЙ</label>
+<label class="taste-label rework" for="input-rework">♻️ ИДЕЯ СУПЕР · ПЕРЕДЕЛАТЬ ЦВЕТ И ФЭШН</label>
+<label class="taste-label dislike" for="input-dislike">✕ НЕ НРАВИТСЯ · АНТИПРИМЕРЫ</label>
+</div>
+<input id="input-like" class="vis-input" type="file" multiple accept="image/*,video/*" />
+<input id="input-face" class="vis-input" type="file" multiple accept="image/*" />
+<input id="input-rework" class="vis-input" type="file" multiple accept="image/*" />
+<input id="input-dislike" class="vis-input" type="file" multiple accept="image/*,video/*" capture="environment" />
+<div id="taste-prog"></div>
+<div id="thumbs"></div>
+<button type="button" id="gal-more">Показать ещё</button>
+<div id="taste-log"></div>
+<p class="note">Файлы идут строгой очередью по 3 за раз, прямым бинарным потоком в Storage. Для каждого фото и видео виден живой прогресс: мегабайты, процент и квитанция приёма. Из фото «Вкус» берутся только глубокий чёрный, палитра, свет и структурность.</p>
+</div>
 
-    function escapeHtml(s) {
-      const d = document.createElement("div");
-      d.textContent = String(s);
-      return d.innerHTML;
-    }
+<div class="card" id="gravity">
+<h2>Гравитационная карта · Созвездие Мира (изолированный модуль)</h2>
+<iframe class="gr-frame" src="gravity.html" title="Гравитационная карта" loading="lazy"></iframe>
+</div>
 
-    document.getElementById("chat-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("msg-input");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-      let resp = await fetch(DISPATCHER, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ room: "hyperreality-door", actor: "owner", text })
-      }).catch(() => null);
-      if (!resp || !resp.ok) {
-        await fetch(FALLBACK_ROOM, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text })
-        });
-      }
-      await loadFeed();
-    });
+<div class="card">
+<h2>Спасённые идеи · Было → Стало (Совет 3/3 PASS)</h2>
+<div class="rework" id="rework-list"><p class="note">Здесь появятся пересобранные кадры из «Идея супер». Цех генерации сейчас на паузе по слову владельца — очередь не теряется.</p></div>
+</div>
 
-    loadSites();
-    loadFeed();
-    setInterval(loadFeed, 5000);
-  </script>
+<div class="card">
+<h2>Галерея проверенных работ (Совет 3/3 PASS)</h2>
+<div class="gal">
+<a href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/p06/P06_HERO_RETOUCH_FINAL_20261204.png" target="_blank" rel="noopener"><img src="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/p06/P06_HERO_RETOUCH_FINAL_20261204.png" alt="P06"><span>P06 · A380 × Lamborghini · SHA-256 verified</span></a>
+<a href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-01-COVER/cover_odin_v_odin_v7.png" target="_blank" rel="noopener"><img src="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-01-COVER/cover_odin_v_odin_v7.png" alt="Обложка"><span>«Один в один» · эталон обложки · сокол-сигнал</span></a>
+<a href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/kartina_odin_v_odin_v1.png" target="_blank" rel="noopener"><img src="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/kartina_odin_v_odin_v1.png" alt="Картина"><span>«Один в один» · картина</span></a>
+<a href="vitrina.html"><img src="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/p06_source.jpg" alt="Витрина"><span>Вся витрина проверенных работ →</span></a>
+</div>
+</div>
+
+<div class="card">
+<h2>Мой мир</h2>
+<a class="tile" href="cabinet.html">Мой кабинет <span>без входа</span></a>
+<a class="tile" href="index.html">Единое окно · одна кнопка <span>FALCON WORLD</span></a>
+</div>
+
+</main>
+<audio id="council-audio" playsinline webkit-playsinline x5-playsinline preload="auto" style="position:absolute;width:1px;height:1px;opacity:0.01"></audio>
 
 <script>
-(function(){try{fetch('version.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j.version&&localStorage.getItem('falcon_door_v')!==j.version){var b=document.createElement('div');b.textContent='⚡ Доступна новая версия — открыть живой кабинет';b.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:9999;background:#1a1712;border:1px solid #c8a96a;color:#c8a96a;font-weight:700;padding:12px;border-radius:12px;text-align:center;font-family:sans-serif;cursor:pointer';b.onclick=function(){localStorage.setItem('falcon_door_v',j.version);location.href='mir.html?v='+j.version;};document.body.appendChild(b);}}).catch(function(){});}catch(e){}})();
+(function(){
+try {
+const APP_VERSION = "2026.12.04.17";
+window.FALCON_CORE = { version: APP_VERSION, ok: true };
+const BOARDROOM = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-unified-boardroom";
+const feed = document.getElementById("feed");
+const TITLE_OF = { jimmy: "Джимми-Архитектор", jimmy_auditor: "Джимми-Аудитор", sol: "Соль-Исполнитель", owner: "Алексей (владелец)" };
+function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+function addMsg(actor, text, created){
+  const div = document.createElement("div");
+  div.className = "msg " + actor;
+  div.dataset.actor = actor;
+  div.innerHTML = '<div class="meta">' + esc(TITLE_OF[actor] || actor) + " · " + esc(created || "") + "</div>" + esc(text || "");
+  feed.appendChild(div);
+  feed.scrollTop = feed.scrollHeight;
+  return div;
+}
+window.FALCON_addMsg = addMsg;
+async function loadHistory(){
+  const r = await fetch(BOARDROOM + "?mode=history");
+  if(!r.ok) return;
+  const data = await r.json();
+  const rows = data.history || [];
+  feed.innerHTML = "";
+  for(const m of rows) addMsg(String(m.actor||"owner").toLowerCase(), m.content, (m.created_at||"").slice(11,16));
+}
+document.getElementById("chat-form").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const input = document.getElementById("msg-input");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  const send = document.getElementById("send");
+  send.disabled = true; send.textContent = "СОВЕТ...";
+  addMsg("owner", text, new Date().toLocaleTimeString("ru-RU"));
+  try{
+    const r = await fetch(BOARDROOM, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ mode:"round", text }) });
+    const j = await r.json().catch(()=>({}));
+    const replies = j.replies || [];
+    for(const rep of replies){
+      const el = addMsg(rep.actor, rep.text, new Date().toLocaleTimeString("ru-RU"));
+      if(window.FALCON_speak) window.FALCON_speak(rep, el);
+    }
+    if(!replies.length) addMsg("sol", "Совет формирует ответ...", new Date().toLocaleTimeString("ru-RU"));
+  }catch(_){ addMsg("sol", "Сеть: повтори отправку.", new Date().toLocaleTimeString("ru-RU")); }
+  send.disabled = false; send.textContent = "ОТПРАВИТЬ";
+});
+loadHistory().catch(()=>{});
+async function checkVersion(){
+  try{
+    const r = await fetch("version.json?v=" + Date.now(), { cache: "no-store" });
+    const j = await r.json();
+    if(j.version && j.version !== APP_VERSION){
+      const b = document.getElementById("ver-banner");
+      b.style.display = "block";
+      b.onclick = ()=> location.replace("mir.html?v=" + j.version);
+    }
+  }catch(_){}
+}
+checkVersion();
+setInterval(checkVersion, 60000);
+} catch(err) { try { document.getElementById("feed").innerHTML = '<div class="msg sol">Ядро чата отдыхает секунду — обнови страницу.</div>'; } catch(_){} }
+})();
 </script>
+
+<script>
+(function(){
+try {
+const TTS = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-voice-tts";
+const STT = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-voice-stt";
+const councilAudio = document.getElementById("council-audio");
+const DIRECTOR_ID_OF = { jimmy:"1", jimmy_auditor:"2", sol:"3" };
+let voiceOn = false, paused = false, playQueue = [], playing = false, audioUnlocked = false;
+const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function unlockAudio(){
+  if(audioUnlocked) return true;
+  try{
+    councilAudio.src = SILENT_WAV;
+    const p = councilAudio.play();
+    if(p && p.catch) p.catch(()=>{});
+    councilAudio.pause();
+    audioUnlocked = true;
+  }catch(_){}
+  return audioUnlocked;
+}
+document.addEventListener("touchstart", unlockAudio, { passive:true });
+document.addEventListener("click", unlockAudio, { passive:true });
+const vt = document.getElementById("voice-toggle");
+const vp = document.getElementById("voice-pause");
+vt.addEventListener("click", ()=>{
+  unlockAudio();
+  voiceOn = !voiceOn; paused = false;
+  vt.classList.toggle("on", voiceOn);
+  vt.textContent = voiceOn ? "🔊 Совет Директоров вслух: ВКЛ" : "🔊 Совет Директоров вслух: ВЫКЛ";
+});
+vp.addEventListener("click", ()=>{
+  paused = !paused;
+  if(paused){ try{ councilAudio.pause(); }catch(_){} }
+  else { try{ councilAudio.play(); }catch(_){} }
+  vp.textContent = paused ? "▶ Продолжить" : "⏸ Пауза";
+});
+window.FALCON_speak = function(rep, el){ playQueue.push({ rep, el }); pump(); };
+async function pump(){
+  if(playing || paused || !voiceOn) return;
+  const item = playQueue.shift();
+  if(!item) return;
+  playing = true;
+  try{
+    const r = await fetch(TTS, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ director: DIRECTOR_ID_OF[item.rep.actor] || "1", text: item.rep.text }) });
+    const j = await r.json().catch(()=>({}));
+    if(j.ok && j.data_uri){
+      item.el.classList.add("speaking");
+      await new Promise((res)=>{
+        councilAudio.src = j.data_uri;
+        councilAudio.onended = res;
+        councilAudio.onerror = res;
+        const p = councilAudio.play();
+        if(p && p.catch) p.catch(res);
+      });
+      item.el.classList.remove("speaking");
+    }
+  }catch(_){}
+  playing = false;
+  pump();
+}
+const mic = document.getElementById("mic");
+let mediaStream = null, mediaRec = null, recChunks = [], recActive = false;
+mic.addEventListener("click", async ()=>{
+  if(recActive){ try{ mediaRec && mediaRec.stop(); }catch(_){} return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(SR){
+      const rec = new SR();
+      rec.lang = "ru-RU"; rec.interimResults = false;
+      mic.classList.add("rec");
+      rec.onresult = (ev)=>{ document.getElementById("msg-input").value = ev.results[0][0].transcript; };
+      rec.onend = ()=> mic.classList.remove("rec");
+      rec.onerror = ()=> mic.classList.remove("rec");
+      rec.start();
+    } else { mic.textContent = "✕"; setTimeout(()=> mic.textContent = "🎙", 1500); }
+    return;
+  }
+  try{
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mime = MediaRecorder.isTypeSupported && (MediaRecorder.isTypeSupported("audio/webm") || MediaRecorder.isTypeSupported("audio/mp4"))
+      ? (MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4") : "";
+    mediaRec = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+    recChunks = [];
+    mediaRec.ondataavailable = (ev)=>{ if(ev.data && ev.data.size) recChunks.push(ev.data); };
+    mediaRec.onstop = async ()=>{
+      recActive = false; mic.classList.remove("rec");
+      try{ mediaStream.getTracks().forEach(t=>t.stop()); }catch(_){}
+      const blob = new Blob(recChunks, { type: mediaRec.mimeType || "audio/webm" });
+      if(!blob.size) return;
+      mic.textContent = "…";
+      try{
+        const b64 = await new Promise((res, rej)=>{ const fr = new FileReader(); fr.onload = ()=>res(String(fr.result).split(",")[1]||""); fr.onerror = rej; fr.readAsDataURL(blob); });
+        const r = await fetch(STT, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ mode:"stt", mime: blob.type || "audio/webm", audio_b64: b64 }) });
+        const j = await r.json().catch(()=>({}));
+        const text = String(j.text || "").trim();
+        if(text){
+          document.getElementById("msg-input").value = text;
+          document.getElementById("chat-form").dispatchEvent(new Event("submit", { cancelable:true }));
+        } else {
+          const add = window.FALCON_addMsg; if(add) add("sol", "Речь не распознана — скажи ещё раз.", new Date().toLocaleTimeString("ru-RU"));
+        }
+      }catch(_){ const add = window.FALCON_addMsg; if(add) add("sol", "Микрофон: сеть. Повтори.", new Date().toLocaleTimeString("ru-RU")); }
+      mic.textContent = "🎙";
+    };
+    mediaRec.start();
+    recActive = true;
+    mic.classList.add("rec");
+  }catch(_){ mic.textContent = "✕"; setTimeout(()=> mic.textContent = "🎙", 1500); }
+});
+} catch(err) { try { const m = document.getElementById("mic"); if(m) m.style.display = "none"; } catch(_){} }
+})();
+</script>
+
+<script>
+(function(){
+try {
+const TASTE = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-taste-intake";
+const log = document.getElementById("taste-log");
+const thumbs = document.getElementById("thumbs");
+const galMore = document.getElementById("gal-more");
+const progBox = document.getElementById("taste-prog");
+const PREVIEWS = [];
+let shown = 0;
+const PAGE = 24;
+function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+function makeProg(file, polarity){
+  const row = document.createElement("div");
+  row.className = "prog-row";
+  row.innerHTML = '<div class="prog-name"><span>' + esc(file.name.slice(0,28)) + '</span><span class="pct">0%</span></div>'
+    + '<div class="prog-bar"><div class="prog-fill"></div></div>'
+    + '<div class="prog-status">' + esc(polarity) + " · 0 из " + (file.size/1048576).toFixed(1) + " МБ</div>";
+  progBox.appendChild(row);
+  return {
+    row,
+    set: function(pct, loaded){
+      row.querySelector(".pct").textContent = pct + "%";
+      row.querySelector(".prog-fill").style.width = pct + "%";
+      row.querySelector(".prog-status").textContent = polarity + " · " + (loaded/1048576).toFixed(1) + " из " + (file.size/1048576).toFixed(1) + " МБ";
+    },
+    done: function(msg){ row.classList.add("done"); row.querySelector(".pct").textContent = "✓"; row.querySelector(".prog-status").textContent = msg; },
+    fail: function(msg){ row.classList.add("fail"); row.querySelector(".pct").textContent = "✕"; row.querySelector(".prog-status").textContent = msg; }
+  };
+}
+function makeThumb(file, dis){
+  return new Promise((res)=>{
+    if(!file.type || file.type.indexOf("image") !== 0){
+      PREVIEWS.push({ url:null, dis, name:file.name });
+      return res();
+    }
+    const obj = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const k = Math.min(1, 160 / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(img.width * k));
+        cv.height = Math.max(1, Math.round(img.height * k));
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        PREVIEWS.push({ url: cv.toDataURL("image/jpeg", 0.6), dis });
+      }catch(_){ PREVIEWS.push({ url:null, dis, name:file.name }); }
+      URL.revokeObjectURL(obj);
+      res();
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(obj); PREVIEWS.push({ url:null, dis, name:file.name }); res(); };
+    img.src = obj;
+  });
+}
+function renderPreviews(){
+  thumbs.innerHTML = "";
+  const slice = PREVIEWS.slice(0, shown + PAGE);
+  for(const p of slice){
+    if(p.url){
+      const im = document.createElement("img");
+      im.src = p.url;
+      if(p.dis) im.className = "dis";
+      thumbs.appendChild(im);
+    } else {
+      const d = document.createElement("div");
+      d.className = "vid";
+      d.textContent = "🎬";
+      thumbs.appendChild(d);
+    }
+  }
+  shown = Math.min(shown + PAGE, PREVIEWS.length);
+  if(shown < PREVIEWS.length){
+    galMore.style.display = "block";
+    galMore.textContent = "Показать ещё (" + (PREVIEWS.length - shown) + ")";
+  } else {
+    galMore.style.display = "none";
+  }
+}
+galMore.addEventListener("click", renderPreviews);
+function shaOf(file){
+  return new Promise((res)=>{
+    if(file.size > 8 * 1024 * 1024) return res("");
+    try{
+      const fr = new FileReader();
+      fr.onload = async ()=>{
+        try{
+          const d = await crypto.subtle.digest("SHA-256", fr.result);
+          res([...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join(""));
+        }catch(_){ res(""); }
+      };
+      fr.onerror = ()=>res("");
+      fr.readAsArrayBuffer(file);
+    }catch(_){ res(""); }
+  });
+}
+function uploadWithProgress(file, polarity){
+  return new Promise(async (resolve)=>{
+    const bar = makeProg(file, polarity);
+    try{
+      const sha = await shaOf(file);
+      const headers = { "content-type": file.type || "application/octet-stream", "x-polarity": polarity, "x-name": file.name, "x-mime": file.type || "application/octet-stream" };
+      if(sha) headers["x-sha256"] = sha;
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", TASTE, true);
+      for(const k in headers) xhr.setRequestHeader(k, headers[k]);
+      xhr.upload.onprogress = (ev)=>{
+        if(ev.lengthComputable){
+          const pct = Math.min(99, Math.round(ev.loaded / ev.total * 100));
+          bar.set(pct, ev.loaded);
+        }
+      };
+      xhr.onload = ()=>{
+        let j = {};
+        try{ j = JSON.parse(xhr.responseText); }catch(_){}
+        if(xhr.status >= 200 && xhr.status < 300 && j.ok){
+          const labels = { LIKE:"эталон вкуса", FACE_CANON:"лицо в реестр", REWORK_IDEA:"идея Совету", DISLIKE:"антипример" };
+          const msg = "✓ " + (labels[polarity] || polarity) + " · " + j.bytes + " Б" + (j.sha256 ? " · SHA-256 " + String(j.sha256).slice(0,12) + "…" : "");
+          bar.done(msg);
+          log.textContent += "✓ " + file.name + " · " + msg + "
+";
+          resolve(true);
+        } else {
+          bar.fail("ошибка приёма (" + String(j.error || xhr.status) + ")");
+          log.textContent += "✗ " + file.name + " · ошибка приёма (" + String(j.error || xhr.status) + ")
+";
+          resolve(false);
+        }
+        log.scrollTop = log.scrollHeight;
+      };
+      xhr.onerror = ()=>{
+        bar.fail("сеть: файл не дошёл, повтори");
+        log.textContent += "✗ " + file.name + " · сеть
+";
+        log.scrollTop = log.scrollHeight;
+        resolve(false);
+      };
+      xhr.send(file);
+    }catch(e){
+      bar.fail("подготовка файла не удалась");
+      resolve(false);
+    }
+  });
+}
+async function handleTaste(fileList, polarity){
+  const files = [...fileList];
+  if(!files.length) return;
+  log.textContent += "▶ Очередь: " + files.length + " файл(ов), поток ×3, живые прогресс-бары
+";
+  log.scrollTop = log.scrollHeight;
+  await Promise.all([0,1,2].map(()=> (async()=>{
+    while(files.length){
+      const f = files.shift();
+      await makeThumb(f, polarity === "DISLIKE");
+      renderPreviews();
+      await uploadWithProgress(f, polarity);
+    }
+  })()));
+  log.textContent += "■ Очередь завершена
+";
+  log.scrollTop = log.scrollHeight;
+}
+document.getElementById("input-like").onchange = e => { handleTaste(e.target.files, "LIKE"); e.target.value = ""; };
+document.getElementById("input-face").onchange = e => { handleTaste(e.target.files, "FACE_CANON"); e.target.value = ""; };
+document.getElementById("input-rework").onchange = e => { handleTaste(e.target.files, "REWORK_IDEA"); e.target.value = ""; };
+document.getElementById("input-dislike").onchange = e => { handleTaste(e.target.files, "DISLIKE"); e.target.value = ""; };
+} catch(err) { try { document.getElementById("taste-log").textContent = "Контур загрузки отдыхает — обнови страницу."; } catch(_){} }
+})();
+</script>
+
+<script>
+(function(){
+try {
+const BOARDROOM = "https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-unified-boardroom";
+function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
+async function loadRework(){
+  const r = await fetch(BOARDROOM + "?mode=vitrine");
+  if(!r.ok) return;
+  const data = await r.json();
+  const items = (data.vitrine || []).filter(v => v.kind === "REWORK_DONE");
+  if(!items.length) return;
+  const list = document.getElementById("rework-list");
+  list.innerHTML = "";
+  for(const it of items){
+    const pair = document.createElement("div");
+    pair.className = "rw-pair";
+    pair.innerHTML = '<a href="' + esc(it.source_url) + '" target="_blank" rel="noopener"><img src="' + esc(it.source_url) + '" alt="Было"><span>БЫЛО · идея</span></a><a href="' + esc(it.image_url) + '" target="_blank" rel="noopener"><img src="' + esc(it.image_url) + '" alt="Стало"><span>СТАЛО · вкус Алексея · Совет 3/3 PASS</span></a>';
+    list.appendChild(pair);
+    if(it.note){ const n = document.createElement("p"); n.className = "note"; n.textContent = it.note.slice(0, 220); list.appendChild(n); }
+  }
+}
+loadRework().catch(()=>{});
+} catch(err) { }
+})();
+</script>
+
 </body>
 </html>
