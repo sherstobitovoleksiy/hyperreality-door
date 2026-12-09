@@ -3,109 +3,140 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ГРАВИТАЦИОННАЯ КАРТА · СОЗВЕЗДИЕ МИРА</title>
+<title>ВСЕЛЕННАЯ FALCON · Гравитационная карта · 3D</title>
 <style>
-:root{--bg:#070709;--panel:#101116;--border:#262934;--platinum:#e6e8ee;--muted:#9399a8;--gold:#d4af37}
+:root{--bg:#070709;--panel:#101116;--border:#262934;--platinum:#e6e8ee;--muted:#9399a8;--gold:#C8A96A;--gold2:#d4af37}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:var(--bg);color:var(--platinum)}
-main{padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;min-height:100vh;justify-content:center}
+main{padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;min-height:100vh}
 h1{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0;text-align:center}
-.gr-toggle{display:flex;gap:8px}
+.gr-toggle{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .gr-btn{background:#101116;border:1px solid #262934;color:#9399a8;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.gr-btn.active{border-color:var(--gold);color:#e6e8ee;box-shadow:0 0 12px rgba(212,175,55,.25)}
-canvas{width:100%;max-width:680px;height:auto;background:#070709;border:1px solid #262934;border-radius:12px;display:block}
-#gr-info{min-height:48px;max-width:680px;width:100%}
+.gr-btn.active{border-color:var(--gold);color:#e6e8ee;box-shadow:0 0 12px rgba(200,169,106,.25)}
+.stage{width:100%;max-width:760px;position:relative}
+canvas{width:100%;height:auto;background:#070709;border:1px solid #262934;border-radius:12px;display:block}
+#universe-canvas{height:480px;cursor:grab}
+#map2d-canvas{max-width:680px}
+#earth3d{width:100%;height:480px;border:1px solid #262934;border-radius:12px;overflow:hidden;background:#070709;display:none}
+#earth3d-inner{width:100%;height:100%}
+#gr-info{min-height:48px;max-width:760px;width:100%}
 .note{color:var(--muted);font-size:12px;line-height:1.55;margin:0}
+.gold{color:var(--gold)}
 </style>
 </head>
 <body>
 <main>
-<h1>Гравитационная карта · Созвездие Мира</h1>
-<div class="gr-toggle"><button type="button" class="gr-btn active" data-view="projects">По проектам</button><button type="button" class="gr-btn" data-view="laws">По сквозным законам</button></div>
-<canvas id="gr-canvas" width="680" height="440"></canvas>
-<div id="gr-info"><p class="note">Единый граф: 3 383 кирпича памяти · 2 014 ресурсов · 4 398 рёбер связей · 22 проекта · 105 эталонов вкуса. Клик по узлу открывает массу и статус.</p></div>
+<h1>Вселенная Falcon · Гравитационная карта · Вселенная ↔ Земля 3D</h1>
+<div class="gr-toggle">
+<button type="button" class="gr-btn active" data-view="universe">Вселенная 3D</button>
+<button type="button" class="gr-btn" data-view="map2d">Карта 2D</button>
+<button type="button" class="gr-btn" data-view="earth">Земля 3D</button>
+</div>
+<div class="stage"><canvas id="universe-canvas" width="760" height="480"></canvas></div>
+<div class="stage" style="display:none" id="map2d-stage"><canvas id="map2d-canvas" width="680" height="440"></canvas></div>
+<div class="stage" id="earth3d"><div id="earth3d-inner"></div></div>
+<div id="gr-info"><p class="note">Загрузка живого графа из Supabase…</p></div>
 </main>
 <script>
 (function(){
-try {
-const GR_REST = "https://xugmijuwrntoquoxywaa.supabase.co/rest/v1";
-const GR_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Z21panV3cm50b3F1b3h5d2FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDU4ODYsImV4cCI6MjA5ODA4MTg4Nn0.6gjzFgJAPKhMjbNrPa0QE2v74PW4gDWBbXbXqHiB5eY";
-let grNodes = [], grEdges = [], grView = "projects", grLayout = [];
-const grC = document.getElementById("gr-canvas"), grX = grC.getContext("2d");
-function esc(s){const d=document.createElement("div");d.textContent=String(s);return d.innerHTML}
-async function grLoad(){
-  const h = { apikey: GR_KEY, Authorization: "Bearer " + GR_KEY };
-  const [nr, er] = await Promise.all([
-    fetch(GR_REST + "/falcon_gravity_nodes?select=*", { headers: h }),
-    fetch(GR_REST + "/falcon_gravity_edges?select=*", { headers: h })
-  ]);
-  grNodes = await nr.json(); grEdges = await er.json();
-  grDraw();
+"use strict";
+/* anon key is public by design of Supabase RLS — rotate it in the Supabase dashboard if leaked; RLS policies are the real protection. */
+var GR_REST = "https://xugmijuwrntoquoxywaa.supabase.co/rest/v1";
+var GR_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Z21panV3cm50b3F1b3h5d2FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDU4ODYsImV4cCI6MjA5ODA4MTg4Nn0.6gjzFgJAPKhMjbNrPa0QE2v74PW4gDWBbXbXqHiB5eY";
+var NODES = [], EDGES = [], VIEW = "universe";
+var info = document.getElementById("gr-info");
+function esc(s){var d=document.createElement("div");d.textContent=String(s==null?"":s);return d.innerHTML;}
+function note(t){info.innerHTML = "<p class=\"note\">" + t + "</p>";}
+async function loadGraph(){
+  var h = { apikey: GR_KEY, Authorization: "Bearer " + GR_KEY };
+  var r = await Promise.all([fetch(GR_REST + "/falcon_gravity_nodes?select=*", {headers:h}), fetch(GR_REST + "/falcon_gravity_edges?select=*", {headers:h})]);
+  NODES = await r[0].json(); EDGES = await r[1].json();
+  if(!Array.isArray(NODES)) NODES = []; if(!Array.isArray(EDGES)) EDGES = [];
+  note("Живой граф загружен: узлов " + NODES.length + " · рёбер " + EDGES.length + " · Солнца проектов P00–P21 · клик по узлу — масса и статус. Колесо вниз — приближение к планете (Земля 3D).");
+  draw2d(); drawUniverse();
 }
-function grMassToR(m){ return Math.min(26, 3 + Math.sqrt(Math.max(1, m)) * 0.55); }
-function grDraw(){
-  const W = grC.width, H = grC.height, cx = W/2, cy = H/2;
-  grX.clearRect(0,0,W,H);
-  const nodes = grNodes.filter(n => n.view === grView);
-  const suns = nodes.filter(n => n.kind === "sun");
-  const core = nodes.find(n => n.kind === "core") || null;
-  grLayout = [];
-  if(core) grLayout.push({ n: core, x: cx, y: cy });
-  const R1 = Math.min(W,H)/2 - 60;
-  suns.forEach((s,i) => {
-    const a = (i / Math.max(1,suns.length)) * Math.PI * 2 - Math.PI/2;
-    grLayout.push({ n: s, x: cx + Math.cos(a)*R1, y: cy + Math.sin(a)*R1*0.82 });
-  });
-  nodes.filter(n => n.kind === "planet" || n.kind === "cluster").forEach(p => {
-    const par = grLayout.find(l => l.n.node_key === p.parent_key) || grLayout[0];
-    const k = grLayout.length;
-    const a = k * 2.399;
-    const rr = 34 + grMassToR(par.n.mass) + 26 + (k % 3) * 14;
-    grLayout.push({ n: p, x: par.x + Math.cos(a)*rr, y: par.y + Math.sin(a)*rr*0.9 });
-  });
-  grX.strokeStyle = "rgba(230,232,238,0.13)"; grX.lineWidth = 1;
-  grEdges.forEach(e => {
-    const a = grLayout.find(l => l.n.node_key === e.from_key), b = grLayout.find(l => l.n.node_key === e.to_key);
-    if(a && b){ grX.beginPath(); grX.moveTo(a.x,a.y); grX.lineTo(b.x,b.y); grX.stroke(); }
-  });
-  grLayout.forEach(l => {
-    const r = grMassToR(l.n.mass);
-    const gold = l.n.kind === "core" || (l.n.view === "laws" && l.n.kind === "sun");
-    const glow = grX.createRadialGradient(l.x,l.y,0,l.x,l.y,r+14);
-    glow.addColorStop(0, gold ? "rgba(212,175,55,0.45)" : "rgba(230,232,238,0.30)");
-    glow.addColorStop(1, "rgba(0,0,0,0)");
-    grX.fillStyle = glow; grX.beginPath(); grX.arc(l.x,l.y,r+14,0,7); grX.fill();
-    grX.fillStyle = gold ? "#d4af37" : (l.n.kind === "sun" ? "#e6e8ee" : "#6b7080");
-    grX.beginPath(); grX.arc(l.x,l.y,Math.max(2.5,r),0,7); grX.fill();
-    if(l.n.kind === "core" || l.n.kind === "sun"){
-      grX.fillStyle = "#9399a8"; grX.font = "10px system-ui"; grX.textAlign = "center";
-      const lab = l.n.label.length > 26 ? l.n.label.slice(0,24) + "…" : l.n.label;
-      grX.fillText(lab, l.x, l.y + r + 13);
-    }
-  });
+var c2 = document.getElementById("map2d-canvas"), x2 = c2.getContext("2d"), layout2 = [];
+function draw2d(){
+  var W=c2.width,H=c2.height,cx=W/2,cy=H/2; x2.clearRect(0,0,W,H);
+  var nodes = NODES.filter(function(n){return (n.view||"projects")==="projects";});
+  var suns = nodes.filter(function(n){return n.kind==="sun";});
+  var core = nodes.filter(function(n){return n.kind==="core";})[0] || null;
+  layout2 = []; if(core) layout2.push({n:core,x:cx,y:cy});
+  var R1 = Math.min(W,H)/2 - 60;
+  suns.forEach(function(s,i){ var a=(i/Math.max(1,suns.length))*Math.PI*2; layout2.push({n:s, x:cx+Math.cos(a)*R1, y:cy+Math.sin(a)*R1}); });
+  nodes.forEach(function(n){ if(n.kind!=="sun"&&n.kind!=="core"){ var a=Math.random()*Math.PI*2, r=R1*0.45; layout2.push({n:n,x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r}); } });
+  function idx(id){ for(var i=0;i<layout2.length;i++){ if(String(layout2[i].n.id)===String(id)) return i; } return null; }
+  EDGES.forEach(function(e){ var a=idx(e.source||e.from), b=idx(e.target||e.to); if(a==null||b==null) return;
+    x2.strokeStyle="rgba(200,169,106,.35)"; x2.beginPath(); x2.moveTo(layout2[a].x,layout2[a].y); x2.lineTo(layout2[b].x,layout2[b].y); x2.stroke(); });
+  layout2.forEach(function(p){ var m=Math.max(1, Number(p.n.mass||1)); var r=Math.min(26, 3+Math.sqrt(m)*0.55);
+    x2.beginPath(); x2.arc(p.x,p.y,r,0,Math.PI*2); x2.fillStyle = p.n.kind==="sun" ? "#C8A96A" : (p.n.kind==="core" ? "#e6e8ee" : "#8f96a8"); x2.fill(); });
 }
-grC.addEventListener("click", (ev) => {
-  const rect = grC.getBoundingClientRect();
-  const sx = (ev.clientX - rect.left) * (grC.width / rect.width);
-  const sy = (ev.clientY - rect.top) * (grC.height / rect.height);
-  let best = null, bd = 1e9;
-  grLayout.forEach(l => { const d = (l.x-sx)*(l.x-sx)+(l.y-sy)*(l.y-sy); if(d < bd){ bd = d; best = l; } });
-  if(!best || bd > 40*40) return;
-  const n = best.n, meta = n.meta || {};
-  const kindRu = { core:"Солнце-ядро", sun:"Солнце", planet:"Орбита", cluster:"Скопление" }[n.kind] || n.kind;
-  document.getElementById("gr-info").innerHTML =
-    '<p class="note"><b style="color:#e6e8ee">' + esc(n.label) + "</b> · " + esc(kindRu) +
-    " · гравитационная масса M = " + esc(n.mass) +
-    (meta.law ? " · закон: " + esc(meta.law) : "") +
-    (meta.status ? " · статус: " + esc(meta.status) : "") +
-    (meta.type ? " · тип: " + esc(meta.type) : "") + "</p>";
-});
-document.querySelectorAll(".gr-btn").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".gr-btn").forEach(x => x.classList.remove("active"));
-  b.classList.add("active"); grView = b.dataset.view; grDraw();
-}));
-grLoad().catch(()=>{ document.getElementById("gr-info").innerHTML = '<p class="note">Карта летит с сервера... обнови страницу.</p>'; });
-} catch(err) { try { document.getElementById("gr-info").innerHTML = '<p class="note">Карта отдыхает.</p>'; } catch(_){} }
+c2.addEventListener("click", function(ev){ var r=c2.getBoundingClientRect(); var mx=(ev.clientX-r.left)*(c2.width/r.width), my=(ev.clientY-r.top)*(c2.height/r.height);
+  for(var i=0;i<layout2.length;i++){ var p=layout2[i]; var dx=p.x-mx, dy=p.y-my; if(dx*dx+dy*dy < 900){ note("Узел: <b class=\"gold\">"+esc(p.n.label||p.n.title||p.n.id)+"</b> · kind="+esc(p.n.kind)+" · масса="+esc(p.n.mass)+" · статус="+esc(p.n.status||"—")); return; } } });
+var U = { scene:null, camera:null, renderer:null, group:null, dragging:false, px:0, py:0, dist: 900, targetDist: 900 };
+function loadThree(cb){ if(window.THREE){cb();return;} var s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"; s.onload=function(){cb();}; s.onerror=function(){note("Three.js CDN недоступен — осталась 2D-карта (граф живой). Earth 3D от Three.js не зависит.");}; document.head.appendChild(s); }
+function drawUniverse(){ loadThree(function(){
+  var cv = document.getElementById("universe-canvas");
+  if(!U.renderer){ U.renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true}); U.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+    U.scene = new THREE.Scene(); U.scene.background = new THREE.Color(0x070709);
+    U.camera = new THREE.PerspectiveCamera(55, cv.width/cv.height, 1, 5000); U.camera.position.set(0,0,U.dist);
+    U.group = new THREE.Group(); U.scene.add(U.group);
+    U.scene.add(new THREE.AmbientLight(0xffffff, 0.7)); var dl = new THREE.DirectionalLight(0xfff2d8, 1.2); dl.position.set(300,400,500); U.scene.add(dl);
+    cv.addEventListener("pointerdown", function(e){U.dragging=true;U.px=e.clientX;U.py=e.clientY;});
+    window.addEventListener("pointerup", function(){U.dragging=false;});
+    window.addEventListener("pointermove", function(e){ if(!U.dragging) return; var dx=e.clientX-U.px, dy=e.clientY-U.py; U.px=e.clientX; U.py=e.clientY; U.group.rotation.y += dx*0.005; U.group.rotation.x += dy*0.005; });
+    cv.addEventListener("wheel", function(e){ e.preventDefault(); U.targetDist = Math.max(120, Math.min(2400, U.targetDist * (e.deltaY>0?1.12:0.89))); if(U.targetDist < 260 && VIEW==="universe"){ setView("earth"); } }, {passive:false});
+    (function loop(){ requestAnimationFrame(loop); U.dist += (U.targetDist-U.dist)*0.08; U.camera.position.set(0,0,U.dist); if(!U.dragging) U.group.rotation.y += 0.0012; U.renderer.render(U.scene, U.camera); })();
+  }
+  while(U.group.children.length) U.group.remove(U.group.children[0]);
+  var pos = {}; var suns = NODES.filter(function(n){return n.kind==="sun";}); var others = NODES.filter(function(n){return n.kind!=="sun";});
+  var R = 320; suns.forEach(function(s,i){ var a=(i/Math.max(1,suns.length))*Math.PI*2, ph=Math.sin(i*2.4)*0.5; pos[s.id]={x:Math.cos(a)*R, y:ph*120, z:Math.sin(a)*R}; });
+  others.forEach(function(n){ var a=Math.random()*Math.PI*2, r=R*(0.25+Math.random()*0.4); pos[n.id]={x:Math.cos(a)*r, y:(Math.random()-0.5)*160, z:Math.sin(a)*r}; });
+  EDGES.forEach(function(e){ var a=pos[e.source||e.from], b=pos[e.target||e.to]; if(!a||!b) return;
+    var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,a.y,a.z), new THREE.Vector3(b.x,b.y,b.z)]);
+    U.group.add(new THREE.Line(g, new THREE.LineBasicMaterial({color:0xC8A96A, transparent:true, opacity:0.35}))); });
+  NODES.forEach(function(n){ var p=pos[n.id]; if(!p) return; var m=Math.max(1,Number(n.mass||1)); var rad = n.kind==="core" ? 10+Math.sqrt(m)*0.9 : n.kind==="sun" ? 5+Math.sqrt(m)*0.55 : 2.2+Math.sqrt(m)*0.25;
+    var col = n.kind==="sun" ? 0xC8A96A : n.kind==="core" ? 0xe6e8ee : 0x8f96a8;
+    var mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.min(26,rad), 20, 14), new THREE.MeshStandardMaterial({color:col, metalness:0.7, roughness:0.35}));
+    mesh.position.set(p.x,p.y,p.z); mesh.userData={label:n.label||n.title||n.id, kind:n.kind, mass:n.mass, status:n.status}; U.group.add(mesh); });
+  cv.onclick = function(ev){ var r=cv.getBoundingClientRect(); var mouse = new THREE.Vector2(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1);
+    var ray = new THREE.Raycaster(); ray.setFromCamera(mouse, U.camera); var hits=ray.intersectObjects(U.group.children); if(hits.length){ var u=hits[0].object.userData; note("Солнце: <b class=\"gold\">"+esc(u.label)+"</b> · kind="+esc(u.kind)+" · масса="+esc(u.mass)+" · статус="+esc(u.status||"—")); } };
+}); }
+var EARTH = { loaded:false };
+async function resolveMapsKey(){
+  if(window.__SERVER_CONFIG__ && window.__SERVER_CONFIG__.GOOGLE_MAPS_API_KEY) return window.__SERVER_CONFIG__.GOOGLE_MAPS_API_KEY;
+  try { await new Promise(function(res){ var s=document.createElement("script"); s.src="config.local.js"; s.onload=res; s.onerror=res; document.head.appendChild(s); }); } catch(e){}
+  if(window.GOOGLE_MAPS_API_KEY_LOCAL) return window.GOOGLE_MAPS_API_KEY_LOCAL;
+  try { var r = await fetch("/api/maps-key"); if(r.ok){ var j = await r.json(); if(j && j.key) return j.key; } } catch(e){}
+  return null;
+}
+async function loadEarth(){
+  var inner = document.getElementById("earth3d-inner");
+  if(EARTH.loaded) return; EARTH.loaded = true;
+  var key = await resolveMapsKey();
+  if(!key){ note("Земля 3D: ключ GOOGLE_MAPS_API_KEY подхватывается из серверного конфига (window.__SERVER_CONFIG__.GOOGLE_MAPS_API_KEY · config.local.js · /api/maps-key) и НЕ зашит в публичный репозиторий. Пока ключа нет — Вселенная 3D жива (кнопка выше)."); return; }
+  await new Promise(function(res,rej){ var s=document.createElement("script"); s.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)+"&v=weekly&loading=async"; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+  await google.maps.importLibrary("maps3d");
+  var el = document.createElement("gmp-map-3d");
+  el.setAttribute("center", "48.2082,16.3738"); el.setAttribute("zoom", "12"); el.setAttribute("tilt", "60"); el.setAttribute("range", "2500"); el.setAttribute("map-id", "FALCON_EARTH_3D");
+  inner.appendChild(el);
+  var pts = [{name:"Вена · узел P00", lat:48.2082, lng:16.3738}, {name:"Дубай", lat:25.2048, lng:55.2708}];
+  try { var gr = await fetch(GR_REST + "/falcon_hyperreality_fixed_geo_nodes_v95?select=node_id,title,lat,lng,status&visibility=eq.PUBLIC_SAFE", {headers:{apikey:GR_KEY, Authorization:"Bearer "+GR_KEY}}); var gj = await gr.json(); if(Array.isArray(gj)) gj.forEach(function(n){ pts.push({name:String(n.title||n.node_id), lat:Number(n.lat), lng:Number(n.lng)}); }); } catch(e) {}
+  NODES.forEach(function(n){ if(n.lat!=null && n.lng!=null) pts.push({name:String(n.label||n.id), lat:Number(n.lat), lng:Number(n.lng)}); });
+  var markerLib = await google.maps.importLibrary("marker");
+  pts.forEach(function(p){ try{ new markerLib.AdvancedMarkerElement({map: el, position:{lat:p.lat, lng:p.lng}, title:p.name}); }catch(e){} });
+  note("Земля 3D поднята: Photorealistic 3D Tiles · маркеры: " + pts.map(function(p){return esc(p.name);}).join(", ") + " · камера: Вена, range 2.5 км.");
+}
+function setView(v){ VIEW=v;
+  document.querySelectorAll(".gr-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.view===v); });
+  document.getElementById("universe-canvas").parentElement.style.display = v==="universe" ? "" : "none";
+  document.getElementById("map2d-stage").style.display = v==="map2d" ? "" : "none";
+  document.getElementById("earth3d").style.display = v==="earth" ? "" : "none";
+  if(v==="earth") loadEarth();
+  if(v==="map2d") draw2d();
+}
+document.querySelectorAll(".gr-btn").forEach(function(b){ b.addEventListener("click", function(){ setView(b.dataset.view); }); });
+loadGraph().catch(function(e){ note("Ошибка загрузки графа: " + esc(e.message||e) + " — retry…"); setTimeout(loadGraph, 3000); });
 })();
 </script>
 </body>
