@@ -46,6 +46,11 @@ canvas{width:100%;height:auto;background:#070709;border:1px solid #262934;border
 var GR_REST = "https://xugmijuwrntoquoxywaa.supabase.co/rest/v1";
 var GR_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Z21panV3cm50b3F1b3h5d2FhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MDU4ODYsImV4cCI6MjA5ODA4MTg4Nn0.6gjzFgJAPKhMjbNrPa0QE2v74PW4gDWBbXbXqHiB5eY";
 var NODES = [], EDGES = [], VIEW = "universe";
+var KIND = {};
+/* CMD030: deterministic orbit placement (FNV-1a) - swarm removed, satellites bound to parent Suns P00-P21 */
+function hashFrac(id, salt){ var s = String(id) + "|" + String(salt == null ? "" : salt), h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h >>> 8) / 16777216; }
+function hashAngle(id, salt){ return hashFrac(id, salt) * Math.PI * 2; }
+function cleanTxt(s){ return String(s == null ? "" : s).replace(/\n|\r/g, " ").replace(/[\uE000-\uF8FF]/g, "").replace(/ +/g, " ").trim(); }
 var info = document.getElementById("gr-info");
 function esc(s){var d=document.createElement("div");d.textContent=String(s==null?"":s);return d.innerHTML;}
 function note(t){info.innerHTML = "<p class=\"note\">" + t + "</p>";}
@@ -55,6 +60,7 @@ async function loadGraph(){
   NODES = await r[0].json(); EDGES = await r[1].json();
   try { var gr2 = await fetch(GR_REST + "/falcon_hyperreality_fixed_geo_nodes_v95?select=node_id,title,lat,lng,status,node_kind", {headers:h}); var gj2 = await gr2.json(); GEO = Array.isArray(gj2) ? gj2 : []; } catch(e) { GEO = []; }
   if(!Array.isArray(NODES)) NODES = []; if(!Array.isArray(EDGES)) EDGES = [];
+  KIND = {}; NODES.forEach(function(n){ KIND[String(n.id)] = String(n.kind||""); });
   note("Живой граф загружен: узлов " + NODES.length + " · рёбер " + EDGES.length + " · Солнца проектов P00–P21 · клик по узлу — масса и статус. Колесо вниз — приближение к планете (Земля 3D).");
   draw2d(); drawUniverse();
 }
@@ -67,7 +73,13 @@ function draw2d(){
   layout2 = []; if(core) layout2.push({n:core,x:cx,y:cy});
   var R1 = Math.min(W,H)/2 - 60;
   suns.forEach(function(s,i){ var a=(i/Math.max(1,suns.length))*Math.PI*2; layout2.push({n:s, x:cx+Math.cos(a)*R1, y:cy+Math.sin(a)*R1}); });
-  nodes.forEach(function(n){ if(n.kind!=="sun"&&n.kind!=="core"){ var a=Math.random()*Math.PI*2, r=R1*0.45; layout2.push({n:n,x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r}); } });
+  var sunPos2 = {}; layout2.forEach(function(p){ if(p.n.kind==="sun") sunPos2[String(p.n.id)] = p; });
+  var sunOf2 = {}; EDGES.forEach(function(e){ var ea = String(e.source||e.from||""), eb = String(e.target||e.to||""); var ka = KIND[ea], kb = KIND[eb];
+    if(ka==="sun" && kb && kb!=="sun" && kb!=="core" && !sunOf2[eb]) sunOf2[eb] = ea;
+    if(kb==="sun" && ka && ka!=="sun" && ka!=="core" && !sunOf2[ea]) sunOf2[ea] = eb; });
+  nodes.forEach(function(n){ if(n.kind!=="sun"&&n.kind!=="core"){ var sid = sunOf2[String(n.id)], sp = sid ? sunPos2[sid] : null;
+    if(sp){ var ang = hashAngle(n.id,"2d"), rr = 30 + hashFrac(n.id,"2dr")*34; layout2.push({n:n, x:sp.x+Math.cos(ang)*rr, y:sp.y+Math.sin(ang)*rr}); }
+    else { var a2 = hashAngle(n.id,"2df"), r2 = R1*0.88; layout2.push({n:n, x:cx+Math.cos(a2)*r2, y:cy+Math.sin(a2)*r2}); } } });
   function idx(id){ for(var i=0;i<layout2.length;i++){ if(String(layout2[i].n.id)===String(id)) return i; } return null; }
   EDGES.forEach(function(e){ var a=idx(e.source||e.from), b=idx(e.target||e.to); if(a==null||b==null) return;
     x2.strokeStyle="rgba(200,169,106,.35)"; x2.beginPath(); x2.moveTo(layout2[a].x,layout2[a].y); x2.lineTo(layout2[b].x,layout2[b].y); x2.stroke(); });
@@ -75,7 +87,7 @@ function draw2d(){
     x2.beginPath(); x2.arc(p.x,p.y,r,0,Math.PI*2); x2.fillStyle = p.n.kind==="sun" ? "#C8A96A" : (p.n.kind==="core" ? "#e6e8ee" : "#8f96a8"); x2.fill(); });
 }
 c2.addEventListener("click", function(ev){ var r=c2.getBoundingClientRect(); var mx=(ev.clientX-r.left)*(c2.width/r.width), my=(ev.clientY-r.top)*(c2.height/r.height);
-  for(var i=0;i<layout2.length;i++){ var p=layout2[i]; var dx=p.x-mx, dy=p.y-my; if(dx*dx+dy*dy < 900){ note("Узел: <b class=\"gold\">"+esc(p.n.label||p.n.title||p.n.id)+"</b> · kind="+esc(p.n.kind)+" · масса="+esc(p.n.mass)+" · статус="+esc(p.n.status||"—")); return; } } });
+  for(var i=0;i<layout2.length;i++){ var p=layout2[i]; var dx=p.x-mx, dy=p.y-my; if(dx*dx+dy*dy < 900){ note("Узел: <b class=\"gold\">"+esc(cleanTxt(p.n.label||p.n.title||p.n.id))+"</b> · kind="+esc(p.n.kind)+" · масса="+esc(p.n.mass)+" · статус="+esc(p.n.status||"—")); return; } } });
 var U = { scene:null, camera:null, renderer:null, group:null, dragging:false, px:0, py:0, dist: 900, targetDist: 900 };
 function loadThree(cb){ if(window.THREE){cb();return;} var s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"; s.onload=function(){cb();}; s.onerror=function(){note("Three.js CDN недоступен — осталась 2D-карта (граф живой). Earth 3D от Three.js не зависит.");}; document.head.appendChild(s); }
 function drawUniverse(){ loadThree(function(){
@@ -94,14 +106,20 @@ function drawUniverse(){ loadThree(function(){
   while(U.group.children.length) U.group.remove(U.group.children[0]);
   var pos = {}; var suns = NODES.filter(function(n){return n.kind==="sun";}); var others = NODES.filter(function(n){return n.kind!=="sun";});
   var R = 320; suns.forEach(function(s,i){ var a=(i/Math.max(1,suns.length))*Math.PI*2, ph=Math.sin(i*2.4)*0.5; pos[s.id]={x:Math.cos(a)*R, y:ph*120, z:Math.sin(a)*R}; });
-  others.forEach(function(n){ var a=Math.random()*Math.PI*2, r=R*(0.25+Math.random()*0.4); pos[n.id]={x:Math.cos(a)*r, y:(Math.random()-0.5)*160, z:Math.sin(a)*r}; });
+  var sunOf3 = {}; EDGES.forEach(function(e){ var ea = String(e.source||e.from||""), eb = String(e.target||e.to||""); var ka = KIND[ea], kb = KIND[eb];
+    if(ka==="sun" && kb && kb!=="sun" && kb!=="core" && !sunOf3[eb]) sunOf3[eb] = ea;
+    if(kb==="sun" && ka && ka!=="sun" && ka!=="core" && !sunOf3[ea]) sunOf3[ea] = eb; });
+  others.forEach(function(n){ if(n.kind==="core"){ pos[n.id]={x:0,y:0,z:0}; return; }
+    var sid = sunOf3[String(n.id)], pb = sid ? pos[sid] : null;
+    if(pb){ var ang = hashAngle(n.id,"3d"), rr = 18 + hashFrac(n.id,"3dr")*26; pos[n.id] = {x:pb.x+Math.cos(ang)*rr, y:pb.y+(hashFrac(n.id,"3dy")-0.5)*30, z:pb.z+Math.sin(ang)*rr}; }
+    else { var a2 = hashAngle(n.id,"3df"), r2 = R*0.82; pos[n.id] = {x:Math.cos(a2)*r2, y:(hashFrac(n.id,"3dyf")-0.5)*110, z:Math.sin(a2)*r2}; } });
   EDGES.forEach(function(e){ var a=pos[e.source||e.from], b=pos[e.target||e.to]; if(!a||!b) return;
     var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,a.y,a.z), new THREE.Vector3(b.x,b.y,b.z)]);
     U.group.add(new THREE.Line(g, new THREE.LineBasicMaterial({color:0xC8A96A, transparent:true, opacity:0.35}))); });
   NODES.forEach(function(n){ var p=pos[n.id]; if(!p) return; var m=Math.max(1,Number(n.mass||1)); var rad = n.kind==="core" ? 10+Math.sqrt(m)*0.9 : n.kind==="sun" ? 5+Math.sqrt(m)*0.55 : 2.2+Math.sqrt(m)*0.25;
     var col = n.kind==="sun" ? 0xC8A96A : n.kind==="core" ? 0xe6e8ee : 0x8f96a8;
     var mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.min(26,rad), 20, 14), new THREE.MeshStandardMaterial({color:col, metalness:0.7, roughness:0.35}));
-    mesh.position.set(p.x,p.y,p.z); mesh.userData={label:n.label||n.title||n.id, kind:n.kind, mass:n.mass, status:n.status}; U.group.add(mesh); });
+    mesh.position.set(p.x,p.y,p.z); mesh.userData={label:cleanTxt(n.label||n.title||n.id), kind:n.kind, mass:n.mass, status:n.status}; U.group.add(mesh); });
   cv.onclick = function(ev){ var r=cv.getBoundingClientRect(); var mouse = new THREE.Vector2(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1);
     var ray = new THREE.Raycaster(); ray.setFromCamera(mouse, U.camera); var hits=ray.intersectObjects(U.group.children); if(hits.length){ var u=hits[0].object.userData; note("Солнце: <b class=\"gold\">"+esc(u.label)+"</b> · kind="+esc(u.kind)+" · масса="+esc(u.mass)+" · статус="+esc(u.status||"—")); } };
 }); }
@@ -125,7 +143,7 @@ async function loadEarth(){
   inner.appendChild(el);
   var pts = [{name:"Вена · узел P00", lat:48.2082, lng:16.3738}, {name:"Дубай", lat:25.2048, lng:55.2708}];
   try { var gr = await fetch(GR_REST + "/falcon_hyperreality_fixed_geo_nodes_v95?select=node_id,title,lat,lng,status&visibility=eq.PUBLIC_SAFE", {headers:{apikey:GR_KEY, Authorization:"Bearer "+GR_KEY}}); var gj = await gr.json(); if(Array.isArray(gj)) gj.forEach(function(n){ pts.push({name:String(n.title||n.node_id), lat:Number(n.lat), lng:Number(n.lng), status:String(n.status||""), kind:String(n.node_kind||"")}); }); } catch(e) {}
-  NODES.forEach(function(n){ if(n.lat!=null && n.lng!=null) pts.push({name:String(n.label||n.id), lat:Number(n.lat), lng:Number(n.lng)}); });
+  NODES.forEach(function(n){ if(n.lat!=null && n.lng!=null) pts.push({name:cleanTxt(n.label||n.id), lat:Number(n.lat), lng:Number(n.lng)}); });
   var markerLib = await google.maps.importLibrary("marker");
   function geoColorOf(st, kind){ st=String(st||""); if(st.indexOf("BLOCKED")>=0 || st.indexOf("WAR")>=0 || st.indexOf("RESTRICTED")>=0) return "#e03131"; if(st.indexOf("SENSITIVITY")>=0 || String(kind||"").indexOf("FAMILY")>=0) return "#e0a020"; return "#C8A96A"; }
   pts.forEach(function(p){ try{ var pin = new markerLib.PinElement({ background: geoColorOf(p.status, p.kind), borderColor: "#070709", glyphColor: "#070709", scale: 1.2 }); new markerLib.AdvancedMarkerElement({map: el, position:{lat:p.lat, lng:p.lng}, title:p.name, content: pin.element}); }catch(e){ try{ new markerLib.AdvancedMarkerElement({map: el, position:{lat:p.lat, lng:p.lng}, title:p.name}); }catch(e2){} } });
