@@ -31,10 +31,12 @@ canvas{width:100%;height:auto;background:#070709;border:1px solid #262934;border
 <button type="button" class="gr-btn active" data-view="universe">Вселенная 3D</button>
 <button type="button" class="gr-btn" data-view="map2d">Карта 2D</button>
 <button type="button" class="gr-btn" data-view="earth">Земля 3D</button>
+<button type="button" class="gr-btn" data-view="routes">Маршруты обхода</button>
 </div>
 <div class="stage"><canvas id="universe-canvas" width="760" height="480"></canvas></div>
 <div class="stage" style="display:none" id="map2d-stage"><canvas id="map2d-canvas" width="680" height="440"></canvas></div>
 <div class="stage" id="earth3d"><div id="earth3d-inner"></div></div>
+<div class="stage" style="display:none" id="routes-stage"><canvas id="routes-canvas" width="760" height="440"></canvas></div>
 <div id="gr-info"><p class="note">Загрузка живого графа из Supabase…</p></div>
 </main>
 <script>
@@ -51,6 +53,7 @@ async function loadGraph(){
   var h = { apikey: GR_KEY, Authorization: "Bearer " + GR_KEY };
   var r = await Promise.all([fetch(GR_REST + "/falcon_gravity_nodes?select=*", {headers:h}), fetch(GR_REST + "/falcon_gravity_edges?select=*", {headers:h})]);
   NODES = await r[0].json(); EDGES = await r[1].json();
+  try { var gr2 = await fetch(GR_REST + "/falcon_hyperreality_fixed_geo_nodes_v95?select=node_id,title,lat,lng,status,node_kind", {headers:h}); var gj2 = await gr2.json(); GEO = Array.isArray(gj2) ? gj2 : []; } catch(e) { GEO = []; }
   if(!Array.isArray(NODES)) NODES = []; if(!Array.isArray(EDGES)) EDGES = [];
   note("Живой граф загружен: узлов " + NODES.length + " · рёбер " + EDGES.length + " · Солнца проектов P00–P21 · клик по узлу — масса и статус. Колесо вниз — приближение к планете (Земля 3D).");
   draw2d(); drawUniverse();
@@ -121,17 +124,55 @@ async function loadEarth(){
   el.setAttribute("center", "48.2082,16.3738"); el.setAttribute("zoom", "12"); el.setAttribute("tilt", "60"); el.setAttribute("range", "2500"); el.setAttribute("map-id", "FALCON_EARTH_3D");
   inner.appendChild(el);
   var pts = [{name:"Вена · узел P00", lat:48.2082, lng:16.3738}, {name:"Дубай", lat:25.2048, lng:55.2708}];
-  try { var gr = await fetch(GR_REST + "/falcon_hyperreality_fixed_geo_nodes_v95?select=node_id,title,lat,lng,status&visibility=eq.PUBLIC_SAFE", {headers:{apikey:GR_KEY, Authorization:"Bearer "+GR_KEY}}); var gj = await gr.json(); if(Array.isArray(gj)) gj.forEach(function(n){ pts.push({name:String(n.title||n.node_id), lat:Number(n.lat), lng:Number(n.lng)}); }); } catch(e) {}
+  try { var gr = await fetch(GR_REST + "/falcon_hyperreality_fixed_geo_nodes_v95?select=node_id,title,lat,lng,status&visibility=eq.PUBLIC_SAFE", {headers:{apikey:GR_KEY, Authorization:"Bearer "+GR_KEY}}); var gj = await gr.json(); if(Array.isArray(gj)) gj.forEach(function(n){ pts.push({name:String(n.title||n.node_id), lat:Number(n.lat), lng:Number(n.lng), status:String(n.status||""), kind:String(n.node_kind||"")}); }); } catch(e) {}
   NODES.forEach(function(n){ if(n.lat!=null && n.lng!=null) pts.push({name:String(n.label||n.id), lat:Number(n.lat), lng:Number(n.lng)}); });
   var markerLib = await google.maps.importLibrary("marker");
-  pts.forEach(function(p){ try{ new markerLib.AdvancedMarkerElement({map: el, position:{lat:p.lat, lng:p.lng}, title:p.name}); }catch(e){} });
+  function geoColorOf(st, kind){ st=String(st||""); if(st.indexOf("BLOCKED")>=0 || st.indexOf("WAR")>=0 || st.indexOf("RESTRICTED")>=0) return "#e03131"; if(st.indexOf("SENSITIVITY")>=0 || String(kind||"").indexOf("FAMILY")>=0) return "#e0a020"; return "#C8A96A"; }
+  pts.forEach(function(p){ try{ var pin = new markerLib.PinElement({ background: geoColorOf(p.status, p.kind), borderColor: "#070709", glyphColor: "#070709", scale: 1.2 }); new markerLib.AdvancedMarkerElement({map: el, position:{lat:p.lat, lng:p.lng}, title:p.name, content: pin.element}); }catch(e){ try{ new markerLib.AdvancedMarkerElement({map: el, position:{lat:p.lat, lng:p.lng}, title:p.name}); }catch(e2){} } });
   note("Земля 3D поднята: Photorealistic 3D Tiles · маркеры: " + pts.map(function(p){return esc(p.name);}).join(", ") + " · камера: Вена, range 2.5 км.");
+}
+var GEO = [];
+var rc = document.getElementById("routes-canvas"), rx = rc.getContext("2d");
+function geoColor2(st, kind){ st=String(st||""); if(st.indexOf("BLOCKED")>=0||st.indexOf("WAR")>=0||st.indexOf("RESTRICTED")>=0) return "#e03131"; if(st.indexOf("SENSITIVITY")>=0||String(kind||"").indexOf("FAMILY")>=0) return "#e0a020"; return "#C8A96A"; }
+function drawRoutes(){
+  var W=rc.width,H=rc.height; rx.clearRect(0,0,W,H); rx.fillStyle="#070709"; rx.fillRect(0,0,W,H);
+  var lonMin=-15, lonMax=62, latMin=21, latMax=57;
+  function P(lat,lng){ return { x: (lng-lonMin)/(lonMax-lonMin)*W, y: (latMax-lat)/(latMax-latMin)*H }; }
+  var nodes = GEO.length ? GEO : [
+    {node_id:"NODE_0_HEAD_VIENNA", title:"Вена", lat:48.2167, lng:16.395, status:"ACTIVE_OPEN"},
+    {node_id:"HUB_CONSTANTA_BLACK_SEA", title:"Констанца", lat:44.3622, lng:28.4883, status:"ACTIVE_OPEN"},
+    {node_id:"HUB_SEVILLE_WEST", title:"Севилья", lat:37.418, lng:-5.8931, status:"ACTIVE_OPEN"},
+    {node_id:"HEART_DUBAI_KINGDOM", title:"Дубай", lat:25.1972, lng:55.2744, status:"ACTIVE_OPEN"},
+    {node_id:"ROOT_UKRAINE_WAR_ZONE", title:"Украина · зона войны", lat:48.3794, lng:31.1656, status:"BLOCKED_AIRSPACE_WAR_ACTIVE"},
+    {node_id:"FAMILY_CRIMEA_ISTHMUS", title:"Перешеек Крыма (Перекоп/Армянск)", lat:46.1072, lng:33.6917, status:"HIGH_SENSITIVITY_BORDER_CHOKEPOINT", node_kind:"FAMILY_CORE_ISTHMUS"},
+    {node_id:"CHOKEPOINT_ISRAEL_LEVANT", title:"Израиль / Левант", lat:31.7683, lng:35.2137, status:"RESTRICTED_CONFLICT_CORRIDOR"},
+    {node_id:"FACTORY_SANT_AGATA_MARANELLO_MOLSHEIM", title:"Сант-Агата / Маранелло / Мольсем", lat:44.6588, lng:11.1264, status:"ACTIVE_OPEN"}
+  ];
+  function byId(id){ for(var i=0;i<nodes.length;i++){ if(String(nodes[i].node_id)===id) return nodes[i]; } return null; }
+  function arc(a,b,color,dash){ if(!a||!b) return; var pa=P(Number(a.lat),Number(a.lng)), pb=P(Number(b.lat),Number(b.lng)); rx.strokeStyle=color; rx.lineWidth=2.2; rx.setLineDash(dash||[]); rx.beginPath(); rx.moveTo(pa.x,pa.y); var mx=(pa.x+pb.x)/2, my=(pa.y+pb.y)/2-40; rx.quadraticCurveTo(mx,my,pb.x,pb.y); rx.stroke(); rx.setLineDash([]); }
+  var vienna=byId("NODE_0_HEAD_VIENNA"), consta=byId("HUB_CONSTANTA_BLACK_SEA"), sev=byId("HUB_SEVILLE_WEST"), dub=byId("HEART_DUBAI_KINGDOM"), crimea=byId("FAMILY_CRIMEA_ISTHMUS"), lev=byId("CHOKEPOINT_ISRAEL_LEVANT");
+  if(dub&&consta) arc(dub, consta, "#d4af37");
+  if(consta&&vienna) arc(consta, vienna, "#d4af37");
+  if(sev&&vienna) arc(sev, vienna, "#d4af37");
+  if(consta&&crimea) arc(crimea, consta, "#e0a020");
+  if(lev&&dub) arc(lev, dub, "rgba(224,49,49,.8)", [6,5]);
+  nodes.forEach(function(n){ var st=String(n.status||""); var p=P(Number(n.lat),Number(n.lng)); var col=geoColor2(st, n.node_kind);
+    var blocked = st.indexOf("BLOCKED")>=0 || st.indexOf("RESTRICTED")>=0;
+    var r = blocked ? 15 : (String(n.node_kind||"").indexOf("FAMILY")>=0 ? 12 : 9);
+    if(blocked){ rx.beginPath(); rx.arc(p.x,p.y,r+8,0,Math.PI*2); rx.fillStyle="rgba(224,49,49,.16)"; rx.fill(); }
+    rx.beginPath(); rx.arc(p.x,p.y,r,0,Math.PI*2); rx.fillStyle=col; rx.fill(); rx.strokeStyle="#070709"; rx.lineWidth=2; rx.stroke();
+    rx.fillStyle="#e6e8ee"; rx.font="11px system-ui"; rx.textAlign="center"; rx.fillText(String(n.title||n.node_id).slice(0,28), p.x, p.y+r+13); });
+  rx.fillStyle="#e6e8ee"; rx.font="12px system-ui"; rx.textAlign="left"; rx.fillText("МАРШРУТЫ ОБХОДА ГИПЕРРЕАЛЬНОСТИ · 8 узлов · фиксированная топология", 10, 18);
+  rx.fillStyle="#9399a8"; rx.font="11px system-ui"; rx.fillText("Красные зоны: блокировка (небо закрыто / коридор риска) · Янтарный: Перешеек Крыма · Золотые дуги: обход в Вену и Дубай", 10, H-10);
+  note("Маршруты обхода: все 8 макро-узлов видны. Красные зоны — Украина (небо закрыто) и Израиль/Левант (коридор риска). Янтарный узел — Перешеек Крыма (Перекоп/Армянск), расчёт наземного обхода в Вену. Золотые дуги: Дубай - Констанца - Вена; Севилья - Вена; Перешеек - Констанца - Вена.");
 }
 function setView(v){ VIEW=v;
   document.querySelectorAll(".gr-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.view===v); });
   document.getElementById("universe-canvas").parentElement.style.display = v==="universe" ? "" : "none";
   document.getElementById("map2d-stage").style.display = v==="map2d" ? "" : "none";
   document.getElementById("earth3d").style.display = v==="earth" ? "" : "none";
+  document.getElementById("routes-stage").style.display = v==="routes" ? "" : "none";
+  if(v==="routes") drawRoutes();
   if(v==="earth") loadEarth();
   if(v==="map2d") draw2d();
 }
