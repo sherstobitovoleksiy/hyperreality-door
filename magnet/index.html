@@ -29,7 +29,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
 #modal .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%}
 #modal input{width:100%;margin:6px 0;padding:10px;border-radius:8px;background:#050506;border:1px solid var(--line);color:var(--plat)}
-.small{font-size:11px;color:var(--slate);line-height:1.5}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.apps button{height:42px;border-radius:10px;background:#0B0B0E;border:1px solid rgba(201,164,73,.35);color:var(--plat);font-size:11px;letter-spacing:.08em;cursor:pointer}.small{font-size:11px;color:var(--slate);line-height:1.5}
 </style></head><body>
 
 <div id="consent">
@@ -49,7 +49,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
     <div><div class="mono" style="font-size:11px;letter-spacing:.18em">FALCON // MAGNET GRAPH</div>
     <div class="mono" id="live" style="font-size:9px;color:var(--slate);letter-spacing:.14em;margin-top:3px">● VIENNA • LIVE</div></div>
     <div style="display:flex;gap:8px"><div class="pill mono" id="polePill">POLE <b id="poleSym" style="color:var(--gold)">+</b></div>
-    <div class="gear" id="gear">⚙</div></div>
+    <div class="pill mono" id="langToggle">RU / <b style="color:var(--gold)">EN</b></div><div class="gear" id="gear">⚙</div></div>
   </header>
   <div id="graph"><canvas id="cv"></canvas><div id="zone" class="mono"><span id="zoneName">MODE: LOBBY 12 MIN</span><span id="field">FIELD: WAITING</span></div></div>
   <div class="card" id="card">
@@ -59,36 +59,41 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
     <p id="invite" style="font-size:12px;color:var(--slate);line-height:1.5"></p>
     <div class="small">Tap this card to copy the invitation + your magnet link.</div></div>
   </div>
-  <button class="main mono" id="oneBtn">TURN ON THE MAGNET ( + ⟷ − )</button>
+  <div class="apps">
+<button data-app="PURE" data-url="https://pure.app">OPEN PURE.APP</button>
+<button data-app="FEELD" data-url="https://feeld.co">OPEN FEELD.CO</button>
+<button data-app="JOYCLUB" data-url="https://www.joyclub.at">OPEN JOYCLUB.AT</button>
+<button data-app="TINDER" data-url="https://tinder.com">OPEN TINDER.COM</button></div>
+<button class="main mono" id="oneBtn">TURN ON THE MAGNET ( + ⟷ − )</button>
 </div>
 
 <div id="modal"><div class="box">
   <div class="mono" style="font-size:11px;letter-spacing:.14em">SUPABASE REALTIME (OPTIONAL)</div>
-  <p class="small">Paste your own Supabase URL and anon key to connect two phones live via channel <span class="mono">falcon-vienna-magnet</span>. Without keys, the local graph and #pole= links work fully. Keys are never embedded in this page.</p>
-  <input id="sbUrl" placeholder="https://xxxx.supabase.co"><input id="sbKey" type="password" placeholder="Supabase anon key">
+  <p class="small">Paste your own Supabase URL and anon key to connect two phones live via channel <span class="mono">falcon-vienna-magnet</span>. Without keys, the local graph and #pole= links work fully. Anon key is kept only in sessionStorage of this tab, never embedded in this page.</p>
+  <input id="sbUrl" value="https://xugmijuwrntoquoxywaa.supabase.co"><input id="sbKey" type="password" placeholder="Supabase anon key">
   <button class="main mono" id="sbSave" style="height:44px">CONNECT STREAM</button>
-  <p class="small" id="sbClose" style="text-align:center;cursor:pointer;margin-top:10px">Close</p>
+  <button class="main mono" id="sqlCopy" style="height:44px;margin-top:8px">COPY SQL MIGRATION</button><p class="small" id="sbClose" style="text-align:center;cursor:pointer;margin-top:10px">Close</p>
 </div></div>
 
 <script>
 const NODES=[
-{id:'pure',type:'match',label:'Pure • Innere Stadt',route:'PURE (Tonight) → 12-min Lobby, District 1',zone:'lobby',aff:.98,ang:-.65,rad:.62,invite:'No cinema, no weeks of chatting: 12 minutes, one cocktail in a hotel lobby (District 1, Vienna) tonight. If the spark is 1×1=1, we continue the evening.'},
-{id:'feeld',type:'match',label:'Feeld • Leopoldstadt',route:'FEELD (Incognito) → Lounge by the canal, District 2',zone:'lobby',aff:.95,ang:.18,rad:.68,invite:'A private match in Vienna (Leopoldstadt / District 1): a short real hello, 12 minutes over a glass, instead of endless chat.'},
-{id:'direct',type:'match',label:'Direct slot • Hotel D1',route:'DIRECT SLOT → 2-min video check + Hotel, District 1',zone:'direct',aff:.97,ang:-1.48,rad:.58,invite:'A clean direct impulse, no cinema in between: 2 minutes of live video check, then a private evening in central Vienna.'},
-{id:'tinder',type:'match',label:'Tinder Tonight • Neubau',route:'TINDER (Free Tonight) → Magnet link entry, District 7',zone:'direct',aff:.92,ang:-2.45,rad:.66,invite:'Tonight in Vienna, no long prelude: a quick chemistry check in a Neubau / District 1 bar. Tap the magnet link if your vector matches.'},
-{id:'joy',type:'match',label:'JOYclub • Private contour',route:'JOYCLUB (Verified) → Private Vienna lounge',zone:'private',aff:.96,ang:1.32,rad:.64,invite:'A verified private contour in Vienna: mutual interest, no public showcase, a quiet lounge tonight.'},
-{id:'speak',type:'match',label:'Speakeasy • Mariahilf',route:'FEELD / PURE → Quiet speakeasy, District 6',zone:'private',aff:.91,ang:2.28,rad:.67,invite:'A quiet table for 15 minutes in a speakeasy (Mariahilf / center): just a real look and mutual pull, no extra words.'},
+{id:'pure',type:'match',label:'Pure • Innere Stadt',route:'PURE (Tonight) → 12-min Lobby, District 1',zone:'lobby',aff:.98,ang:-.65,rad:.62,invite:'No cinema, no weeks of chatting: 12 minutes, one cocktail in a hotel lobby (District 1, Vienna) tonight. If the spark is 1×1=1, we continue the evening.',inviteRu:'Без кино и недель переписки: 12 минут, один коктейль в лобби отеля (1-й район, Вена) сегодня. Если искра 1×1=1 — продолжаем вечер.'},
+{id:'feeld',type:'match',label:'Feeld • Leopoldstadt',route:'FEELD (Incognito) → Lounge by the canal, District 2',zone:'lobby',aff:.95,ang:.18,rad:.68,invite:'A private match in Vienna (Leopoldstadt / District 1): a short real hello, 12 minutes over a glass, instead of endless chat.',inviteRu:'Приватный мэтч в Вене (Леопольдштадт / 1-й район): короткое живое приветствие, 12 минут за бокалом вместо бесконечного чата.'},
+{id:'direct',type:'match',label:'Direct slot • Hotel D1',route:'DIRECT SLOT → 2-min video check + Hotel, District 1',zone:'direct',aff:.97,ang:-1.48,rad:.58,invite:'A clean direct impulse, no cinema in between: 2 minutes of live video check, then a private evening in central Vienna.',inviteRu:'Чистый прямой импульс без кино: 2 минуты живой видео-проверки — и приватный вечер в центре Вены.'},
+{id:'tinder',type:'match',label:'Tinder Tonight • Neubau',route:'TINDER (Free Tonight) → Magnet link entry, District 7',zone:'direct',aff:.92,ang:-2.45,rad:.66,invite:'Tonight in Vienna, no long prelude: a quick chemistry check in a Neubau / District 1 bar. Tap the magnet link if your vector matches.',inviteRu:'Сегодня в Вене без долгой прелюдии: быстрая проверка химии в баре Нойбау / 1-го района. Нажми ссылку-магнит, если вектор совпадает.'},
+{id:'joy',type:'match',label:'JOYclub • Private contour',route:'JOYCLUB (Verified) → Private Vienna lounge',zone:'private',aff:.96,ang:1.32,rad:.64,invite:'A verified private contour in Vienna: mutual interest, no public showcase, a quiet lounge tonight.',inviteRu:'Верифицированный закрытый контур Вены: взаимный интерес, без публичных витрин, тихий лаунж сегодня вечером.'},
+{id:'speak',type:'match',label:'Speakeasy • Mariahilf',route:'FEELD / PURE → Quiet speakeasy, District 6',zone:'private',aff:.91,ang:2.28,rad:.67,invite:'A quiet table for 15 minutes in a speakeasy (Mariahilf / center): just a real look and mutual pull, no extra words.',inviteRu:'Тихий столик на 15 минут в speakeasy (Марияхильф / центр): только живой взгляд и взаимное притяжение, без лишних слов.'},
 {id:'n1',type:'noise',label:'Long chat',ang:-2.95,rad:.52},
 {id:'n2',type:'noise',label:'Cinema / café 3h',ang:.78,rad:.50},
 {id:'n3',type:'noise',label:'Fake / commerce',ang:2.82,rad:.55}];
 const ZONES={direct:'DIRECT IMPULSE',lobby:'LOBBY 12 MIN',private:'PRIVATE CONTOUR'};
-const S={pole:'+',active:false,zone:'lobby',sel:null,drag:false,moved:false,manual:false,W:360,H:420,px:180,py:210,nodes:[],phase:0,channel:null,entered:false};
+const S={pole:'+',active:false,zone:'lobby',sel:null,drag:false,moved:false,manual:false,W:360,H:420,px:180,py:210,nodes:[],phase:0,channel:null,entered:false,lang:'en',sb:null,session:Math.random().toString(36).slice(2)};
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 function resize(){const r=document.getElementById('graph').getBoundingClientRect();S.W=r.width;S.H=r.height;const d=Math.min(devicePixelRatio||1,2);cv.width=S.W*d;cv.height=S.H*d;ctx.setTransform(d,0,0,d,0,0);if(!S.moved){S.px=S.W/2;S.py=S.H/2}if(!S.nodes.length)initNodes()}
 function initNodes(){const m=Math.min(S.W,S.H)/2;S.nodes=NODES.map((n,i)=>({...n,x:S.W/2+Math.cos(n.ang)*n.rad*m,y:S.H/2+Math.sin(n.ang)*n.rad*m,vx:0,vy:0,oa:n.ang,os:(i%2? -1:1)*(.0018+i*.00025),alpha:n.type==='noise'?.5:.88,affinity:n.aff||0}))}
 function evalZone(){const yn=(S.py-S.H/2)/S.H;S.zone=yn<-.13?'direct':yn>.13?'private':'lobby';document.getElementById('zoneName').textContent='MODE: '+ZONES[S.zone];S.nodes.forEach(n=>{if(n.type==='match')n.affinity=Math.min(.99,Math.max(.86,n.aff+(n.zone===S.zone?.04:-.02)))});if(S.active&&!S.manual)pickTop()}
 function pickTop(){const peer=S.nodes.find(n=>n.id==='live_peer');if(peer){S.sel=peer.id;sync();return}let best=null,bs=-1;S.nodes.forEach(n=>{if(n.type!=='match')return;const d=Math.hypot(n.x-S.px,n.y-S.py),sc=n.affinity+Math.max(0,1-d/(S.W*.9))*.035;if(sc>bs){bs=sc;best=n}});if(best){S.sel=best.id;sync()}}
-function sync(){const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];document.getElementById('route').textContent=n.route;document.getElementById('invite').textContent='“'+n.invite+'”'}
+function sync(){const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];document.getElementById('route').textContent=n.route;document.getElementById('invite').textContent='“'+(S.lang==='ru'&&n.inviteRu?n.inviteRu:n.invite)+'”'}
 function toggle(force){S.active=typeof force==='boolean'?force:!S.active;const b=document.getElementById('oneBtn'),c=document.getElementById('card');
 if(S.active){if(!S.sel||!S.manual)pickTop();b.textContent='MAGNET ACTIVE • RESET';c.classList.add('locked');idle.style.display='none';locked.style.display='block';field.textContent='LOCK: 1 × 1 = 1';field.style.color='#C9A449';sync();broadcast()}
 else{S.manual=false;b.textContent='TURN ON THE MAGNET ( + ⟷ − )';c.classList.remove('locked');locked.style.display='none';idle.style.display='block';field.textContent='FIELD: WAITING';field.style.color='#7E8490'}}
@@ -101,6 +106,11 @@ function draw(){ctx.clearRect(0,0,S.W,S.H);const cx=S.W/2,cy=S.H/2,m=Math.min(S.
 ctx.strokeStyle='rgba(255,255,255,.04)';ctx.setLineDash([3,6]);[.36,.64].forEach(f=>{ctx.beginPath();ctx.moveTo(18,S.H*f);ctx.lineTo(S.W-18,S.H*f);ctx.stroke()});ctx.setLineDash([]);
 [.32,.56,.80].forEach((rf,i)=>{ctx.beginPath();ctx.arc(cx,cy,m*rf,0,7);ctx.strokeStyle=i===1?'rgba(201,164,73,.09)':'rgba(255,255,255,.045)';ctx.stroke()});
 ctx.font='9px ui-monospace';ctx.textAlign='right';[['direct','DIRECT IMPULSE',S.H*.36-8],['lobby','LOBBY 12 MIN',cy+3],['private','PRIVATE CONTOUR',S.H*.64+14]].forEach(([id,t,y])=>{ctx.fillStyle=S.zone===id?'rgba(201,164,73,.55)':'rgba(126,132,144,.28)';ctx.fillText(t,S.W-14,y)});
+// Vienna map: Danube canal + districts
+ctx.save();ctx.strokeStyle='rgba(120,170,220,.35)';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(S.W*.08,S.H*.16);ctx.bezierCurveTo(S.W*.38,S.H*.30,S.W*.58,S.H*.22,S.W*.94,S.H*.42);ctx.stroke();
+ctx.strokeStyle='rgba(120,170,220,.18)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(S.W*.55,S.H*.05);ctx.bezierCurveTo(S.W*.66,S.H*.28,S.W*.80,S.H*.34,S.W*.98,S.H*.30);ctx.stroke();
+ctx.font='9px ui-monospace';ctx.fillStyle='rgba(150,190,230,.55)';ctx.textAlign='left';ctx.fillText('DANUBE CANAL',S.W*.10,S.H*.13);
+ctx.fillStyle='rgba(126,132,144,.5)';[['1. INNERE STADT',.42,.40],['2. LEOPOLDSTADT',.68,.52],['6. MARIAHILF',.16,.72],['7. NEUBAU',.20,.34],['9. ALSERGRUND',.34,.20]].forEach(([t,fx,fy])=>ctx.fillText(t,S.W*fx,S.H*fy));ctx.restore();
 const opp=S.pole==='+'?'−':'+';
 S.nodes.forEach(n=>{if(n.alpha<.08)return;const locked=S.active&&n.id===S.sel;
 ctx.save();ctx.globalAlpha=n.alpha;
@@ -121,11 +131,11 @@ addEventListener('pointermove',e=>{if(S.drag)move(pt(e))});addEventListener('poi
 function move(p){S.px=Math.max(36,Math.min(S.W-36,p.x));S.py=Math.max(42,Math.min(S.H-36,p.y));S.manual=false;evalZone();broadcast()}
 document.getElementById('oneBtn').onclick=()=>toggle();
 document.getElementById('polePill').onclick=()=>{S.pole=S.pole==='+'?'−':'+';poleSym.textContent=S.pole;poleSym.style.color=S.pole==='+'?'#C9A449':'#E6E9EF';broadcast()};
-document.getElementById('card').onclick=()=>{if(!S.active)return;const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];const link=location.href.split('#')[0]+'#pole='+(S.pole==='+'?'plus':'minus')+'&zone='+S.zone;const txt=n.invite+'\n'+link;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()});toast('Invitation + magnet link copied')};
+document.getElementById('card').onclick=()=>{if(!S.active)return;const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];const link=location.href.split('#')[0]+'#pole='+(S.pole==='+'?'plus':'minus')+'&mode='+S.zone+'&node='+n.id;const txt=(S.lang==='ru'&&n.inviteRu?n.inviteRu:n.invite)+'\n'+link;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()});toast('Invitation + magnet link copied')};
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2100)}
 function injectPeer(zone,label){const routes={direct:'LIVE NODE (Vienna) → Direct slot • Hotel District 1',lobby:'LIVE NODE (Vienna) → 12-min Lobby, District 1',private:'LIVE NODE (Vienna) → Private lounge contour'};const inv={direct:'Direct pole lock 1×1=1 in Vienna: 2-min video check, then a private meeting, no cinema.',lobby:'Direct pole lock 1×1=1 in Vienna: 12 minutes, one cocktail in a District 1 hotel lobby, right now.',private:'Direct pole lock 1×1=1 in Vienna: a private evening lounge, no public profiles, no extra words.'};
 let ex=S.nodes.find(n=>n.id==='live_peer');if(ex){ex.route=routes[zone];ex.invite=inv[zone];ex.zone=zone}else{S.nodes.unshift({id:'live_peer',type:'match',label:label||'Counter pole • Live',route:routes[zone],invite:inv[zone],zone,aff:.99,affinity:.99,ang:-.9,rad:.56,x:S.W*.78,y:S.H*.24,vx:0,vy:0,oa:-.9,os:.002,alpha:1})}S.sel='live_peer'}
-function hashLock(){const h=location.hash||'';if(!h.includes('pole='))return;const plus=h.includes('pole=plus');const zm=h.match(/zone=(direct|lobby|private)/);const zone=zm?zm[1]:'lobby';S.pole=plus?'−':'+';poleSym.textContent=S.pole;poleSym.style.color=S.pole==='+'?'#C9A449':'#E6E9EF';S.py=zone==='direct'?S.H*.28:zone==='private'?S.H*.72:S.H/2;S.moved=true;injectPeer(zone,'Counter node • Vienna Live');evalZone();setTimeout(()=>{toggle(true);toast('Pole lock + ⟷ − active')},240)}
+function hashLock(){const h=location.hash||'';if(!h.includes('pole='))return;const plus=h.includes('pole=plus');const zm=h.match(/(?:zone|mode)=(direct|lobby|private)/);const nm=h.match(/node=([a-z_]+)/);if(nm&&S.nodes.some(n=>n.id===nm[1])){S.sel=nm[1];S.manual=true}const zone=zm?zm[1]:'lobby';S.pole=plus?'−':'+';poleSym.textContent=S.pole;poleSym.style.color=S.pole==='+'?'#C9A449':'#E6E9EF';S.py=zone==='direct'?S.H*.28:zone==='private'?S.H*.72:S.H/2;S.moved=true;injectPeer(zone,'Counter node • Vienna Live');evalZone();setTimeout(()=>{toggle(true);toast('Pole lock + ⟷ − active')},240)}
 document.getElementById('gear').onclick=()=>modal.style.display='flex';
 document.getElementById('sbClose').onclick=()=>modal.style.display='none';
 document.getElementById('sbSave').onclick=()=>{const url=sbUrl.value.trim(),key=sbKey.value.trim();modal.style.display='none';if(!url||!key||!window.supabase){toast('Local graph mode');return}
@@ -134,6 +144,42 @@ ch.on('broadcast',{event:'pole_pulse'},({payload})=>{if(payload&&payload.pole&&p
 .subscribe(s=>{if(s==='SUBSCRIBED'){S.channel=ch;live.textContent='● VIENNA • REALTIME ON';toast('Supabase Realtime connected');broadcast()}})}catch(e){toast('Check URL / anon key')}};
 function broadcast(){if(S.channel)S.channel.send({type:'broadcast',event:'pole_pulse',payload:{pole:S.pole,zone:S.zone,active:S.active}})}
 agree.onchange=()=>enterBtn.disabled=!agree.checked;
-enterBtn.onclick=()=>{if(!agree.checked)return;document.getElementById('consent').style.display='none';S.entered=true;resize();evalZone();hashLock()};
+enterBtn.onclick=()=>{if(!agree.checked)return;document.getElementById('consent').style.display='none';S.entered=true;resize();evalZone();hashLock();setTimeout(()=>{if(!S.active)toggle(true)},400)};
 addEventListener('resize',resize);resize();evalZone();loop();
+
+// --- v2 additions: RU/EN, direct app buttons, Supabase RPC ---
+const SQL_MIGRATION=`create schema if not exists clean_tasks_queue;
+create table if not exists clean_tasks_queue.magnet_pole_state(
+  session_id text primary key, pole text not null check(pole in ('+','-')),
+  mode text not null check(mode in ('direct','lobby','private')),
+  node text, updated_at timestamptz not null default now());
+create or replace function public.fn_upsert_vienna_magnet_pole(p_session_id text,p_pole text,p_mode text,p_node text)
+returns void language sql security definer set search_path=public,clean_tasks_queue as $$
+insert into clean_tasks_queue.magnet_pole_state(session_id,pole,mode,node,updated_at)
+values(p_session_id,p_pole,p_mode,p_node,now())
+on conflict(session_id) do update set pole=excluded.pole,mode=excluded.mode,node=excluded.node,updated_at=now();
+$$;
+grant execute on function public.fn_upsert_vienna_magnet_pole(text,text,text,text) to anon,authenticated;`;
+document.getElementById('sqlCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(SQL_MIGRATION);toast('SQL migration copied')};
+document.getElementById('langToggle').onclick=()=>{S.lang=S.lang==='en'?'ru':'en';document.getElementById('langToggle').innerHTML=S.lang==='en'?'RU / <b style="color:var(--gold)">EN</b>':'<b style="color:var(--gold)">RU</b> / EN';if(S.active)sync();toast(S.lang==='ru'?'Сообщения: русский':'Messages: English')};
+document.querySelectorAll('.apps button').forEach(b=>b.onclick=()=>{
+  const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];
+  const link=location.href.split('#')[0]+'#pole='+(S.pole==='+'?'plus':'minus')+'&mode='+S.zone+'&node='+n.id;
+  const txt=(S.lang==='ru'&&n.inviteRu?n.inviteRu:n.invite)+'\n'+link;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  toast('Text copied — opening '+b.dataset.app);
+  window.open(b.dataset.url,'_blank','noopener');
+});
+let rpcTimer=null;
+function rpcUpsert(){if(!S.sb)return;clearTimeout(rpcTimer);rpcTimer=setTimeout(()=>{
+  S.sb.rpc('fn_upsert_vienna_magnet_pole',{p_session_id:S.session,p_pole:S.pole==='+'?'+':'-',p_mode:S.zone,p_node:S.sel||''})
+  .then(({error})=>{if(!error)live.textContent='● VIENNA • SUPABASE RPC OK'}).catch(()=>{});
+},350)}
+const _broadcast=broadcast;broadcast=function(){_broadcast();rpcUpsert()};
+// restore anon key from sessionStorage only
+try{const k=sessionStorage.getItem('magnet_sb_key');if(k)sbKey.value=k}catch(e){}
+document.getElementById('sbSave').addEventListener('click',()=>{
+  try{sessionStorage.setItem('magnet_sb_key',sbKey.value.trim())}catch(e){}
+  if(window.supabase&&sbUrl.value.trim()&&sbKey.value.trim()){S.sb=window.supabase.createClient(sbUrl.value.trim(),sbKey.value.trim());rpcUpsert()}
+});
 </script></body></html>
