@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MAGNET // ONE BUTTON (VIENNA)</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#050506;--surface:#0B0B0E;--line:rgba(255,255,255,.08);--gold:#C9A449;--goldline:rgba(201,164,73,.45);--plat:#E6E9EF;--slate:#7E8490}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--plat);font-family:Inter,-apple-system,sans-serif}
+.shell{max-width:460px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:14px 16px;background:radial-gradient(circle at 50% 38%,rgba(201,164,73,.06),transparent 62%),linear-gradient(#050506,#08080B,#050506)}
+.mono{font-family:ui-monospace,Menlo,monospace}
+header{display:flex;justify-content:space-between;align-items:center}
+.pill,.gear{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12px}
+#graph{flex:1;margin:12px 0;border:1px solid var(--line);border-radius:16px;background:rgba(7,7,9,.85);position:relative;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#zone{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:var(--slate);pointer-events:none}
+.card{background:rgba(11,11,14,.9);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;min-height:82px;cursor:pointer}
+.card.locked{border-color:var(--goldline);box-shadow:0 10px 34px -14px rgba(201,164,73,.25)}
+button.main{width:100%;height:56px;border-radius:14px;background:linear-gradient(#121217,#0B0B0E);border:1px solid var(--goldline);color:var(--plat);letter-spacing:.14em;font-size:13px;cursor:pointer}
+#consent{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+.consent-box{max-width:420px;background:var(--surface);border:1px solid var(--goldline);border-radius:20px;padding:26px}
+.consent-box h1{font-size:20px;letter-spacing:.14em;margin:0 0 6px}
+.consent-box p{color:#B9BEC9;font-size:14px;line-height:1.55}
+label.check{display:flex;gap:12px;align-items:flex-start;background:#050506;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;cursor:pointer;font-size:14px;line-height:1.45}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
+#enterBtn{width:100%;height:54px;border-radius:12px;border:1px solid var(--goldline);background:#121217;color:var(--plat);letter-spacing:.12em;cursor:pointer}
+#enterBtn:disabled{opacity:.35;cursor:not-allowed}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--goldline);border-radius:999px;padding:8px 16px;font-size:12px;opacity:0;transition:.2s;z-index:60;pointer-events:none}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+#modal .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%}
+#modal input{width:100%;margin:6px 0;padding:10px;border-radius:8px;background:#050506;border:1px solid var(--line);color:var(--plat)}
+.small{font-size:11px;color:var(--slate);line-height:1.5}
+</style></head><body>
+
+<div id="consent">
+  <div class="consent-box">
+    <div class="mono" style="color:var(--gold);font-size:11px;letter-spacing:.2em">FALCON // VIENNA</div>
+    <h1>MAGNET — ONE BUTTON</h1>
+    <p>A simple, kind way to meet in Vienna. Drag your pole, press one button, and the field shows the best route: a 12-minute lobby hello, a direct impulse, or a private contour. No endless chats. Happiness in transit, for everyone.</p>
+    <p class="small">18+ only. Participation is voluntary. This page collects no data on a server: everything runs in your browser. Optional Supabase Realtime (gear icon) connects two phones only if you paste your own project keys — nothing is embedded. You can leave at any time by closing the page.</p>
+    <label class="check"><input type="checkbox" id="agree"><span>I am 18 or older and I agree — <b>согласна / согласен</b> — to enter voluntarily and treat everyone with respect.</span></label>
+    <button id="enterBtn" disabled>ENTER THE FIELD</button>
+  </div>
+</div>
+
+<div id="toast">Copied</div>
+<div class="shell">
+  <header>
+    <div><div class="mono" style="font-size:11px;letter-spacing:.18em">FALCON // MAGNET GRAPH</div>
+    <div class="mono" id="live" style="font-size:9px;color:var(--slate);letter-spacing:.14em;margin-top:3px">● VIENNA • LIVE</div></div>
+    <div style="display:flex;gap:8px"><div class="pill mono" id="polePill">POLE <b id="poleSym" style="color:var(--gold)">+</b></div>
+    <div class="gear" id="gear">⚙</div></div>
+  </header>
+  <div id="graph"><canvas id="cv"></canvas><div id="zone" class="mono"><span id="zoneName">MODE: LOBBY 12 MIN</span><span id="field">FIELD: WAITING</span></div></div>
+  <div class="card" id="card">
+    <div id="idle"><div class="mono" style="font-size:10px;color:var(--slate);letter-spacing:.14em">FIELD VECTOR • VIENNA</div>
+    <p style="font-size:13px;line-height:1.5">Drag your pole on the graph (up = direct, center = lobby, down = private), then press the one button.</p></div>
+    <div id="locked" style="display:none"><div style="display:flex;justify-content:space-between;gap:8px"><b id="route" style="font-size:13px"></b><span class="mono" style="color:var(--gold);font-size:10px;border:1px solid var(--goldline);border-radius:999px;padding:2px 8px">1 × 1 = 1</span></div>
+    <p id="invite" style="font-size:12px;color:var(--slate);line-height:1.5"></p>
+    <div class="small">Tap this card to copy the invitation + your magnet link.</div></div>
+  </div>
+  <button class="main mono" id="oneBtn">TURN ON THE MAGNET ( + ⟷ − )</button>
+</div>
+
+<div id="modal"><div class="box">
+  <div class="mono" style="font-size:11px;letter-spacing:.14em">SUPABASE REALTIME (OPTIONAL)</div>
+  <p class="small">Paste your own Supabase URL and anon key to connect two phones live via channel <span class="mono">falcon-vienna-magnet</span>. Without keys, the local graph and #pole= links work fully. Keys are never embedded in this page.</p>
+  <input id="sbUrl" placeholder="https://xxxx.supabase.co"><input id="sbKey" type="password" placeholder="Supabase anon key">
+  <button class="main mono" id="sbSave" style="height:44px">CONNECT STREAM</button>
+  <p class="small" id="sbClose" style="text-align:center;cursor:pointer;margin-top:10px">Close</p>
+</div></div>
+
+<script>
+const NODES=[
+{id:'pure',type:'match',label:'Pure • Innere Stadt',route:'PURE (Tonight) → 12-min Lobby, District 1',zone:'lobby',aff:.98,ang:-.65,rad:.62,invite:'No cinema, no weeks of chatting: 12 minutes, one cocktail in a hotel lobby (District 1, Vienna) tonight. If the spark is 1×1=1, we continue the evening.'},
+{id:'feeld',type:'match',label:'Feeld • Leopoldstadt',route:'FEELD (Incognito) → Lounge by the canal, District 2',zone:'lobby',aff:.95,ang:.18,rad:.68,invite:'A private match in Vienna (Leopoldstadt / District 1): a short real hello, 12 minutes over a glass, instead of endless chat.'},
+{id:'direct',type:'match',label:'Direct slot • Hotel D1',route:'DIRECT SLOT → 2-min video check + Hotel, District 1',zone:'direct',aff:.97,ang:-1.48,rad:.58,invite:'A clean direct impulse, no cinema in between: 2 minutes of live video check, then a private evening in central Vienna.'},
+{id:'tinder',type:'match',label:'Tinder Tonight • Neubau',route:'TINDER (Free Tonight) → Magnet link entry, District 7',zone:'direct',aff:.92,ang:-2.45,rad:.66,invite:'Tonight in Vienna, no long prelude: a quick chemistry check in a Neubau / District 1 bar. Tap the magnet link if your vector matches.'},
+{id:'joy',type:'match',label:'JOYclub • Private contour',route:'JOYCLUB (Verified) → Private Vienna lounge',zone:'private',aff:.96,ang:1.32,rad:.64,invite:'A verified private contour in Vienna: mutual interest, no public showcase, a quiet lounge tonight.'},
+{id:'speak',type:'match',label:'Speakeasy • Mariahilf',route:'FEELD / PURE → Quiet speakeasy, District 6',zone:'private',aff:.91,ang:2.28,rad:.67,invite:'A quiet table for 15 minutes in a speakeasy (Mariahilf / center): just a real look and mutual pull, no extra words.'},
+{id:'n1',type:'noise',label:'Long chat',ang:-2.95,rad:.52},
+{id:'n2',type:'noise',label:'Cinema / café 3h',ang:.78,rad:.50},
+{id:'n3',type:'noise',label:'Fake / commerce',ang:2.82,rad:.55}];
+const ZONES={direct:'DIRECT IMPULSE',lobby:'LOBBY 12 MIN',private:'PRIVATE CONTOUR'};
+const S={pole:'+',active:false,zone:'lobby',sel:null,drag:false,moved:false,manual:false,W:360,H:420,px:180,py:210,nodes:[],phase:0,channel:null,entered:false};
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function resize(){const r=document.getElementById('graph').getBoundingClientRect();S.W=r.width;S.H=r.height;const d=Math.min(devicePixelRatio||1,2);cv.width=S.W*d;cv.height=S.H*d;ctx.setTransform(d,0,0,d,0,0);if(!S.moved){S.px=S.W/2;S.py=S.H/2}if(!S.nodes.length)initNodes()}
+function initNodes(){const m=Math.min(S.W,S.H)/2;S.nodes=NODES.map((n,i)=>({...n,x:S.W/2+Math.cos(n.ang)*n.rad*m,y:S.H/2+Math.sin(n.ang)*n.rad*m,vx:0,vy:0,oa:n.ang,os:(i%2? -1:1)*(.0018+i*.00025),alpha:n.type==='noise'?.5:.88,affinity:n.aff||0}))}
+function evalZone(){const yn=(S.py-S.H/2)/S.H;S.zone=yn<-.13?'direct':yn>.13?'private':'lobby';document.getElementById('zoneName').textContent='MODE: '+ZONES[S.zone];S.nodes.forEach(n=>{if(n.type==='match')n.affinity=Math.min(.99,Math.max(.86,n.aff+(n.zone===S.zone?.04:-.02)))});if(S.active&&!S.manual)pickTop()}
+function pickTop(){const peer=S.nodes.find(n=>n.id==='live_peer');if(peer){S.sel=peer.id;sync();return}let best=null,bs=-1;S.nodes.forEach(n=>{if(n.type!=='match')return;const d=Math.hypot(n.x-S.px,n.y-S.py),sc=n.affinity+Math.max(0,1-d/(S.W*.9))*.035;if(sc>bs){bs=sc;best=n}});if(best){S.sel=best.id;sync()}}
+function sync(){const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];document.getElementById('route').textContent=n.route;document.getElementById('invite').textContent='“'+n.invite+'”'}
+function toggle(force){S.active=typeof force==='boolean'?force:!S.active;const b=document.getElementById('oneBtn'),c=document.getElementById('card');
+if(S.active){if(!S.sel||!S.manual)pickTop();b.textContent='MAGNET ACTIVE • RESET';c.classList.add('locked');idle.style.display='none';locked.style.display='block';field.textContent='LOCK: 1 × 1 = 1';field.style.color='#C9A449';sync();broadcast()}
+else{S.manual=false;b.textContent='TURN ON THE MAGNET ( + ⟷ − )';c.classList.remove('locked');locked.style.display='none';idle.style.display='block';field.textContent='FIELD: WAITING';field.style.color='#7E8490'}}
+function step(){S.phase+=.028;const cx=S.W/2,cy=S.H/2,m=Math.min(S.W,S.H)/2;
+S.nodes.forEach((n,i)=>{if(!S.active){n.oa+=n.os;const tx=cx+Math.cos(n.oa)*n.rad*m,ty=cy+Math.sin(n.oa)*n.rad*m;n.vx=(n.vx+(tx-n.x)*.035)*.84;n.vy=(n.vy+(ty-n.y)*.035)*.84;n.x+=n.vx;n.y+=n.vy;n.alpha+=((n.type==='noise'?.48:.88)-n.alpha)*.08}
+else{const dx=S.px-n.x,dy=S.py-n.y,d=Math.max(12,Math.hypot(dx,dy)),ux=dx/d,uy=dy/d;
+if(n.type==='noise'){const f=Math.min(2.6,260/(d+18));n.vx=(n.vx-ux*f)*.88;n.vy=(n.vy-uy*f)*.88;n.x+=n.vx;n.y+=n.vy;n.alpha+=(.07-n.alpha)*.07}
+else{const locked=n.id===S.sel,des=locked?36:96+(i%3)*16,rd=d-des,sw=locked?.08:.24;n.vx=(n.vx+ux*rd*(locked?.11:.055)-uy*sw)*.78;n.vy=(n.vy+uy*rd*(locked?.11:.055)+ux*sw)*.78;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(30,Math.min(S.W-30,n.x));n.y=Math.max(34,Math.min(S.H-28,n.y));n.alpha+=((locked?1:.76)-n.alpha)*.1}}})}
+function draw(){ctx.clearRect(0,0,S.W,S.H);const cx=S.W/2,cy=S.H/2,m=Math.min(S.W,S.H)/2;
+ctx.strokeStyle='rgba(255,255,255,.04)';ctx.setLineDash([3,6]);[.36,.64].forEach(f=>{ctx.beginPath();ctx.moveTo(18,S.H*f);ctx.lineTo(S.W-18,S.H*f);ctx.stroke()});ctx.setLineDash([]);
+[.32,.56,.80].forEach((rf,i)=>{ctx.beginPath();ctx.arc(cx,cy,m*rf,0,7);ctx.strokeStyle=i===1?'rgba(201,164,73,.09)':'rgba(255,255,255,.045)';ctx.stroke()});
+ctx.font='9px ui-monospace';ctx.textAlign='right';[['direct','DIRECT IMPULSE',S.H*.36-8],['lobby','LOBBY 12 MIN',cy+3],['private','PRIVATE CONTOUR',S.H*.64+14]].forEach(([id,t,y])=>{ctx.fillStyle=S.zone===id?'rgba(201,164,73,.55)':'rgba(126,132,144,.28)';ctx.fillText(t,S.W-14,y)});
+const opp=S.pole==='+'?'−':'+';
+S.nodes.forEach(n=>{if(n.alpha<.08)return;const locked=S.active&&n.id===S.sel;
+ctx.save();ctx.globalAlpha=n.alpha;
+if(!S.active){ctx.beginPath();ctx.setLineDash([2,5]);ctx.moveTo(S.px,S.py);ctx.lineTo(n.x,n.y);ctx.strokeStyle='rgba(230,233,239,.09)';ctx.stroke();ctx.setLineDash([])}
+else if(n.type==='match'){ctx.beginPath();ctx.moveTo(S.px,S.py);ctx.quadraticCurveTo((S.px+n.x)/2-(n.y-S.py)*.18,(S.py+n.y)/2+(n.x-S.px)*.18,n.x,n.y);ctx.strokeStyle=locked?'rgba(201,164,73,.9)':'rgba(201,164,73,.22)';ctx.lineWidth=locked?2:1;ctx.stroke()}
+if(n.type==='noise'){ctx.beginPath();ctx.arc(n.x,n.y,4,0,7);ctx.fillStyle='#3A3D45';ctx.fill();ctx.font='9px Inter';ctx.fillStyle='#636873';ctx.textAlign='center';ctx.fillText(n.label,n.x,n.y+15)}
+else{const r=locked?13:8.5;ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fillStyle='#0B0B0E';ctx.fill();ctx.strokeStyle=opp==='−'?'#E6E9EF':'#C9A449';ctx.lineWidth=locked?1.6:1.1;ctx.stroke();ctx.font='600 11px ui-monospace';ctx.fillStyle=opp==='−'?'#E6E9EF':'#C9A449';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(opp,n.x,n.y);ctx.font=(locked?'500 10px':'400 9px')+' Inter';ctx.fillStyle=locked?'#E6E9EF':'#A4AAB6';ctx.fillText(n.label+' · '+Math.round(n.affinity*100)+'%',n.x,n.y+(locked?22:17))}
+ctx.restore()});
+const gold=S.pole==='+';const glow=ctx.createRadialGradient(S.px,S.py,3,S.px,S.py,34);glow.addColorStop(0,gold?'rgba(201,164,73,.38)':'rgba(230,233,239,.34)');glow.addColorStop(1,'rgba(5,5,6,0)');ctx.beginPath();ctx.arc(S.px,S.py,34,0,7);ctx.fillStyle=glow;ctx.fill();
+ctx.beginPath();ctx.arc(S.px,S.py,16,0,7);ctx.fillStyle='#0B0B0E';ctx.fill();ctx.strokeStyle=gold?'#C9A449':'#E6E9EF';ctx.lineWidth=1.8;ctx.stroke();
+ctx.font='600 14px ui-monospace';ctx.fillStyle=gold?'#C9A449':'#E6E9EF';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.pole,S.px,S.py);
+if(S.active&&S.sel){ctx.font='500 9px ui-monospace';ctx.fillStyle='#C9A449';ctx.fillText('+ ⟷ −  |  1 × 1 = 1',S.px,S.py-30)}}
+function loop(){if(S.entered){step();draw()}requestAnimationFrame(loop)}
+function pt(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}
+cv.addEventListener('pointerdown',e=>{if(!S.entered)return;const p=pt(e);let tapped=null,md=30;S.nodes.forEach(n=>{if(n.type!=='match'||n.alpha<.25)return;const d=Math.hypot(p.x-n.x,p.y-n.y);if(d<md){md=d;tapped=n}});
+if(tapped&&Math.hypot(p.x-S.px,p.y-S.py)>34){S.sel=tapped.id;S.manual=true;S.active?sync():toggle(true)}else{S.drag=true;S.moved=true;move(p)}});
+addEventListener('pointermove',e=>{if(S.drag)move(pt(e))});addEventListener('pointerup',()=>S.drag=false);
+function move(p){S.px=Math.max(36,Math.min(S.W-36,p.x));S.py=Math.max(42,Math.min(S.H-36,p.y));S.manual=false;evalZone();broadcast()}
+document.getElementById('oneBtn').onclick=()=>toggle();
+document.getElementById('polePill').onclick=()=>{S.pole=S.pole==='+'?'−':'+';poleSym.textContent=S.pole;poleSym.style.color=S.pole==='+'?'#C9A449':'#E6E9EF';broadcast()};
+document.getElementById('card').onclick=()=>{if(!S.active)return;const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];const link=location.href.split('#')[0]+'#pole='+(S.pole==='+'?'plus':'minus')+'&zone='+S.zone;const txt=n.invite+'\n'+link;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()});toast('Invitation + magnet link copied')};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2100)}
+function injectPeer(zone,label){const routes={direct:'LIVE NODE (Vienna) → Direct slot • Hotel District 1',lobby:'LIVE NODE (Vienna) → 12-min Lobby, District 1',private:'LIVE NODE (Vienna) → Private lounge contour'};const inv={direct:'Direct pole lock 1×1=1 in Vienna: 2-min video check, then a private meeting, no cinema.',lobby:'Direct pole lock 1×1=1 in Vienna: 12 minutes, one cocktail in a District 1 hotel lobby, right now.',private:'Direct pole lock 1×1=1 in Vienna: a private evening lounge, no public profiles, no extra words.'};
+let ex=S.nodes.find(n=>n.id==='live_peer');if(ex){ex.route=routes[zone];ex.invite=inv[zone];ex.zone=zone}else{S.nodes.unshift({id:'live_peer',type:'match',label:label||'Counter pole • Live',route:routes[zone],invite:inv[zone],zone,aff:.99,affinity:.99,ang:-.9,rad:.56,x:S.W*.78,y:S.H*.24,vx:0,vy:0,oa:-.9,os:.002,alpha:1})}S.sel='live_peer'}
+function hashLock(){const h=location.hash||'';if(!h.includes('pole='))return;const plus=h.includes('pole=plus');const zm=h.match(/zone=(direct|lobby|private)/);const zone=zm?zm[1]:'lobby';S.pole=plus?'−':'+';poleSym.textContent=S.pole;poleSym.style.color=S.pole==='+'?'#C9A449':'#E6E9EF';S.py=zone==='direct'?S.H*.28:zone==='private'?S.H*.72:S.H/2;S.moved=true;injectPeer(zone,'Counter node • Vienna Live');evalZone();setTimeout(()=>{toggle(true);toast('Pole lock + ⟷ − active')},240)}
+document.getElementById('gear').onclick=()=>modal.style.display='flex';
+document.getElementById('sbClose').onclick=()=>modal.style.display='none';
+document.getElementById('sbSave').onclick=()=>{const url=sbUrl.value.trim(),key=sbKey.value.trim();modal.style.display='none';if(!url||!key||!window.supabase){toast('Local graph mode');return}
+try{const ch=window.supabase.createClient(url,key).channel('falcon-vienna-magnet',{config:{broadcast:{self:false}}});
+ch.on('broadcast',{event:'pole_pulse'},({payload})=>{if(payload&&payload.pole&&payload.pole!==S.pole){injectPeer(payload.zone||'lobby','Live phone • Vienna');if(S.active)sync();live.textContent='● VIENNA • SUPABASE SYNC'}})
+.subscribe(s=>{if(s==='SUBSCRIBED'){S.channel=ch;live.textContent='● VIENNA • REALTIME ON';toast('Supabase Realtime connected');broadcast()}})}catch(e){toast('Check URL / anon key')}};
+function broadcast(){if(S.channel)S.channel.send({type:'broadcast',event:'pole_pulse',payload:{pole:S.pole,zone:S.zone,active:S.active}})}
+agree.onchange=()=>enterBtn.disabled=!agree.checked;
+enterBtn.onclick=()=>{if(!agree.checked)return;document.getElementById('consent').style.display='none';S.entered=true;resize();evalZone();hashLock()};
+addEventListener('resize',resize);resize();evalZone();loop();
+</script></body></html>
