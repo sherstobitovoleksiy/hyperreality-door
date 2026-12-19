@@ -29,7 +29,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
 #modal .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%}
 #modal input{width:100%;margin:6px 0;padding:10px;border-radius:8px;background:#050506;border:1px solid var(--line);color:var(--plat)}
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.apps button{height:42px;border-radius:10px;background:#0B0B0E;border:1px solid rgba(201,164,73,.35);color:var(--plat);font-size:11px;letter-spacing:.08em;cursor:pointer}.small{font-size:11px;color:var(--slate);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{border:1px solid rgba(255,255,255,.14);background:#0B0B0E;color:#B9BEC9;border-radius:999px;padding:6px 11px;font-size:11px;cursor:pointer}.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,164,73,.08)}.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.apps button{height:42px;border-radius:10px;background:#0B0B0E;border:1px solid rgba(201,164,73,.35);color:var(--plat);font-size:11px;letter-spacing:.08em;cursor:pointer}.small{font-size:11px;color:var(--slate);line-height:1.5}
 </style></head><body>
 
 <div id="consent">
@@ -59,7 +59,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
     <p id="invite" style="font-size:12px;color:var(--slate);line-height:1.5"></p>
     <div class="small">Tap this card to copy the invitation + your magnet link.</div></div>
   </div>
-  <div class="apps">
+  <div class="mono" style="font-size:10px;color:var(--slate);letter-spacing:.14em;margin-bottom:6px">I AM LOOKING FOR / Я ИЩУ</div><div class="chips" id="chips"></div><div class="apps">
 <button data-app="PURE" data-url="https://pure.app">OPEN PURE.APP</button>
 <button data-app="FEELD" data-url="https://feeld.co">OPEN FEELD.CO</button>
 <button data-app="JOYCLUB" data-url="https://www.joyclub.at">OPEN JOYCLUB.AT</button>
@@ -83,6 +83,7 @@ const NODES=[
 {id:'tinder',type:'match',label:'Tinder Tonight • Neubau',route:'TINDER (Free Tonight) → Magnet link entry, District 7',zone:'direct',aff:.92,ang:-2.45,rad:.66,invite:'Tonight in Vienna, no long prelude: a quick chemistry check in a Neubau / District 1 bar. Tap the magnet link if your vector matches.',inviteRu:'Сегодня в Вене без долгой прелюдии: быстрая проверка химии в баре Нойбау / 1-го района. Нажми ссылку-магнит, если вектор совпадает.'},
 {id:'joy',type:'match',label:'JOYclub • Private contour',route:'JOYCLUB (Verified) → Private Vienna lounge',zone:'private',aff:.96,ang:1.32,rad:.64,invite:'A verified private contour in Vienna: mutual interest, no public showcase, a quiet lounge tonight.',inviteRu:'Верифицированный закрытый контур Вены: взаимный интерес, без публичных витрин, тихий лаунж сегодня вечером.'},
 {id:'speak',type:'match',label:'Speakeasy • Mariahilf',route:'FEELD / PURE → Quiet speakeasy, District 6',zone:'private',aff:.91,ang:2.28,rad:.67,invite:'A quiet table for 15 minutes in a speakeasy (Mariahilf / center): just a real look and mutual pull, no extra words.',inviteRu:'Тихий столик на 15 минут в speakeasy (Марияхильф / центр): только живой взгляд и взаимное притяжение, без лишних слов.'},
+{id:'paid',type:'match',label:'Paid meetings • Vienna',route:'PAID MEETINGS (legal channel, Vienna) → Discreet hotel, District 1',zone:'private',aff:.90,ang:.95,rad:.60,invite:'A legal, discreet paid meeting in Vienna: clear terms agreed in advance, hotel in District 1, respect and privacy guaranteed.',inviteRu:'Легальная дискретная платная встреча в Вене: условия честно оговорены заранее, отель в 1-м районе, уважение и приватность гарантирую.'},
 {id:'n1',type:'noise',label:'Long chat',ang:-2.95,rad:.52},
 {id:'n2',type:'noise',label:'Cinema / café 3h',ang:.78,rad:.50},
 {id:'n3',type:'noise',label:'Fake / commerce',ang:2.82,rad:.55}];
@@ -182,4 +183,32 @@ document.getElementById('sbSave').addEventListener('click',()=>{
   try{sessionStorage.setItem('magnet_sb_key',sbKey.value.trim())}catch(e){}
   if(window.supabase&&sbUrl.value.trim()&&sbKey.value.trim()){S.sb=window.supabase.createClient(sbUrl.value.trim(),sbKey.value.trim());rpcUpsert()}
 });
+
+// --- preferences chips + paid channel ---
+const PREFS=[
+['classic','Classic','Классика'],['oral','Oral','Оральный'],['anal','Anal','Анальный'],
+['roleplay','Role play','Ролевые игры'],['bdsm_light','Light BDSM','БДСМ лёгкий'],
+['swing','Swing','Свинг'],['mfm','MFM','МЖМ'],['ffm','FFM','ЖМЖ'],
+['massage','Massage','Массаж'],['paid','Paid meetings','Эскорт / платные встречи']];
+S.prefs=new Set();
+function renderChips(){const box=document.getElementById('chips');box.innerHTML='';
+PREFS.forEach(([id,en,ru])=>{const b=document.createElement('button');b.className='chip'+(S.prefs.has(id)?' on':'');b.textContent=S.lang==='ru'?ru:en;
+b.onclick=()=>{S.prefs.has(id)?S.prefs.delete(id):S.prefs.add(id);renderChips();if(S.active)sync()};box.appendChild(b)})}
+function prefsText(){if(!S.prefs.size)return'';const names=PREFS.filter(([id])=>S.prefs.has(id)).map(([,en,ru])=>S.lang==='ru'?ru:en);
+return (S.lang==='ru'?' Я ищу: ':' I am looking for: ')+names.join(', ')+'.'}
+function magnetLink(n){return location.href.split('#')[0]+'#pole='+(S.pole==='+'?'plus':'minus')+'&mode='+S.zone+'&node='+n.id+(S.prefs.size?'&prefs='+[...S.prefs].join(','):'')}
+// override copy handlers to include preferences
+document.getElementById('card').onclick=()=>{if(!S.active)return;const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];
+const txt=(S.lang==='ru'&&n.inviteRu?n.inviteRu:n.invite)+prefsText()+'\n'+magnetLink(n);
+if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});toast('Invitation + magnet link copied')};
+document.querySelectorAll('.apps button').forEach(b=>b.onclick=()=>{
+const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];
+const txt=(S.lang==='ru'&&n.inviteRu?n.inviteRu:n.invite)+prefsText()+'\n'+magnetLink(n);
+if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+toast('Text copied — opening '+b.dataset.app);window.open(b.dataset.url,'_blank','noopener')});
+document.getElementById('langToggle').addEventListener('click',()=>setTimeout(renderChips,0));
+// parse prefs from hash on entry
+const _enter=enterBtn.onclick;
+enterBtn.onclick=()=>{const pm=(location.hash||'').match(/prefs=([a-z_,]+)/);if(pm)pm[1].split(',').forEach(id=>{if(PREFS.some(([x])=>x===id))S.prefs.add(id)});renderChips();_enter&&_enter()};
+renderChips();
 </script></body></html>
