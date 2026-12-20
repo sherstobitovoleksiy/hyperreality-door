@@ -1,0 +1,30 @@
+{
+  "webcredentials": {
+    "apps": [
+      "TEAMID.com.hyperreality.falcon"
+    ]
+  },
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "TEAMID.com.hyperreality.falcon"
+        ],
+        "components": [
+          {
+            "/": "/cabinet/*"
+          },
+          {
+            "/": "/blackbox/*"
+          },
+          {
+            "/": "/app/*"
+          },
+          {
+            "/": "/id/*"
+          }
+        ]
+      }
+    ]
+  }
+}

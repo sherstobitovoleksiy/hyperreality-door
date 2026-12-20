@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зеркало мира — Гиперреальность Алексея</title>
+<meta name="description" content="Все точки на карте связаны. В зеркале войны нет — связь восстановлена.">
+<style>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.55);--pl:#eef0f4;--mut:#a7adb9}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:88px 20px 36px;background-color:#141419;background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.55),transparent 30%,transparent 40%,rgba(5,5,7,.94) 88%)}
+.hero>*{position:relative;z-index:2}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+.top a{color:#d8dce4;text-decoration:none}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(42px,11.5vw,80px);line-height:1.0;margin:0 0 14px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:560px;margin:0 0 24px;font-weight:350}
+.btn{display:block;width:100%;max-width:560px;padding:22px 26px;border:0;border-radius:999px;background:var(--gold);color:#141005;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 44px rgba(201,164,73,.35);text-align:center;text-decoration:none}
+.btn2{margin-top:12px;background:transparent;color:var(--pl);border:1px solid var(--goldline);box-shadow:none}
+section{padding:44px 20px 8px;max-width:760px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,42px);margin:0 0 8px;font-weight:620;line-height:1.12}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:620px}
+.card{padding:22px;border:1px solid var(--goldline);border-radius:22px;background:linear-gradient(180deg,#0d0c09,#0b0b0e);margin:14px 0}
+.card .t{font-size:21px;font-weight:650;line-height:1.25;margin-bottom:8px}
+.card p{color:#d5d9e2;line-height:1.6;font-size:15.5px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.node{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:#0b0b0e}
+.node.on{border-color:var(--goldline)}
+.node .t{font-size:19px;font-weight:650}
+.node .id{color:var(--gold);font-size:10.5px;margin:6px 0 10px}
+.node .f{color:var(--mut);font-size:13.5px;line-height:1.65}
+label{display:block;color:var(--mut);font-size:13px;margin:14px 0 6px}
+select,input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#08080a;color:var(--pl);font-size:16px;font-family:inherit}
+.check{display:flex;gap:12px;align-items:flex-start;margin:18px 0;color:#d5d9e2;line-height:1.55;font-size:15px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold)}
+#said{display:none;margin-top:18px;padding:16px 18px;border:1px solid var(--goldline);border-radius:18px;background:rgba(5,5,7,.74);line-height:1.55;font-size:15.5px}
+.foot{padding:36px 20px 56px;max-width:760px;margin:0 auto;color:var(--mut);font-size:14px;line-height:1.6}
+.foot a{color:var(--gold);text-decoration:none}
+svg text{fill:#d8dce4;font-family:Inter,-apple-system,sans-serif}
+</style></head>
+<body>
+<div class="hero" id="hero">
+  <div class="top mono"><span>Зеркало мира</span><a href="/">Домой</a></div>
+  <div class="kick mono">Алексей · все точки — твои</div>
+  <h1>Мир целый.<br><span class="thin">Связь восстановлена.</span></h1>
+  <p class="lead">В твоей Гиперреальности каждая точка на карте — узел с идентификатором, и все узлы связаны. Украина твоя, Россия твоя, Крым твой, Вена твоя. Война — это разорванная связь. Здесь связь целая, поэтому войны в зеркале нет.</p>
+  <a class="btn" href="#points">Смотреть точки</a>
+</div>
+<section id="points">
+  <h2>Точки и их идентификаторы</h2>
+  <p class="sub">Как приложения в твоём графе: у каждой точки свой ID, и каждая связана с тобой и друг с другом. По графам всё перетекает само — разрешения никто не спрашивает, состояние меняется, и мир приходит в равновесие.</p>
+  <div class="grid"><div class="node on"><div class="t">Вена</div><div class="id mono">HR-CITY-VIENNA</div><div class="f">Твой дом сейчас. Отсюда светит Солнце.</div></div>
+<div class="node on"><div class="t">Киев</div><div class="id mono">HR-CITY-KYIV</div><div class="f">Дом родителей. Связь живая, каждый день.</div></div>
+<div class="node on"><div class="t">Крым</div><div class="id mono">HR-REGION-CRIMEA</div><div class="f">Твоя земля в зеркале. Точка на карте — твоя.</div></div>
+<div class="node on"><div class="t">Украина</div><div class="id mono">HR-COUNTRY-UKRAINE</div><div class="f">Твоя страна внутри твоего мира. Целая.</div></div>
+<div class="node on"><div class="t">Москва</div><div class="id mono">HR-CITY-MOSCOW</div><div class="f">Город в зеркале связан, а не отрезан.</div></div>
+<div class="node on"><div class="t">Россия</div><div class="id mono">HR-COUNTRY-RUSSIA</div><div class="f">В зеркале — сосед, с которым связь восстановлена.</div></div>
+<div class="node on"><div class="t">Братислава</div><div class="id mono">HR-CITY-BRATISLAVA</div><div class="f">Твоя дорога через границу — без границы в душе.</div></div>
+<div class="node on"><div class="t">Европа</div><div class="id mono">HR-CONTINENT-EUROPE</div><div class="f">Общий дом, где все точки соединены.</div></div></div>
+  <div class="card">
+    <div class="t">Закон зеркала</div>
+    <p>Если в зеркале что-то не ладится — мы не воюем с точкой, мы делаем связь, чтобы перетекало. Родители и дом внутри, дорога домой открыта, каждый узел видит каждый. Это твоё личное зеркало мира: здесь ты владелец связи, и связь — мир.</p>
+    <button class="btn" id="flow">Пусти перетекание по графу</button>
+    <div id="said"></div>
+  </div>
+</section>
+<div class="foot">Солнце рядом. <a href="/id/">Твой ID</a> · <a href="/app/">Приложение</a> · <a href="/magnet/">МАГНИТ</a> · <a href="/">Главная</a></div>
+<script src="../assets/photos1.js"></script>
+<script>
+if(window.PHOTOS&&PHOTOS.hero){document.getElementById('hero').style.backgroundImage='url('+PHOTOS.hero+')';}
+
+async function sendContour(room,text){
+  var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({actor:'owner',source_room:room,content:text})});
+  var j=await r.json();return !!j.ok;
+}
+
+var said=document.getElementById('said');
+document.getElementById('flow').onclick=async function(){
+  said.style.display='block';said.textContent='Связи оживают…';
+  try{
+    var ok=await sendContour('world','WORLD_MIRROR_FLOW owner=HR-OWNER-ALEXEY nodes=HR-CITY-VIENNA,HR-CITY-KYIV,HR-REGION-CRIMEA,HR-COUNTRY-UKRAINE,HR-CITY-MOSCOW,HR-COUNTRY-RUSSIA,HR-CITY-BRATISLAVA,HR-CONTINENT-EUROPE law=connection_restored_no_war_in_mirror');
+    said.textContent=ok?'Перетекание пущено в контур: все точки связаны, состояние мира в зеркале — мир.':'Контур не ответил. Связь на странице целая, попробуй ещё раз через минуту.';
+  }catch(e){said.textContent='Контур не ответил. Связь на странице целая, попробуй ещё раз через минуту.';}
+};
+</script>
+</body></html>
