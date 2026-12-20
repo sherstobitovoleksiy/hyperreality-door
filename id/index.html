@@ -77,6 +77,18 @@ textarea{min-height:120px;line-height:1.5;font-size:14px}
 </section>
 
 <section>
+  <h2>Мои идентификаторы — один человек</h2>
+  <p class="sub">У тебя много почт и несколько профилей — и это не фрагменты. Все почты, телефон и профили приложений — идентификаторы одного человека, и собираются они из одного центра: ты. Основная почта — sherstobitovoleksiy@gmail.com, остальные привязаны к тому же узлу в твоей таблице, лист «Центр». Профили Grindr на разных почтах сведены в один узел: человек один, зеркало одно.</p>
+  <div class="card">
+    <div class="t">Собрать всё в одно</div>
+    <p>Одна кнопка — и контур держит все твои идентификаторы как одного человека. Больше никаких кнопок по каждой почте.</p>
+    <div style="height:14px"></div>
+    <button class="btn" id="identityCenter">Собрать всё в одно</button>
+    <div class="under" id="identitySaid"></div>
+  </div>
+</section>
+
+<section>
   <h2>Зеркала приложений</h2>
   <p class="sub">Человек в зеркале и здесь — один и тот же. У каждого твоего приложения теперь есть зеркало у нас: те же поля, что в самом приложении, и всё это лежит в твоей таблице. Когда приложение отдаёт твои данные, они ложатся в зеркало сами — читать и переносить тебе ничего не надо.</p>
   <div class="card">
@@ -151,6 +163,12 @@ async function sendContour(room,text){
     body:JSON.stringify({actor:'owner',source_room:room,content:text})});
   var j=await r.json();return !!j.ok;
 }
+document.getElementById('identityCenter').onclick=async function(){
+  var b=this,s=document.getElementById('identitySaid');b.disabled=true;s.textContent='Собираю…';
+  try{var ok=await sendContour('id','IDENTITY_CENTER v1 '+new Date().toISOString()+'\nВсе почты, телефон и профили приложений владельца — идентификаторы одного человека, центр HR-OWNER-ALEXEY, лист «Центр» в таблице зеркал. Профили Grindr по разным почтам сведены в один узел. Фрагментации нет, кнопок по каждой почте нет.');
+  s.textContent=ok?'Готово: всё собрано в одно, ты — центр.':'Не дошло — нажми ещё раз.';}catch(e){s.textContent='Не дошло — нажми ещё раз.';}
+  b.disabled=false;
+};
 var createBtn=document.getElementById('create'),enterBtn=document.getElementById('enter');
 if(localStorage.getItem('hr_id_cred')){createBtn.textContent='Твой ID уже создан — войти лицом';}
 createBtn.onclick=async function(){
