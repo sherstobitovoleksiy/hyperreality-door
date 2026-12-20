@@ -153,7 +153,7 @@ const SQL_MIGRATION=`create schema if not exists clean_tasks_queue;
 create table if not exists clean_tasks_queue.magnet_pole_state(
   session_id text primary key, pole text not null check(pole in ('+','-')),
   mode text not null check(mode in ('direct','lobby','private')),
-  node text, updated_at timestamptz not null default now());
+  node text, prefs_hash text, updated_at timestamptz not null default now());
 create or replace function public.fn_upsert_vienna_magnet_pole(p_session_id text,p_pole text,p_mode text,p_node text)
 returns void language sql security definer set search_path=public,clean_tasks_queue as $$
 insert into clean_tasks_queue.magnet_pole_state(session_id,pole,mode,node,updated_at)
@@ -211,4 +211,83 @@ document.getElementById('langToggle').addEventListener('click',()=>setTimeout(re
 const _enter=enterBtn.onclick;
 enterBtn.onclick=()=>{const pm=(location.hash||'').match(/prefs=([a-z_,]+)/);if(pm)pm[1].split(',').forEach(id=>{if(PREFS.some(([x])=>x===id))S.prefs.add(id)});renderChips();_enter&&_enter()};
 renderChips();
+
+// --- v3: preference graph, SHA-256 fingerprint, live Supabase contour check ---
+// Channel <-> preference affinity weights (our own graph; channels have no public APIs,
+// so links open the official sites and the ready text is copied - no account automation).
+const PREF_LINKS={
+ pure:{classic:.6,oral:.8,anal:.7,roleplay:.7,bdsm_light:.6,swing:.5,mfm:.5,ffm:.5,massage:.4,paid:.2},
+ feeld:{classic:.6,oral:.7,anal:.6,roleplay:.8,bdsm_light:.8,swing:.9,mfm:.8,ffm:.8,massage:.5,paid:.1},
+ joy:{classic:.5,oral:.7,anal:.6,roleplay:.8,bdsm_light:.9,swing:1,mfm:.9,ffm:.9,massage:.6,paid:.3},
+ tinder:{classic:.9,oral:.5,anal:.3,roleplay:.3,bdsm_light:.2,swing:.2,mfm:.2,ffm:.2,massage:.5,paid:.1},
+ paid:{classic:.9,oral:.9,anal:.7,roleplay:.6,bdsm_light:.5,swing:.3,mfm:.4,ffm:.4,massage:.8,paid:1},
+ direct:{classic:.8,oral:.8,anal:.6,roleplay:.5,bdsm_light:.4,swing:.3,mfm:.3,ffm:.3,massage:.6,paid:.5},
+ speak:{classic:.7,oral:.6,anal:.4,roleplay:.6,bdsm_light:.5,swing:.4,mfm:.4,ffm:.4,massage:.7,paid:.2}};
+S.fp='';
+async function prefsFingerprint(){
+  if(!S.prefs.size){S.fp='';renderFp();return}
+  const canon=[...S.prefs].sort().join('|');
+  try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('falcon-magnet:'+canon));
+    S.fp=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,12);
+  }catch(e){let h=0;for(const c of canon)h=(h*31+c.charCodeAt(0))>>>0;S.fp=h.toString(16).padStart(8,'0')}
+  renderFp();applyPrefAffinity();rpcUpsert();
+}
+function renderFp(){
+  let el=document.getElementById('fpLine');
+  if(!el){el=document.createElement('div');el.id='fpLine';el.className='mono';
+    el.style.cssText='font-size:10px;color:var(--slate);letter-spacing:.1em;margin:-4px 0 10px';
+    document.getElementById('chips').after(el)}
+  el.textContent=S.fp?('PREF VECTOR #'+S.fp+' · SHA-256 · '+S.prefs.size+' links'):'PREF VECTOR: pick chips to build your graph';
+}
+function prefScore(nodeId){const w=PREF_LINKS[nodeId];if(!w||!S.prefs.size)return 0;
+  let sum=0;S.prefs.forEach(id=>sum+=w[id]||0);return sum/S.prefs.size}
+function applyPrefAffinity(){S.nodes.forEach(n=>{if(n.type==='match')
+  n.affinity=Math.min(.99,Math.max(.5,n.aff+(n.zone===S.zone?.04:-.02)+prefScore(n.id)*.06))});
+  if(S.active&&!S.manual)pickTop();else if(S.active)sync()}
+// draw preference nodes around the pole, edges to channels weighted by affinity
+const _draw=draw;
+draw=function(){_draw();
+  if(!S.prefs.size)return;
+  const prefs=[...S.prefs];const R=58;
+  const pos={};
+  prefs.forEach((id,i)=>{const a=-Math.PI/2+i*(Math.PI*2/prefs.length);
+    pos[id]={x:S.px+Math.cos(a)*R,y:S.py+Math.sin(a)*R}});
+  ctx.save();
+  S.nodes.forEach(n=>{if(n.type!=='match'||n.alpha<.2)return;
+    prefs.forEach(id=>{const w=(PREF_LINKS[n.id]||{})[id]||0;if(w<.5)return;
+      ctx.beginPath();ctx.moveTo(pos[id].x,pos[id].y);ctx.lineTo(n.x,n.y);
+      ctx.strokeStyle='rgba(201,164,73,'+(w*.28)+')';ctx.lineWidth=w*1.4;ctx.stroke()})});
+  prefs.forEach(id=>{const p=pos[id];const name=(PREFS.find(x=>x[0]===id)||[])[S.lang==='ru'?2:1]||id;
+    ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fillStyle='#0B0B0E';ctx.fill();
+    ctx.strokeStyle='#C9A449';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,7);ctx.fillStyle='#C9A449';ctx.fill();
+    ctx.font='8px Inter';ctx.fillStyle='rgba(230,233,239,.75)';ctx.textAlign='center';
+    ctx.fillText(name,p.x,p.y-9)});
+  ctx.restore();
+};
+// fingerprint into link + message, chips recompute hash
+const _magnetLink=magnetLink;
+magnetLink=function(n){return _magnetLink(n)+(S.fp?'&fp='+S.fp:'')};
+const _renderChips=renderChips;
+renderChips=function(){_renderChips();prefsFingerprint()};
+const _evalZone=evalZone;
+evalZone=function(){_evalZone();if(S.prefs.size)applyPrefAffinity()};
+// live Supabase contour check without any key: falcon-connect Edge Function (v17)
+async function contourCheck(){
+  try{const r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-connect?operation=publish.status');
+    const j=await r.json();
+    if(j&&j.ok)live.textContent='● VIENNA • SUPABASE CONTOUR LIVE '+j.version+(S.sb?' • RPC':' • LOCAL GRAPH');
+  }catch(e){live.textContent='● VIENNA • LOCAL GRAPH'}
+}
+const _enter2=enterBtn.onclick;
+enterBtn.onclick=()=>{_enter2&&_enter2();contourCheck();prefsFingerprint()};
+// RPC now also sends the preference fingerprint when a key session exists
+const _rpc=rpcUpsert;
+rpcUpsert=function(){if(!S.sb)return;clearTimeout(rpcTimer);rpcTimer=setTimeout(async()=>{
+  const base={p_session_id:S.session,p_pole:S.pole==='+'?'+':'-',p_mode:S.zone,p_node:S.sel||''};
+  let {error}=await S.sb.rpc('fn_upsert_vienna_magnet_pole',{...base,p_prefs_hash:S.fp||null});
+  if(error){({error}=await S.sb.rpc('fn_upsert_vienna_magnet_pole',base))}
+  if(!error)live.textContent='● VIENNA • SUPABASE RPC OK'+(S.fp?' #'+S.fp:'');
+},350)};
+renderFp();
 </script></body></html>
