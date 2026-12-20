@@ -18,7 +18,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 .card.locked{border-color:var(--goldline);box-shadow:0 10px 34px -14px rgba(201,164,73,.25)}
 button.main{width:100%;height:56px;border-radius:14px;background:linear-gradient(#121217,#0B0B0E);border:1px solid var(--goldline);color:var(--plat);letter-spacing:.14em;font-size:13px;cursor:pointer}
 #consent{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.94);display:flex;align-items:center;justify-content:center;padding:20px}
-.consent-box{max-width:420px;background:var(--surface);border:1px solid var(--goldline);border-radius:20px;padding:26px}
+.consent-box{max-width:440px;max-height:92dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--goldline);border-radius:20px;padding:26px}
 .consent-box h1{font-size:20px;letter-spacing:.14em;margin:0 0 6px}
 .consent-box p{color:#B9BEC9;font-size:14px;line-height:1.55}
 label.check{display:flex;gap:12px;align-items:flex-start;background:#050506;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;cursor:pointer;font-size:14px;line-height:1.45}
@@ -34,12 +34,20 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
 
 <div id="consent">
   <div class="consent-box">
-    <div class="mono" style="color:var(--gold);font-size:11px;letter-spacing:.2em">FALCON // VIENNA</div>
+    <div class="mono" style="color:var(--gold);font-size:11px;letter-spacing:.2em">FALCON // HYPERREALITY // VIENNA</div>
     <h1>MAGNET — ONE BUTTON</h1>
     <p>A simple, kind way to meet in Vienna. Drag your pole, press one button, and the field shows the best route: a 12-minute lobby hello, a direct impulse, or a private contour. No endless chats. Happiness in transit, for everyone.</p>
-    <p class="small">18+ only. Participation is voluntary. This page collects no data on a server: everything runs in your browser. Optional Supabase Realtime (gear icon) connects two phones only if you paste your own project keys — nothing is embedded. You can leave at any time by closing the page.</p>
-    <label class="check"><input type="checkbox" id="agree"><span>I am 18 or older and I agree — <b>согласна / согласен</b> — to enter voluntarily and treat everyone with respect.</span></label>
-    <button id="enterBtn" disabled>ENTER THE FIELD</button>
+    <p><b>Agreement — please read.</b> By ticking the box and entering, you agree to the following:</p>
+    <p class="small"><b>1. Becoming part of HyperReality.</b> When you enter through this link, a node of yours is created automatically in the graph: you become a component of HyperReality — a living world being built so that everyone in it is happy. Your node joins the circle of close people (contour P22): not a profile in a database of strangers, but a point of light in a shared field, connected by the principle <b>1 = 1</b> — you are equal, whole, and never a means to someone else's end.</p>
+    <p class="small"><b>2. What data.</b> Only what you choose here: your pole (+ / −), your mode, and the preferences you tick. From the preferences the page computes a short hash fingerprint (SHA-256) in your browser. No name, no phone, no photos, no location tracking, no messages are collected by this page.</p>
+    <p class="small"><b>3. How the fitting works.</b> Your preference hash is compared with the components and channels of the graph — Pure, Feeld, JOYclub, Tinder, paid meetings, and the counter-pole of the person who sent you this link. Links are built automatically where desire exists but no connection exists yet: the stronger the overlap of preferences, the stronger the line on the graph. That is the whole mechanism — desire, honestly stated, finds its counterpart.</p>
+    <p class="small"><b>4. Purpose.</b> To build connections between consenting adults in Vienna who want the same thing, stated directly and without veiling. A human desire is normal here; nobody is judged for it.</p>
+    <p class="small"><b>5. Voluntary, 18+.</b> Participation is voluntary and for adults only. You may leave at any time by closing the page; nothing obliges you to meet anyone, reply to anyone, or continue.</p>
+    <p class="small"><b>6. No third parties.</b> Your preferences and fingerprint are not sold and not handed to third parties. Channel buttons simply open the official sites (Pure, Feeld, JOYclub, Tinder) with a ready text copied for you — what you do there is under their rules and your choice.</p>
+    <p class="small"><b>7. Storage.</b> By default everything runs in your browser and travels inside the link itself. If the Supabase contour of HyperReality is connected in your session, only the anonymous node state is stored: pole, mode, channel and the preference hash — never your identity. You can ask for your node to be removed at any time through the person who invited you.</p>
+    <p class="small"><b>8. Respect.</b> Everyone in the field is treated with respect. A "no" at any moment is final and needs no explanation. 1 × 1 = 1.</p>
+    <label class="check"><input type="checkbox" id="agree"><span>I am 18 or older, I have read this agreement and I agree — <b>согласна / согласен</b> — to become a component of HyperReality, to have my node created in the graph, and to treat everyone with respect.</span></label>
+    <button id="enterBtn" disabled>ENTER THE FIELD — CREATE MY NODE</button>
   </div>
 </div>
 
@@ -290,4 +298,26 @@ rpcUpsert=function(){if(!S.sb)return;clearTimeout(rpcTimer);rpcTimer=setTimeout(
   if(!error)live.textContent='● VIENNA • SUPABASE RPC OK'+(S.fp?' #'+S.fp:'');
 },350)};
 renderFp();
+
+// --- v5: component node auto-created on entry, fitting summary ---
+S.componentId='';
+function createComponentNode(){
+  const seed=S.session+':'+(S.fp||'open')+':'+S.pole;
+  let h=0;for(const c of seed)h=(h*33+c.charCodeAt(0))>>>0;
+  S.componentId='HR-'+h.toString(16).toUpperCase().padStart(8,'0').slice(0,8);
+  const ranked=S.nodes.filter(n=>n.type==='match')
+    .map(n=>({label:n.label,score:prefScore(n.id)}))
+    .sort((a,b)=>b.score-a.score).slice(0,3);
+  let el=document.getElementById('compLine');
+  if(!el){el=document.createElement('div');el.id='compLine';el.className='mono';
+    el.style.cssText='font-size:10px;color:var(--gold);letter-spacing:.08em;margin:-4px 0 10px;line-height:1.6';
+    document.getElementById('fpLine').after(el)}
+  el.textContent='YOUR NODE '+S.componentId+' · component of HyperReality'+
+    (S.prefs.size?' · strongest links: '+ranked.map(r=>r.label.split(' •')[0]+' '+Math.round(r.score*100)+'%').join(' · '):' · pick preferences to fit your links');
+}
+const _enter3=enterBtn.onclick;
+enterBtn.onclick=async()=>{_enter3&&_enter3();await prefsFingerprint();createComponentNode();
+  toast('Node '+S.componentId+' created — welcome to HyperReality')};
+const _renderChips2=renderChips;
+renderChips=function(){_renderChips2();setTimeout(()=>{if(S.entered)createComponentNode()},60)};
 </script></body></html>
