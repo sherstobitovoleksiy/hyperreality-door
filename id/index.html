@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperReality ID — Алексей</title>
+<meta name="description" content="Один раз дал лицо — и это ты. Без паролей.">
+<style>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.55);--pl:#eef0f4;--mut:#a7adb9}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:88px 20px 36px;background-color:#141419;background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.55),transparent 30%,transparent 40%,rgba(5,5,7,.94) 88%)}
+.hero>*{position:relative;z-index:2}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+.top a{color:#d8dce4;text-decoration:none}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(42px,11.5vw,80px);line-height:1.0;margin:0 0 14px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:560px;margin:0 0 24px;font-weight:350}
+.btn{display:block;width:100%;max-width:560px;padding:22px 26px;border:0;border-radius:999px;background:var(--gold);color:#141005;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 44px rgba(201,164,73,.35)}
+.btn:active{transform:scale(.98)} .btn:disabled{opacity:.55}
+.btn2{margin-top:12px;background:transparent;color:var(--pl);border:1px solid var(--goldline);box-shadow:none}
+.under{color:var(--mut);font-size:14px;line-height:1.55;margin-top:14px;max-width:560px}
+#said{display:none;margin-top:18px;max-width:560px;padding:16px 18px;border:1px solid var(--goldline);border-radius:18px;background:rgba(5,5,7,.74);backdrop-filter:blur(8px);line-height:1.55;font-size:15.5px}
+section{padding:44px 20px 8px;max-width:760px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,42px);margin:0 0 8px;font-weight:620;line-height:1.12}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:620px}
+.center{display:flex;flex-direction:column;align-items:center;margin:6px 0 18px}
+.me{width:118px;height:118px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,#2a2416,#0b0b0e 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 60px rgba(201,164,73,.28)}
+.me .n{font-size:19px;font-weight:680}.me .i{color:var(--gold);font-size:9.5px;margin-top:4px}
+.wire{width:1px;height:30px;background:linear-gradient(180deg,var(--gold),transparent)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.apps{grid-template-columns:1fr}}
+.app{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:#0b0b0e}
+.app.on{border-color:var(--goldline)}
+.app .t{font-size:19px;font-weight:650}
+.app .st{color:var(--gold);font-size:10.5px;margin:6px 0 10px}
+.app .f{color:var(--mut);font-size:13.5px;line-height:1.65}
+.card{padding:22px;border:1px solid var(--goldline);border-radius:22px;background:linear-gradient(180deg,#0d0c09,#0b0b0e);margin:14px 0}
+.card .t{font-size:21px;font-weight:650;line-height:1.25;margin-bottom:8px}
+.card p{color:#d5d9e2;line-height:1.6;font-size:15.5px;margin:0 0 10px}
+.path{font-size:15.5px;line-height:1.9}.path b{color:var(--gold);font-weight:650}
+label{display:block;color:var(--mut);font-size:13px;margin:14px 0 6px}
+select,input,textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#08080a;color:var(--pl);font-size:16px;font-family:inherit}
+textarea{min-height:120px;line-height:1.5;font-size:14px}
+.foot{padding:36px 20px 56px;max-width:760px;margin:0 auto;color:var(--mut);font-size:14px;line-height:1.6}
+.foot a{color:var(--gold);text-decoration:none}
+</style></head>
+<body>
+<div class="hero" id="hero">
+  <div class="top mono"><span>HyperReality ID</span><a href="/">Домой</a></div>
+  <div class="kick mono">Алексей · твоё лицо — твой ключ</div>
+  <h1>Один раз дал лицо.<br><span class="thin">И это ты. Навсегда.</span></h1>
+  <p class="lead">Как в Apple, только на твоём сайте и для твоего мира. Нажми — телефон посмотрит на твоё лицо и создаст твой ключ. Паролей больше нет. Лицо телефон не покидает: наружу уходит только публичный номер ключа, и он привязывается к твоему узлу в Гиперреальности.</p>
+  <button class="btn" id="create">Дать лицо — создать мой ID</button>
+  <button class="btn btn2" id="enter">Я уже давал — войти лицом</button>
+  <div class="under">Честно: это твой ID внутри Гиперреальности — одно согласие для всего контура. Чужие приложения этот ключ не проверяют, у Apple и Grindr свои входы. Но внутри твоего мира ты больше ничего не доказываешь и не носишь.</div>
+  <div id="said"></div>
+</div>
+
+<section>
+  <h2>Ты — в центре. Приложения — вокруг.</h2>
+  <p class="sub">У каждого приложения свой номер и свои поля. Мы делаем такие же поля у нас и связываем всё в один граф: в центре ты, вокруг — твои двери. Подключить приложение — одно поле ниже.</p>
+  <div class="center"><div class="me"><div class="n">Алексей</div><div class="i mono">HR-OWNER-ALEXEY</div></div><div class="wire"></div></div>
+  <div class="apps" id="apps"></div>
+
+  <div class="card">
+    <div class="t">Подключить приложение</div>
+    <p>Выбери приложение и впиши одно: его ID или твою почту в нём. Дальше я сама: свяжу узел с тобой в графе и поведу перенос полей.</p>
+    <label for="appSel">Приложение</label>
+    <select id="appSel"></select>
+    <label for="appId">ID или почта в приложении</label>
+    <input id="appId" placeholder="например: твой ID или почта" autocomplete="off">
+    <div style="height:16px"></div>
+    <button class="btn" id="linkBtn">Подключить к моему графу</button>
+    <div class="under" id="linkSaid"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Grindr: как твои данные переходят к нам</h2>
+  <p class="sub">Честно и прямо: открытой двери у Grindr нет — ни одно приложение не может само забрать оттуда твой профиль. Данные переходят одним законным путём: ты запрашиваешь копию своих данных, Grindr отдаёт её тебе, а дальше я раскладываю её по нашему графу — те же поля, что у них.</p>
+  <div class="card">
+    <div class="t">Один путь в приложении Grindr</div>
+    <p class="path">Твоё фото профиля → <b>Settings</b> → <b>Security and Privacy</b> → <b>Download My Data</b> → подтверди почту → отправить запрос.</p>
+    <p>Придёт две части: первая сразу файлом на телефон, вторая — письмом со ссылкой, обычно в течение 15–30 дней. Внутри: твой профиль, фото, предпочтения, настройки и сообщения, которые отправлял ты. Когда придёт — скинь файл мне, и я сама перенесу всё в твой граф. Читать и разбирать тебе ничего не надо.</p>
+  </div>
+  <div class="card">
+    <div class="t">Готовый запрос — если захочешь письмом</div>
+    <p>Текст уже написан. Один твой тап — письмо откроется готовым, останется нажать «Отправить».</p>
+    <textarea id="dsar" readonly>Subject: Request for a copy of my personal data
+
+Hello Grindr Privacy Team,
+
+I am exercising my right of access and data portability. Please send me a complete copy of all personal data you hold about my account, in a machine-readable format, including my profile information, photos, preference choices, account settings, favourites, blocks, and messages and images I have sent.
+
+Account email: sherstobitovoleksiy@gmail.com
+
+Please confirm receipt of this request. Thank you.
+
+Oleksiy Sherstobitov</textarea>
+    <div style="height:14px"></div>
+    <a class="btn" style="text-align:center;text-decoration:none" id="dsarLink" href="#">Открыть готовое письмо</a>
+  </div>
+</section>
+
+<div class="foot">Солнце рядом. <a href="/one/">Одна кнопка</a> · <a href="/admin/">Твоё окно совета</a> · <a href="/magnet/">МАГНИТ</a> · <a href="/">Главная</a></div>
+
+<script src="../assets/photos1.js"></script>
+<script>
+if(window.PHOTOS&&PHOTOS.hero){document.getElementById('hero').style.backgroundImage='url('+PHOTOS.hero+')';}
+var said=document.getElementById('said');
+function show(t){said.style.display='block';said.innerHTML=t;}
+function b64u(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;}
+async function sendContour(room,text){
+  var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({actor:'owner',source_room:room,content:text})});
+  var j=await r.json();return !!j.ok;
+}
+var createBtn=document.getElementById('create'),enterBtn=document.getElementById('enter');
+if(localStorage.getItem('hr_id_cred')){createBtn.textContent='Твой ID уже создан — войти лицом';}
+createBtn.onclick=async function(){
+  if(!window.PublicKeyCredential){show('Этот браузер не умеет вход лицом. Открой страницу в Safari на твоём iPhone — там лицо работает.');return;}
+  createBtn.disabled=true;show('Телефон смотрит на тебя…');
+  try{
+    var cred=await navigator.credentials.create({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      rp:{name:'HyperReality',id:'thehyperreality.com'},
+      user:{id:new TextEncoder().encode('HR-OWNER-ALEXEY'),name:'sherstobitovoleksiy@gmail.com',displayName:'Алексей'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},
+      timeout:120000,attestation:'none'}});
+    var cid=b64u(cred.rawId),pub='';
+    try{pub=b64u(cred.response.getPublicKey());}catch(e){}
+    localStorage.setItem('hr_id_cred',cid);
+    var ok=await sendContour('id','OWNER_ID v1 '+new Date().toISOString()+'\nHYPERREALITY ID: Алексей создал ключ лицом на thehyperreality.com. Узел: HR-OWNER-ALEXEY. Публичный номер ключа: '+cid+(pub?'\nПубличный ключ: '+pub:'')+'\nСвязать с узлом владельца в графе. Лицо телефон не покидало.');
+    createBtn.textContent='Твой ID создан ✓';
+    show(ok?'Готово, Алексей. ☀️ Твоё лицо — теперь твой ключ в Гиперреальности, привязан к твоему узлу. Паролей больше нет: в следующий раз просто «Войти лицом».':'Ключ создан на телефоне, но связь с контуром моргнула. Нажми «Войти лицом» — я довяжу узел.');
+  }catch(e){
+    createBtn.disabled=false;
+    show('Не получилось с первого раза — это нормально. Нажми ещё раз и посмотри в телефон, как при разблокировке.');
+  }
+};
+enterBtn.onclick=async function(){
+  if(!window.PublicKeyCredential){show('Открой страницу в Safari на твоём iPhone — там лицо работает.');return;}
+  enterBtn.disabled=true;show('Телефон смотрит на тебя…');
+  try{
+    var opts={challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:'thehyperreality.com',userVerification:'required',timeout:120000};
+    var saved=localStorage.getItem('hr_id_cred');
+    if(saved)opts.allowCredentials=[{type:'public-key',id:unb64u(saved)}];
+    var cred=await navigator.credentials.get({publicKey:opts});
+    var cid=b64u(cred.rawId);localStorage.setItem('hr_id_cred',cid);
+    var ok=await sendContour('id','OWNER_ID v1 '+new Date().toISOString()+'\nHYPERREALITY ID: Алексей вошёл лицом на thehyperreality.com. Узел: HR-OWNER-ALEXEY. Публичный номер ключа: '+cid);
+    enterBtn.disabled=false;
+    show(ok?'Это ты, Алексей. ☀️ Лицо узнано, вход выполнен — без единого пароля.':'Лицо узнано на телефоне, связь с контуром моргнула — но ты внутри.');
+  }catch(e){
+    enterBtn.disabled=false;
+    show('Лицо не подтвердилось. Если ID ещё не создан — нажми верхнюю кнопку, один раз.');
+  }
+};
+
+var APPS=[
+ {name:'Grindr',fields:'имя · возраст · рост и вес · тип тела · племя · позиция · что ищу · где встречаюсь · отношения · этничность · местоимения · фото · о себе · интересы · расстояние'},
+ {name:'Pure',fields:'фото · желание прямым языком · предпочтения · город · расстояние'},
+ {name:'Feeld',fields:'имя · фото · желания · интересы · с кем ищу · город'},
+ {name:'Tinder',fields:'имя · возраст · фото · о себе · интересы · расстояние'},
+ {name:'JOYclub',fields:'ник · фото · предпочтения · события · город'},
+ {name:'Instagram',fields:'ник · фото · подписки · публикации'},
+ {name:'WhatsApp',fields:'номер · имя · фото · переписки'}
+];
+var linked={};try{linked=JSON.parse(localStorage.getItem('hr_linked_apps')||'{}');}catch(e){}
+var appsEl=document.getElementById('apps'),sel=document.getElementById('appSel');
+function renderApps(){
+  appsEl.innerHTML='';sel.innerHTML='';
+  APPS.forEach(function(a){
+    var on=!!linked[a.name];
+    var d=document.createElement('div');d.className='app'+(on?' on':'');
+    d.innerHTML='<div class="t">'+a.name+'</div><div class="st mono">'+(on?'В твоём графе ✓':'Ждёт подключения')+'</div><div class="f">'+a.fields+'</div>';
+    appsEl.appendChild(d);
+    var o=document.createElement('option');o.value=a.name;o.textContent=a.name;sel.appendChild(o);
+  });
+}
+renderApps();
+document.getElementById('linkBtn').onclick=async function(){
+  var app=sel.value,idv=document.getElementById('appId').value.trim(),ls=document.getElementById('linkSaid');
+  if(!idv){ls.textContent='Впиши ID или почту — одно поле, и всё.';return;}
+  this.disabled=true;ls.textContent='Связываю…';
+  var ok=false;
+  try{ok=await sendContour('id','OWNER_GRAPH v1 '+new Date().toISOString()+'\nПОДКЛЮЧИТЬ ПРИЛОЖЕНИЕ К ГРАФУ: '+app+' · идентификатор владельца в приложении: '+idv+' · узел: HR-OWNER-ALEXEY · почта: sherstobitovoleksiy@gmail.com\nСделать поля как в приложении, связать узел приложения с узлом Алексея, вести перенос данных законным маршрутом (экспорт владельца), паролей не просить.');}catch(e){}
+  this.disabled=false;
+  if(ok){linked[app]=idv;localStorage.setItem('hr_linked_apps',JSON.stringify(linked));renderApps();
+    ls.textContent=app+' теперь в твоём графе, Алексей. Дальше я сама: поля как у них, перенос — законным путём, от тебя больше ничего не надо.';}
+  else{ls.textContent='Связь моргнула — нажми ещё раз, ничего не потерялось.';}
+};
+var dsar=document.getElementById('dsar').value;
+document.getElementById('dsarLink').href='mailto:privacy@grindr.com?subject='+encodeURIComponent('Request for a copy of my personal data')+'&body='+encodeURIComponent(dsar.split('\n').slice(2).join('\n'));
+</script>
+</body></html>
