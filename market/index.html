@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Box Market — HyperReality</title><meta name="description" content="Закрытая витрина сделок: проекты P00–P22, уровни L0/L1/L2, запрос комнаты под NDA.">
+<style>
+:root{--bg:#050507;--panel:#0b0b0e;--panel2:#101016;--line:rgba(255,255,255,.09);--gold:#c9a449;--goldline:rgba(201,164,73,.45);--platinum:#e6e9ef;--muted:#8a90a0;--red:#c0392b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--platinum);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:radial-gradient(900px 520px at 50% -10%,rgba(201,164,73,.10),transparent 60%),linear-gradient(180deg,#050507,#08080b 55%,#050507);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 64px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;text-transform:uppercase}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:12px}
+header.top a{color:var(--muted);text-decoration:none;margin-left:16px}header.top a:hover{color:var(--gold)}
+.brand{color:var(--platinum)!important;margin-left:0!important}
+.kicker{color:var(--gold);font-size:12px;margin:34px 0 16px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.03;margin:0 0 20px;font-weight:600;letter-spacing:-.01em}
+h1 .thin{color:var(--muted);font-weight:300}h2{font-size:clamp(22px,4vw,32px);font-weight:550;margin:44px 0 14px}
+.lead{font-size:clamp(16px,2.4vw,20px);line-height:1.55;color:#c7ccd6;max-width:720px;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.card{background:rgba(11,11,14,.9);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card.gold{border-color:var(--goldline)}.card.dim{opacity:.72}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.code{color:var(--gold);font-size:12px}.lvl{font-size:10px;border:1px solid var(--goldline);color:var(--gold);border-radius:999px;padding:3px 9px}
+.lvl.out{border-color:rgba(192,57,43,.6);color:#e08a80}.lvl.lock{border-color:var(--line);color:var(--muted)}
+.card h3{margin:0;font-size:19px;font-weight:550;line-height:1.3}
+.card p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px;flex:1}
+.status{font-size:12px;color:#c7ccd6;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
+a.btn,button.btn{display:inline-block;padding:13px 20px;border:1px solid var(--goldline);border-radius:12px;color:var(--platinum);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#14141b,#0b0b0e);cursor:pointer;font-family:inherit}
+a.btn:active,button.btn:active{transform:scale(.98)}button.btn:disabled{opacity:.45;cursor:default}
+.card a.more{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.note{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:16px 18px;color:#c7ccd6;line-height:1.6;background:rgba(11,11,14,.85);margin:18px 0;font-size:15px}
+.note.red{border-left-color:var(--red)}
+ul.tight{line-height:1.7;color:#c7ccd6;padding-left:20px}
+img.frame{width:100%;border-radius:16px;border:1px solid var(--goldline);display:block}
+.figcap{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+textarea,input[type=text]{width:100%;background:#0b0b0e;border:1px solid var(--line);border-radius:12px;color:var(--platinum);padding:14px;font-size:16px;font-family:inherit}
+textarea{min-height:130px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:16px 0 8px}
+.receipt{white-space:pre-wrap;word-break:break-word;background:#08080b;border:1px solid var(--goldline);border-radius:12px;padding:14px;font-size:13px;line-height:1.6;display:none;margin-top:14px}
+.feed div{border-bottom:1px solid var(--line);padding:12px 0}.feed .meta{color:var(--gold);font-size:11px}.feed p{margin:6px 0 0;color:#c7ccd6;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--muted);text-decoration:none;margin-left:14px}
+.puzzle{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.seg{border:1px solid var(--line);border-radius:16px;padding:20px;background:radial-gradient(300px 160px at 50% 0,rgba(201,164,73,.08),transparent),#0b0b0e}
+.seg .score{font-size:38px;color:var(--gold);line-height:1}.seg h3{margin:10px 0 8px;font-size:18px}.seg p{color:var(--muted);line-height:1.55;font-size:14.5px;margin:0}
+.crown{text-align:center;font-size:15px;color:var(--gold);letter-spacing:.3em;margin:26px 0 4px}
+video{width:100%;border-radius:16px;border:1px solid var(--goldline);background:#000;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:#c7ccd6}
+.chip b{color:var(--gold);font-weight:600}
+</style></head><body><div class="wrap"><header class="top"><a class="brand mono" href="/">HyperReality</a><nav class="mono">
+<a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/hall/">Зал</a><a href="/state/">Состояние</a><a href="/admin/">Владелец</a></nav></header>
+<section><div class="kicker mono">Black Box Market · L0 OPEN</div>
+<h1>Чёрный ящик.<br><span class="thin">Внутри — миры, а не обещания.</span></h1>
+<p class="lead">Закрытая витрина сделок HyperReality. Здесь каждый проект — кусочек пазла: снаружи тизер, внутри комната, в глубине — досье под NDA. Цифр-обещаний нет. Партнёрства не заявляются без подтверждения. Сначала желание и связь — потом сделка.</p>
+<div class="chips"><span class="chip"><b>L0</b> OPEN — только тизер, вы здесь</span>
+<span class="chip"><b>L1</b> комната по персональной ссылке · ИИ-консьерж · REQUEST THE KEY / NDA</span>
+<span class="chip"><b>L2</b> полное досье: авторизация + NDA + одобрение владельца</span></div>
+<p><a class="btn" href="#request">Запросить комнату</a> <a class="btn" href="/kingdom/">Kingdom of Shell</a></p></section>
+
+<h2>Первые кусочки короны</h2>
+<div class="grid"><article class="card gold">
+<div class="row"><span class="code mono">P03 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Небесная коррупция</h3><p>Сериал-вселенная: власть, деньги и небо в одном кадре. Реестр серий собран, питч-пакет готов как актив для нового продюсерского маршрута.</p>
+<div class="status">68 серий; витрина ждёт решения по 40 обложкам, 14 готовы</div><a class="more" href="/projects/p03/">Кусочек пазла →</a></article><article class="card gold">
+<div class="row"><span class="code mono">P04 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Апокалипсис как искусство</h3><p>Конец мира как художественный метод: трилогия о том, что остаётся, когда декорации падают, а связь — нет.</p>
+<div class="status">Трилогия в каноне</div><a class="more" href="/projects/p04/">Кусочек пазла →</a></article><article class="card gold">
+<div class="row"><span class="code mono">P06 · Роскошь и сервис</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Kingdom of Shell</h3><p>Ультра-роскошь как единая корона: борт = гиперкар, посуда, отель на 24 ключа, ресторан на 96 мест. Каждый сегмент — самостоятельный мир одного пазла.</p>
+<div class="status">Bugatti 9.6 и Ferrari 9.55 закрыты, Lamborghini в работе</div><a class="more" href="/kingdom/">Кусочек пазла →</a></article><article class="card gold">
+<div class="row"><span class="code mono">P10 · Рынок и сделки</span><span class="lvl mono">L0 · OPEN</span></div>
+<h3>Black Box Market</h3><p>Закрытая витрина сделок: поэтапное раскрытие интеллектуальной собственности под NDA. Сначала тизер, потом комната, потом досье.</p>
+<div class="status">Витрина открыта на уровне L0</div><a class="more" href="/projects/p10/">Кусочек пазла →</a></article><article class="card gold">
+<div class="row"><span class="code mono">P22 · Человек</span><span class="lvl mono">L0 · OPEN</span></div>
+<h3>Personal Angel + МАГНИТ</h3><p>Личный ангел и магнит одной кнопки: человек честно выбирает, чего хочет, — и связь строится без боли и без мучения.</p>
+<div class="status">МАГНИТ живой, узел пишется в граф по согласию</div><a class="more" href="/projects/p22/">Кусочек пазла →</a></article></div>
+
+<h2>Вся карта P00–P22</h2>
+<p class="lead" style="font-size:16px">23 проекта одним организмом: ядро и память, миры, роскошь, рынок, авиа, человек. P18 вне торговли, P21 под замком — честно, прямо на витрине.</p>
+<div class="grid"><article class="card">
+<div class="row"><span class="code mono">P00 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Memory OS и Одна Кнопка</h3><p>Единый пульт и сквозная память без дублей: все линии видят одно состояние, владелец нажимает одну кнопку.</p>
+<div class="status">Живая память отвечает: органы, проекты, мандат</div><a class="more" href="/projects/p00/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P01 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Генеративная реальность</h3><p>Модель связности 1=1: реальность собирается из честных связей между желанием, действием и результатом.</p>
+<div class="status">Модель связности в каноне</div><a class="more" href="/projects/p01/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P02 · Ядро и память</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
+<h3>Structural Falcon D1–D128</h3><p>Таксономия сигналов D1–D128: язык, на котором контур различает импульс, шум и команду.</p>
+<div class="status">Таксономия в каноне</div><a class="more" href="/projects/p02/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P05 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>HyperReality 3D</h3><p>Интерактивная платформа миров: двери, залы и маршруты, в которые входят, а не на которые смотрят.</p>
+<div class="status">Платформа миров в сборке</div><a class="more" href="/projects/p05/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P07 · Роскошь и сервис</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Ice Caviar</h3><p>Ритуал ледяной икры: холод, хрусталь и точность подачи как отдельный сегмент короны.</p>
+<div class="status">Ритуал в каноне Kingdom of Shell</div><a class="more" href="/projects/p07/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P08 · Роскошь и сервис</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Real Result Care</h3><p>Персонализированный уход с QR: результат измеряется на человеке, а не в презентации.</p>
+<div class="status">Концепт с QR-маршрутом</div><a class="more" href="/projects/p08/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P09 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Пазлбук</h3><p>Фрактальная книга-конструктор: каждая страница — кусочек пазла, каждая сборка — новый мир.</p>
+<div class="status">Фрактальная книга-конструктор в каноне</div><a class="more" href="/projects/p09/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P11 · Авиа и логистика</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
+<h3>Reserve Air</h3><p>Резервные борты A321XLR по SLA: самолёт как гарантия расписания, а не как лотерея.</p>
+<div class="status">Концепт SLA в каноне</div><a class="more" href="/projects/p11/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P12 · Авиа и логистика</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
+<h3>Два авиахаба: Констанца–Севилья</h3><p>Два авиахаба одним коридором: Констанца–Севилья как ось, вокруг которой собирается логистика.</p>
+<div class="status">Концепт-маршрут в каноне</div><a class="more" href="/projects/p12/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P13 · Авиа и логистика</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Ночная доставка автобусами</h3><p>Ночная доставка автобусами: пока город спит, груз уже едет по расписанию пассажирских линий.</p>
+<div class="status">Концепт в каноне</div><a class="more" href="/projects/p13/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P14 · Рынок и сделки</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Коридор желаний</h3><p>Диагностика целей: человек называет желание — коридор показывает, какое ребро связи отсутствует.</p>
+<div class="status">Диагностика в каноне</div><a class="more" href="/projects/p14/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P15 · Рынок и сделки</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
+<h3>Страхование обещаний</h3><p>Страхование обещаний: обязательство становится измеримым, а его нарушение — видимым.</p>
+<div class="status">Концепт в каноне</div><a class="more" href="/projects/p15/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P16 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Ортогональная верификация ИИ</h3><p>R = D XOR C: результат сверяется независимым каналом, а не тем же, который его произвёл.</p>
+<div class="status">Работает в контуре: readback 1=1</div><a class="more" href="/projects/p16/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P17 · Ядро и память</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
+<h3>Data Router</h3><p>Data Router: данные идут существующими маршрутами контура, а не новыми костылями и токенами.</p>
+<div class="status">Маршрутизатор контура в каноне</div><a class="more" href="/projects/p17/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P19 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Визуальная грамматика — Вкус Алексея</h3><p>8 законов тёмного люкса: обсидиан, платина, хрусталь, тонкое золото, красный — точечно. Пустота сверху — REJECT.</p>
+<div class="status">8 законов тёмного люкса действуют на этом сайте</div><a class="more" href="/projects/p19/">Кусочек пазла →</a></article><article class="card">
+<div class="row"><span class="code mono">P20 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
+<h3>Архитектурный музей Klimt Vienna</h3><p>Архитектурный музей Klimt Vienna: Вена как зал, где золото — не украшение, а структура.</p>
+<div class="status">Концепт в каноне</div><a class="more" href="/projects/p20/">Кусочек пазла →</a></article><article class="card dim">
+<div class="row"><span class="code mono">P18 · Вне торговли</span><span class="lvl out mono">ВНЕ ТОРГОВЛИ</span></div>
+<h3>Следствие и регуляторный аудит ИИ</h3><p>Следствие и регуляторный аудит ИИ. Этот проект не продаётся и не выставляется на витрину сделок.</p>
+<div class="status">НЕ товар. Вне торговли</div><span class="more" style="color:#e08a80">Не товар · вне витрины сделок</span></article><article class="card dim">
+<div class="row"><span class="code mono">P21 · Приватно</span><span class="lvl lock mono">🔒 ЗАМОК</span></div>
+<h3>MIRA</h3><p>MIRA. Содержимое не публикуется.</p>
+<div class="status">Приватно. Только название и замок</div><span class="more" style="color:var(--muted)">🔒 Содержимое не публикуется</span></article></div>
+
+<div class="note"><b>Как открывается ящик.</b> L0 — этот тизер. L1 — персональная комната: ИИ-консьерж, запрос ключа и NDA. L2 — полное досье только после авторизации, подписанного NDA и одобрения владельца. Ни один уровень не открывается «по знакомству» в обход владельца.</div>
+<div class="note red"><b>Честные нули.</b> Shell / Emirates / Ferrari / Lamborghini / Bugatti — не подтверждённые партнёры, а концепт-маршруты сегментов. Чужих логотипов на витрине нет. P18 «Следствие и регуляторный аудит ИИ» — не товар и вне торговли. P21 MIRA — только название и замок.</div>
+
+<section id="request"><h2>REQUEST THE KEY — запрос комнаты L1</h2>
+<p class="lead" style="font-size:16px">Одна форма, одна кнопка. Запрос уходит в очередь контура (work_queue) и ждёт одобрения владельца. Квитанция ниже — доказательство маршрутизации, а не обещание доступа.</p>
+<label for="rq-name">Кто вы (имя / компания)</label><input type="text" id="rq-name" autocomplete="name">
+<label for="rq-what">Какой кусочек пазла и зачем (P-код, интерес)</label>
+<textarea id="rq-what" placeholder="Например: P06 Kingdom of Shell, сегмент отеля. Хочу комнату L1 и NDA."></textarea>
+<p style="margin-top:16px"><button class="btn" id="rq-send">Запросить комнату</button></p>
+<div class="receipt mono" id="rq-receipt"></div></section>
+<script>
+const $=id=>document.getElementById(id);
+$('rq-send').onclick=async()=>{
+ const name=$('rq-name').value.trim(), what=$('rq-what').value.trim(), box=$('rq-receipt');
+ if(!what){box.style.display='block';box.textContent='Напишите, какой проект и зачем — пустой запрос не маршрутизируется.';return}
+ const id='rq-'+Date.now().toString(36), ts=new Date().toISOString();
+ box.style.display='block';box.textContent='Отправляю в контур…';
+ try{
+  const r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({actor:'visitor',source_room:'market',content:'ROOM_REQUEST v1 '+id+' '+ts+'\nОт: '+(name||'не указано')+'\n'+what})});
+  const j=await r.json();
+  box.textContent='КВИТАНЦИЯ '+id+'\n'+ts+'\nОтвет контура: '+JSON.stringify(j)+'\nrouted = запрос в очереди владельца. Доступ L1 открывается только после его одобрения и NDA.';
+ }catch(e){box.textContent='Честный ноль: запрос не дошёл ('+e.message+'). Попробуйте ещё раз.'}
+};
+</script><footer><span class="mono">HyperReality · Falcon · Vienna</span><span>
+<a href="/market/">Black Box Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom of Shell</a><a href="/admin/">Панель владельца</a></span></footer></div></body></html>
