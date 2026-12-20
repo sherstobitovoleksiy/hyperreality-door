@@ -46,8 +46,8 @@ footer a{color:var(--muted);text-decoration:none;margin-left:14px}
 video{width:100%;border-radius:16px;border:1px solid var(--goldline);background:#000;display:block}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:#c7ccd6}
 .chip b{color:var(--gold);font-weight:600}
-</style></head><body><div class="wrap"><header class="top"><a class="brand mono" href="/">HyperReality</a><nav class="mono">
-<a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/hall/">Зал</a><a href="/state/">Состояние</a><a href="/admin/">Владелец</a></nav></header>
+</style><style>.photohead{height:52svh;min-height:320px;margin:-22px -18px 26px;background-color:#141419;background-size:cover;background-position:center;position:relative}.photohead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#050507)}</style></head><body><div class="wrap"><header class="top"><a class="brand mono" href="/">HyperReality</a><nav class="mono">
+<a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/hall/">Зал</a><a href="/state/">Состояние</a><a href="/admin/">Владелец</a></nav></header><div class="photohead" data-photo-head data-photo="pool05"></div>
 <div class="kicker mono">P04 · Миры и контент</div>
 <h1>Апокалипсис как искусство</h1>
 <div class="chips"><span class="chip">Уровень раскрытия <span class="lvl mono">L1 · КОМНАТА</span></span><span class="chip">Трилогия в каноне</span></div>
@@ -56,4 +56,12 @@ video{width:100%;border-radius:16px;border:1px solid var(--goldline);background:
 <p style="margin-top:22px"><a class="btn" href="/market/#request">Запросить комнату L1</a>
         <a class="btn" href="/projects/">Весь реестр</a></p>
 <div class="note">Раскрытие поэтапное: L0 тизер → L1 комната по персональной ссылке и NDA → L2 полное досье после авторизации и одобрения владельца. Цифр-обещаний и неподтверждённых партнёрств на этой странице нет.</div><footer><span class="mono">HyperReality · Falcon · Vienna</span><span>
-<a href="/market/">Black Box Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom of Shell</a><a href="/admin/">Панель владельца</a></span></footer></div></body></html>
+<a href="/market/">Black Box Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom of Shell</a><a href="/admin/">Панель владельца</a></span></footer></div><script src="/assets/photos1.js"></script>
+<script src="/assets/photos2.js"></script>
+<script src="/assets/elite-frame.js"></script>
+<script>
+var P=window.PHOTOS||{},F=window.ELITE_FRAME||'';
+function psrc(k){return P[k]||F}
+document.querySelectorAll('[data-photo]').forEach(function(e){var s=psrc(e.getAttribute('data-photo'));if(s)e.style.backgroundImage='url("'+s+'")'});
+document.querySelectorAll('[data-photo-img]').forEach(function(e){var s=psrc(e.getAttribute('data-photo-img'));if(s)e.src=s});
+</script></body></html>

@@ -1,71 +1,106 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
+<html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HYPERREALITY — Вы уже внутри</title>
-<meta name="description" content="Сначала желание. Потом действие. Мир начинается не с обещания. С результата.">
+<title>HYPERREALITY — Сначала желание</title><meta name="description" content="Сначала желание. Потом дверь открывается.">
 <style>
-:root{--bg:#050507;--panel:#0b0b0e;--line:rgba(255,255,255,.09);--gold:#c9a449;--goldline:rgba(201,164,73,.45);--platinum:#e6e9ef;--muted:#7e8490}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--platinum);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
-body{background:radial-gradient(900px 520px at 50% -10%,rgba(201,164,73,.10),transparent 60%),linear-gradient(180deg,#050507,#08080b 55%,#050507);min-height:100vh}
-.wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:12px}
-header .brand{color:var(--platinum)}header .est{color:var(--muted)}
-.hero{padding:72px 0 48px}
-.kicker{color:var(--gold);font-size:12px;margin-bottom:22px}
-h1{font-size:clamp(38px,8vw,76px);line-height:1.02;margin:0 0 26px;font-weight:600;letter-spacing:-.01em}
-h1 .thin{color:var(--muted);font-weight:300}
-.lead{font-size:clamp(17px,2.6vw,21px);line-height:1.55;color:#c7ccd6;max-width:680px;font-weight:300}
-.chain{margin:34px 0 0;color:var(--gold);font-size:14px}
-.chain span{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:44px}
-.card{background:rgba(11,11,14,.88);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card.gold{border-color:var(--goldline)}
-.card .num{color:var(--gold);font-size:11px;margin-bottom:14px}
-.card h2{font-size:21px;line-height:1.3;margin:0 0 12px;font-weight:500}
-.card p{color:var(--muted);line-height:1.55;margin:0;font-size:15px}
-.neq{font-size:44px;color:var(--gold);line-height:1;margin-bottom:14px}
-a.btn{display:inline-block;margin-top:18px;padding:13px 20px;border:1px solid var(--goldline);border-radius:12px;color:var(--platinum);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#121217,#0b0b0e)}
-a.btn:active{transform:scale(.98)}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--muted)}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><span class="brand mono">HyperReality</span><span class="est mono">Est. 2026 · Vienna</span></header>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.5);--pl:#eef0f4;--mut:#a7adb9}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+nav.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+nav.top .links a{margin-left:16px;color:#d8dce4}nav.top a:active{color:var(--gold)}
+nav.solid{position:static;border-bottom:1px solid rgba(255,255,255,.08)}
+.ph{background-color:#141419;background-size:cover;background-position:center}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 20px 40px}
+.hero::after,.door::after,.bigcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.45),transparent 32%,transparent 45%,rgba(5,5,7,.88) 88%)}
+.hero>*{position:relative;z-index:2}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(42px,11vw,84px);line-height:1.0;margin:0 0 16px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:560px;margin:0 0 24px;font-weight:350}
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--goldline);border-radius:999px;background:rgba(5,5,7,.55);backdrop-filter:blur(6px);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.btn.gold{background:var(--gold);color:#141005;border-color:var(--gold);font-weight:650}
+.btn:active{transform:scale(.97)}
+section{padding:44px 20px 8px;max-width:1100px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,44px);margin:0 0 8px;font-weight:620;line-height:1.1}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:560px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .shot{flex:0 0 72vw;max-width:340px;height:46svh;min-height:300px;border-radius:20px;scroll-snap-align:center;border:1px solid rgba(255,255,255,.1)}
+@media(min-width:760px){.strip .shot{flex-basis:320px}}
+.doors{display:grid;gap:14px}
+@media(min-width:760px){.doors{grid-template-columns:repeat(3,1fr)}}
+.door{position:relative;display:block;height:56svh;min-height:340px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.door .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.door .t{font-size:30px;font-weight:650;line-height:1.1}
+.door .d{color:#d5d9e2;margin-top:6px;line-height:1.45;font-size:15px}
+.door .go{color:var(--gold);margin-top:12px;font-size:12px}
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.bigcard{position:relative;display:block;height:62svh;min-height:380px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.bigcard .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.bigcard .code{color:var(--gold);font-size:11px;margin-bottom:8px}
+.bigcard .t{font-size:clamp(26px,6.5vw,36px);font-weight:650;line-height:1.12}
+.bigcard .d{color:#d5d9e2;margin-top:8px;line-height:1.5;font-size:15.5px;max-width:460px}
+.lock{position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--goldline);background:rgba(5,5,7,.55);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pcard{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0b0b0e}
+.pcard .img{height:170px}
+@media(min-width:760px){.pcard .img{height:210px}}
+.pcard .in{padding:14px 16px 16px}
+.pcard .code{color:var(--gold);font-size:10.5px;margin-bottom:6px}
+.pcard .t{font-size:17px;font-weight:600;line-height:1.25}
+.pcard .d{color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:6px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.1);display:block;background:#141419}
+@media(min-width:760px){.gal img{height:220px}}
+form .fld{margin-bottom:14px}
+label{display:block;color:var(--mut);font-size:12px;margin:0 0 8px}
+input[type=text],textarea{width:100%;background:#0b0b0e;border:1px solid rgba(255,255,255,.16);border-radius:14px;color:var(--pl);padding:15px;font-size:16px;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+.receipt{display:none;border:1px solid var(--goldline);border-radius:14px;padding:16px;line-height:1.6;margin-top:16px;background:rgba(201,164,73,.06);font-size:15px}
+.feed div{border-bottom:1px solid rgba(255,255,255,.08);padding:16px 0}
+.feed .when{color:var(--gold);font-size:11px;margin-bottom:6px}
+.feed p{margin:0;line-height:1.55;color:#dde1e9;font-size:16px}
+footer{max-width:1100px;margin:48px auto 0;padding:20px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:14px}
+.small{color:var(--mut);font-size:13px;line-height:1.6}
+</style></head><body>
 
-<section class="hero">
-<div class="kicker mono">01 · Идея</div>
-<h1>Сначала желание.<br><span class="thin">Потом действие.</span></h1>
-<p class="lead">Мир начинается не с обещания. С результата. Мы соединяем истории, идеи и доступные инструменты в одну понятную дорогу. Не выдаём карту за путешествие. Не называем тыкву каретой.</p>
-<p class="chain mono">Желание <span>↗</span> Связь <span>↗</span> Действие <span>↗</span> Результат</p>
-<a class="btn" href="/magnet/">Включить магнит</a>
+<nav class="top mono"><a href="/">HyperReality</a><span class="links"><a href="/market/">Market</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></nav>
+<header class="hero ph" data-photo="hero">
+<div class="kick mono">HyperReality · Vienna</div>
+<h1>Сначала желание.<br><span class="thin">Потом — дверь.</span></h1>
+<p class="lead">Ты уже знаешь, чего хочешь. Здесь это называют вслух — и связь достраивается. Без боли. Без мучения. По согласию.</p>
+<p><a class="btn gold" href="/magnet/">Я хочу →</a></p>
+</header>
+<section>
+<h2>Смотри. Выбирай сердцем.</h2>
+<p class="sub">Это вкус владельца. Листай — где ёкнет, там твоё.</p>
+<div class="strip"><div class="shot ph" data-photo="taste01"></div><div class="shot ph" data-photo="taste02"></div><div class="shot ph" data-photo="taste03"></div><div class="shot ph" data-photo="taste04"></div><div class="shot ph" data-photo="taste05"></div><div class="shot ph" data-photo="taste06"></div><div class="shot ph" data-photo="pool01"></div><div class="shot ph" data-photo="pool02"></div><div class="shot ph" data-photo="pool03"></div><div class="shot ph" data-photo="pool04"></div><div class="shot ph" data-photo="pool05"></div><div class="shot ph" data-photo="pool06"></div><div class="shot ph" data-photo="taste07"></div><div class="shot ph" data-photo="taste08"></div><div class="shot ph" data-photo="taste09"></div><div class="shot ph" data-photo="taste10"></div><div class="shot ph" data-photo="taste11"></div><div class="shot ph" data-photo="taste12"></div><div class="shot ph" data-photo="pool07"></div><div class="shot ph" data-photo="pool08"></div><div class="shot ph" data-photo="pool09"></div><div class="shot ph" data-photo="pool10"></div><div class="shot ph" data-photo="pool11"></div><div class="shot ph" data-photo="pool12"></div></div>
+</section>
+<section>
+<h2>Три двери</h2>
+<p class="sub">За каждой — мир. Ключ не продаётся на витрине: его просят.</p>
+<div class="doors">
+<a class="door ph" data-photo="pool01" href="/market/"><span class="lock">🔑</span><div class="in"><div class="kick mono">Black Box Market</div><div class="t">Чёрный ящик</div><div class="d">Внутри — миры, а не обещания. Снаружи только тизер.</div><div class="go mono">Попросить ключ →</div></div></a>
+<a class="door ph" data-photo="crown" href="/kingdom/"><div class="in"><div class="kick mono">Kingdom of Shell</div><div class="t">Одна корона</div><div class="d">Машины, борт, отель, стол — кусочки одного пазла.</div><div class="go mono">Собрать пазл →</div></div></a>
+<a class="door ph" data-photo="hotel" href="/admin/"><div class="in"><div class="kick mono">Владелец</div><div class="t">Комната Алексея</div><div class="d">Одно окно. Одна фраза — и совет троих уже работает.</div><div class="go mono">Войти →</div></div></a>
+</div>
+<p style="margin-top:26px"><a class="btn" href="/projects/">Все 23 кусочка пазла</a></p>
 </section>
 
-<section class="grid">
-<div class="card">
-<div class="num mono">02 · Миры</div>
-<h2>Одна реальность. Множество историй.</h2>
-<p>Дверь появляется, когда открывается ваш уровень реальности.</p>
-</div>
-<div class="card gold">
-<div class="num mono">03 · Принцип</div>
-<div class="neq">≠</div>
-<h2>Понял ≠ выполнил.</h2>
-<p>Поступок имеет значение. Каждый шаг должен приближать человека к тому, что он действительно просил.</p>
-</div>
-<div class="card">
-<div class="num mono">04 · Связь</div>
-<h2>1 × 1 = 1</h2>
-<p>Желание есть, а связи нет — достраиваем именно это ребро. С согласия, без боли, без мучения.</p>
-<a class="btn" href="/magnet/">Одна кнопка</a>
-</div>
-</section>
+<footer><span class="mono">HyperReality · Vienna</span><span><a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></footer>
+<script src="/assets/photos1.js"></script>
+<script src="/assets/photos2.js"></script>
+<script src="/assets/elite-frame.js"></script>
+<script>
+var P=window.PHOTOS||{},F=window.ELITE_FRAME||'';
+function psrc(k){return P[k]||F}
+document.querySelectorAll('[data-photo]').forEach(function(e){var s=psrc(e.getAttribute('data-photo'));if(s)e.style.backgroundImage='url("'+s+'")'});
+document.querySelectorAll('[data-photo-img]').forEach(function(e){var s=psrc(e.getAttribute('data-photo-img'));if(s)e.src=s});
+</script>
 
-<footer><span class="mono">HyperReality · Falcon</span><span><a href="/market/">Black Box Market</a> · <a href="/projects/">Проекты</a> · <a href="/kingdom/">Kingdom</a> · <a href="/hall/">Зал владельца</a> · <a href="/magnet/">Магнит</a> · <a href="/state/">Состояние</a> · <a href="/admin/">Владелец</a></span></footer>
-</div>
-</body>
-</html>
+</body></html>

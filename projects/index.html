@@ -1,125 +1,137 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Проекты P00–P22 — HyperReality</title><meta name="description" content="Реестр проектов HyperReality: суть, статус и уровень доступа каждого кусочка пазла.">
+<title>23 кусочка пазла — HyperReality</title><meta name="description" content="Один организм. Двадцать три кусочка одной короны.">
 <style>
-:root{--bg:#050507;--panel:#0b0b0e;--panel2:#101016;--line:rgba(255,255,255,.09);--gold:#c9a449;--goldline:rgba(201,164,73,.45);--platinum:#e6e9ef;--muted:#8a90a0;--red:#c0392b}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--platinum);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background:radial-gradient(900px 520px at 50% -10%,rgba(201,164,73,.10),transparent 60%),linear-gradient(180deg,#050507,#08080b 55%,#050507);min-height:100vh}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 64px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;text-transform:uppercase}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:12px}
-header.top a{color:var(--muted);text-decoration:none;margin-left:16px}header.top a:hover{color:var(--gold)}
-.brand{color:var(--platinum)!important;margin-left:0!important}
-.kicker{color:var(--gold);font-size:12px;margin:34px 0 16px}
-h1{font-size:clamp(34px,7vw,64px);line-height:1.03;margin:0 0 20px;font-weight:600;letter-spacing:-.01em}
-h1 .thin{color:var(--muted);font-weight:300}h2{font-size:clamp(22px,4vw,32px);font-weight:550;margin:44px 0 14px}
-.lead{font-size:clamp(16px,2.4vw,20px);line-height:1.55;color:#c7ccd6;max-width:720px;font-weight:300}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
-.card{background:rgba(11,11,14,.9);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.card.gold{border-color:var(--goldline)}.card.dim{opacity:.72}
-.card .row{display:flex;justify-content:space-between;align-items:center}
-.code{color:var(--gold);font-size:12px}.lvl{font-size:10px;border:1px solid var(--goldline);color:var(--gold);border-radius:999px;padding:3px 9px}
-.lvl.out{border-color:rgba(192,57,43,.6);color:#e08a80}.lvl.lock{border-color:var(--line);color:var(--muted)}
-.card h3{margin:0;font-size:19px;font-weight:550;line-height:1.3}
-.card p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px;flex:1}
-.status{font-size:12px;color:#c7ccd6;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
-a.btn,button.btn{display:inline-block;padding:13px 20px;border:1px solid var(--goldline);border-radius:12px;color:var(--platinum);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#14141b,#0b0b0e);cursor:pointer;font-family:inherit}
-a.btn:active,button.btn:active{transform:scale(.98)}button.btn:disabled{opacity:.45;cursor:default}
-.card a.more{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.note{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:16px 18px;color:#c7ccd6;line-height:1.6;background:rgba(11,11,14,.85);margin:18px 0;font-size:15px}
-.note.red{border-left-color:var(--red)}
-ul.tight{line-height:1.7;color:#c7ccd6;padding-left:20px}
-img.frame{width:100%;border-radius:16px;border:1px solid var(--goldline);display:block}
-.figcap{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
-textarea,input[type=text]{width:100%;background:#0b0b0e;border:1px solid var(--line);border-radius:12px;color:var(--platinum);padding:14px;font-size:16px;font-family:inherit}
-textarea{min-height:130px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:16px 0 8px}
-.receipt{white-space:pre-wrap;word-break:break-word;background:#08080b;border:1px solid var(--goldline);border-radius:12px;padding:14px;font-size:13px;line-height:1.6;display:none;margin-top:14px}
-.feed div{border-bottom:1px solid var(--line);padding:12px 0}.feed .meta{color:var(--gold);font-size:11px}.feed p{margin:6px 0 0;color:#c7ccd6;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--muted);text-decoration:none;margin-left:14px}
-.puzzle{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
-.seg{border:1px solid var(--line);border-radius:16px;padding:20px;background:radial-gradient(300px 160px at 50% 0,rgba(201,164,73,.08),transparent),#0b0b0e}
-.seg .score{font-size:38px;color:var(--gold);line-height:1}.seg h3{margin:10px 0 8px;font-size:18px}.seg p{color:var(--muted);line-height:1.55;font-size:14.5px;margin:0}
-.crown{text-align:center;font-size:15px;color:var(--gold);letter-spacing:.3em;margin:26px 0 4px}
-video{width:100%;border-radius:16px;border:1px solid var(--goldline);background:#000;display:block}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:#c7ccd6}
-.chip b{color:var(--gold);font-weight:600}
-</style></head><body><div class="wrap"><header class="top"><a class="brand mono" href="/">HyperReality</a><nav class="mono">
-<a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/hall/">Зал</a><a href="/state/">Состояние</a><a href="/admin/">Владелец</a></nav></header>
-<div class="kicker mono">Реестр проектов · P00–P22</div>
-<h1>Один организм.<br><span class="thin">Двадцать три кусочка пазла.</span></h1>
-<p class="lead">Каждый сегмент самостоятелен и собирается в корону. Уровень на карточке — глубина раскрытия: L0 тизер, L1 комната, L2 досье под NDA. P18 вне торговли, P21 под замком.</p>
-<h2>Миры и контент</h2><div class='grid'><article class="card">
-<div class="row"><span class="code mono">P03 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Небесная коррупция</h3><p>Сериал-вселенная: власть, деньги и небо в одном кадре. Реестр серий собран, питч-пакет готов как актив для нового продюсерского маршрута.</p>
-<div class="status">68 серий; витрина ждёт решения по 40 обложкам, 14 готовы</div><a class="more" href="/projects/p03/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P04 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Апокалипсис как искусство</h3><p>Конец мира как художественный метод: трилогия о том, что остаётся, когда декорации падают, а связь — нет.</p>
-<div class="status">Трилогия в каноне</div><a class="more" href="/projects/p04/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P05 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>HyperReality 3D</h3><p>Интерактивная платформа миров: двери, залы и маршруты, в которые входят, а не на которые смотрят.</p>
-<div class="status">Платформа миров в сборке</div><a class="more" href="/projects/p05/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P09 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Пазлбук</h3><p>Фрактальная книга-конструктор: каждая страница — кусочек пазла, каждая сборка — новый мир.</p>
-<div class="status">Фрактальная книга-конструктор в каноне</div><a class="more" href="/projects/p09/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P20 · Миры и контент</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Архитектурный музей Klimt Vienna</h3><p>Архитектурный музей Klimt Vienna: Вена как зал, где золото — не украшение, а структура.</p>
-<div class="status">Концепт в каноне</div><a class="more" href="/projects/p20/">Кусочек пазла →</a></article></div><h2>Роскошь и сервис</h2><div class='grid'><article class="card">
-<div class="row"><span class="code mono">P06 · Роскошь и сервис</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Kingdom of Shell</h3><p>Ультра-роскошь как единая корона: борт = гиперкар, посуда, отель на 24 ключа, ресторан на 96 мест. Каждый сегмент — самостоятельный мир одного пазла.</p>
-<div class="status">Bugatti 9.6 и Ferrari 9.55 закрыты, Lamborghini в работе</div><a class="more" href="/kingdom/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P07 · Роскошь и сервис</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Ice Caviar</h3><p>Ритуал ледяной икры: холод, хрусталь и точность подачи как отдельный сегмент короны.</p>
-<div class="status">Ритуал в каноне Kingdom of Shell</div><a class="more" href="/projects/p07/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P08 · Роскошь и сервис</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Real Result Care</h3><p>Персонализированный уход с QR: результат измеряется на человеке, а не в презентации.</p>
-<div class="status">Концепт с QR-маршрутом</div><a class="more" href="/projects/p08/">Кусочек пазла →</a></article></div><h2>Рынок и сделки</h2><div class='grid'><article class="card">
-<div class="row"><span class="code mono">P10 · Рынок и сделки</span><span class="lvl mono">L0 · OPEN</span></div>
-<h3>Black Box Market</h3><p>Закрытая витрина сделок: поэтапное раскрытие интеллектуальной собственности под NDA. Сначала тизер, потом комната, потом досье.</p>
-<div class="status">Витрина открыта на уровне L0</div><a class="more" href="/projects/p10/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P14 · Рынок и сделки</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Коридор желаний</h3><p>Диагностика целей: человек называет желание — коридор показывает, какое ребро связи отсутствует.</p>
-<div class="status">Диагностика в каноне</div><a class="more" href="/projects/p14/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P15 · Рынок и сделки</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
-<h3>Страхование обещаний</h3><p>Страхование обещаний: обязательство становится измеримым, а его нарушение — видимым.</p>
-<div class="status">Концепт в каноне</div><a class="more" href="/projects/p15/">Кусочек пазла →</a></article></div><h2>Человек</h2><div class='grid'><article class="card">
-<div class="row"><span class="code mono">P22 · Человек</span><span class="lvl mono">L0 · OPEN</span></div>
-<h3>Personal Angel + МАГНИТ</h3><p>Личный ангел и магнит одной кнопки: человек честно выбирает, чего хочет, — и связь строится без боли и без мучения.</p>
-<div class="status">МАГНИТ живой, узел пишется в граф по согласию</div><a class="more" href="/projects/p22/">Кусочек пазла →</a></article></div><h2>Ядро и память</h2><div class='grid'><article class="card">
-<div class="row"><span class="code mono">P00 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Memory OS и Одна Кнопка</h3><p>Единый пульт и сквозная память без дублей: все линии видят одно состояние, владелец нажимает одну кнопку.</p>
-<div class="status">Живая память отвечает: органы, проекты, мандат</div><a class="more" href="/projects/p00/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P01 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Генеративная реальность</h3><p>Модель связности 1=1: реальность собирается из честных связей между желанием, действием и результатом.</p>
-<div class="status">Модель связности в каноне</div><a class="more" href="/projects/p01/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P02 · Ядро и память</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
-<h3>Structural Falcon D1–D128</h3><p>Таксономия сигналов D1–D128: язык, на котором контур различает импульс, шум и команду.</p>
-<div class="status">Таксономия в каноне</div><a class="more" href="/projects/p02/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P16 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Ортогональная верификация ИИ</h3><p>R = D XOR C: результат сверяется независимым каналом, а не тем же, который его произвёл.</p>
-<div class="status">Работает в контуре: readback 1=1</div><a class="more" href="/projects/p16/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P17 · Ядро и память</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
-<h3>Data Router</h3><p>Data Router: данные идут существующими маршрутами контура, а не новыми костылями и токенами.</p>
-<div class="status">Маршрутизатор контура в каноне</div><a class="more" href="/projects/p17/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P19 · Ядро и память</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Визуальная грамматика — Вкус Алексея</h3><p>8 законов тёмного люкса: обсидиан, платина, хрусталь, тонкое золото, красный — точечно. Пустота сверху — REJECT.</p>
-<div class="status">8 законов тёмного люкса действуют на этом сайте</div><a class="more" href="/projects/p19/">Кусочек пазла →</a></article></div><h2>Авиа и логистика</h2><div class='grid'><article class="card">
-<div class="row"><span class="code mono">P11 · Авиа и логистика</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
-<h3>Reserve Air</h3><p>Резервные борты A321XLR по SLA: самолёт как гарантия расписания, а не как лотерея.</p>
-<div class="status">Концепт SLA в каноне</div><a class="more" href="/projects/p11/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P12 · Авиа и логистика</span><span class="lvl mono">L2 · ДОСЬЕ</span></div>
-<h3>Два авиахаба: Констанца–Севилья</h3><p>Два авиахаба одним коридором: Констанца–Севилья как ось, вокруг которой собирается логистика.</p>
-<div class="status">Концепт-маршрут в каноне</div><a class="more" href="/projects/p12/">Кусочек пазла →</a></article><article class="card">
-<div class="row"><span class="code mono">P13 · Авиа и логистика</span><span class="lvl mono">L1 · КОМНАТА</span></div>
-<h3>Ночная доставка автобусами</h3><p>Ночная доставка автобусами: пока город спит, груз уже едет по расписанию пассажирских линий.</p>
-<div class="status">Концепт в каноне</div><a class="more" href="/projects/p13/">Кусочек пазла →</a></article></div><h2>Вне торговли</h2><div class='grid'><article class="card dim">
-<div class="row"><span class="code mono">P18 · Вне торговли</span><span class="lvl out mono">ВНЕ ТОРГОВЛИ</span></div>
-<h3>Следствие и регуляторный аудит ИИ</h3><p>Следствие и регуляторный аудит ИИ. Этот проект не продаётся и не выставляется на витрину сделок.</p>
-<div class="status">НЕ товар. Вне торговли</div><span class="more" style="color:#e08a80">Не товар · вне витрины сделок</span></article></div><h2>Приватно</h2><div class='grid'><article class="card dim">
-<div class="row"><span class="code mono">P21 · Приватно</span><span class="lvl lock mono">🔒 ЗАМОК</span></div>
-<h3>MIRA</h3><p>MIRA. Содержимое не публикуется.</p>
-<div class="status">Приватно. Только название и замок</div><span class="more" style="color:var(--muted)">🔒 Содержимое не публикуется</span></article></div>
-<div class="note">Живое состояние организма — на странице <a href="/state/" style="color:var(--gold)">/state/</a>; сделки и запрос комнаты — в <a href="/market/" style="color:var(--gold)">Black Box Market</a>.</div><footer><span class="mono">HyperReality · Falcon · Vienna</span><span>
-<a href="/market/">Black Box Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom of Shell</a><a href="/admin/">Панель владельца</a></span></footer></div></body></html>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.5);--pl:#eef0f4;--mut:#a7adb9}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+nav.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+nav.top .links a{margin-left:16px;color:#d8dce4}nav.top a:active{color:var(--gold)}
+nav.solid{position:static;border-bottom:1px solid rgba(255,255,255,.08)}
+.ph{background-color:#141419;background-size:cover;background-position:center}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 20px 40px}
+.hero::after,.door::after,.bigcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.45),transparent 32%,transparent 45%,rgba(5,5,7,.88) 88%)}
+.hero>*{position:relative;z-index:2}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(42px,11vw,84px);line-height:1.0;margin:0 0 16px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:560px;margin:0 0 24px;font-weight:350}
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--goldline);border-radius:999px;background:rgba(5,5,7,.55);backdrop-filter:blur(6px);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.btn.gold{background:var(--gold);color:#141005;border-color:var(--gold);font-weight:650}
+.btn:active{transform:scale(.97)}
+section{padding:44px 20px 8px;max-width:1100px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,44px);margin:0 0 8px;font-weight:620;line-height:1.1}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:560px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .shot{flex:0 0 72vw;max-width:340px;height:46svh;min-height:300px;border-radius:20px;scroll-snap-align:center;border:1px solid rgba(255,255,255,.1)}
+@media(min-width:760px){.strip .shot{flex-basis:320px}}
+.doors{display:grid;gap:14px}
+@media(min-width:760px){.doors{grid-template-columns:repeat(3,1fr)}}
+.door{position:relative;display:block;height:56svh;min-height:340px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.door .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.door .t{font-size:30px;font-weight:650;line-height:1.1}
+.door .d{color:#d5d9e2;margin-top:6px;line-height:1.45;font-size:15px}
+.door .go{color:var(--gold);margin-top:12px;font-size:12px}
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.bigcard{position:relative;display:block;height:62svh;min-height:380px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.bigcard .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.bigcard .code{color:var(--gold);font-size:11px;margin-bottom:8px}
+.bigcard .t{font-size:clamp(26px,6.5vw,36px);font-weight:650;line-height:1.12}
+.bigcard .d{color:#d5d9e2;margin-top:8px;line-height:1.5;font-size:15.5px;max-width:460px}
+.lock{position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--goldline);background:rgba(5,5,7,.55);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pcard{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0b0b0e}
+.pcard .img{height:170px}
+@media(min-width:760px){.pcard .img{height:210px}}
+.pcard .in{padding:14px 16px 16px}
+.pcard .code{color:var(--gold);font-size:10.5px;margin-bottom:6px}
+.pcard .t{font-size:17px;font-weight:600;line-height:1.25}
+.pcard .d{color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:6px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.1);display:block;background:#141419}
+@media(min-width:760px){.gal img{height:220px}}
+form .fld{margin-bottom:14px}
+label{display:block;color:var(--mut);font-size:12px;margin:0 0 8px}
+input[type=text],textarea{width:100%;background:#0b0b0e;border:1px solid rgba(255,255,255,.16);border-radius:14px;color:var(--pl);padding:15px;font-size:16px;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+.receipt{display:none;border:1px solid var(--goldline);border-radius:14px;padding:16px;line-height:1.6;margin-top:16px;background:rgba(201,164,73,.06);font-size:15px}
+.feed div{border-bottom:1px solid rgba(255,255,255,.08);padding:16px 0}
+.feed .when{color:var(--gold);font-size:11px;margin-bottom:6px}
+.feed p{margin:0;line-height:1.55;color:#dde1e9;font-size:16px}
+footer{max-width:1100px;margin:48px auto 0;padding:20px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:14px}
+.small{color:var(--mut);font-size:13px;line-height:1.6}
+</style></head><body>
+
+<nav class="top mono"><a href="/">HyperReality</a><span class="links"><a href="/market/">Market</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></nav>
+<header class="hero ph" data-photo="crown" style="min-height:72svh">
+<div class="kick mono">Проекты P00–P22</div>
+<h1>Один организм.<br><span class="thin">23 кусочка пазла.</span></h1>
+<p class="lead">Каждый кусочек живёт сам. Вместе они — корона. Выбирай тот, где ёкнет.</p>
+</header>
+<section><div class="grid">
+<a class="pcard" href="/projects/p00/"><div class="img ph" data-photo="pool01"></div>
+<div class="in"><div class="code mono">P00</div><div class="t">Одна кнопка</div><div class="d">Одно окно — и всё уже делается.</div></div></a>
+<a class="pcard" href="/projects/p01/"><div class="img ph" data-photo="pool02"></div>
+<div class="in"><div class="code mono">P01</div><div class="t">Генеративная реальность</div><div class="d">Желание, связь, результат. 1×1=1.</div></div></a>
+<a class="pcard" href="/projects/p02/"><div class="img ph" data-photo="pool03"></div>
+<div class="in"><div class="code mono">P02</div><div class="t">Язык сигналов</div><div class="d">Как отличить импульс от шума.</div></div></a>
+<a class="pcard" href="/projects/p03/"><div class="img ph" data-photo="pool04"></div>
+<div class="in"><div class="code mono">P03</div><div class="t">Небесная коррупция</div><div class="d">Власть, деньги и небо. 68 серий.</div></div></a>
+<a class="pcard" href="/projects/p04/"><div class="img ph" data-photo="pool05"></div>
+<div class="in"><div class="code mono">P04</div><div class="t">Апокалипсис как искусство</div><div class="d">Что остаётся, когда декорации падают.</div></div></a>
+<a class="pcard" href="/projects/p05/"><div class="img ph" data-photo="pool06"></div>
+<div class="in"><div class="code mono">P05</div><div class="t">HyperReality 3D</div><div class="d">Миры, в которые входят, а не смотрят.</div></div></a>
+<a class="pcard" href="/projects/p06/"><div class="img ph" data-photo="ferrari"></div>
+<div class="in"><div class="code mono">P06</div><div class="t">Kingdom of Shell</div><div class="d">Одна корона. Много икон.</div></div></a>
+<a class="pcard" href="/projects/p07/"><div class="img ph" data-photo="pool08"></div>
+<div class="in"><div class="code mono">P07</div><div class="t">Ice Caviar</div><div class="d">Холод, хрусталь, точность подачи.</div></div></a>
+<a class="pcard" href="/projects/p08/"><div class="img ph" data-photo="pool09"></div>
+<div class="in"><div class="code mono">P08</div><div class="t">Real Result Care</div><div class="d">Результат на человеке, не в презентации.</div></div></a>
+<a class="pcard" href="/projects/p09/"><div class="img ph" data-photo="pool10"></div>
+<div class="in"><div class="code mono">P09</div><div class="t">Пазлбук</div><div class="d">Каждая страница — кусочек. Сборка — твой мир.</div></div></a>
+<a class="pcard" href="/projects/p10/"><div class="img ph" data-photo="pool11"></div>
+<div class="in"><div class="code mono">P10</div><div class="t">Black Box Market</div><div class="d">Закрытые двери, ключ у владельца.</div></div></a>
+<a class="pcard" href="/projects/p11/"><div class="img ph" data-photo="pool12"></div>
+<div class="in"><div class="code mono">P11</div><div class="t">Reserve Air</div><div class="d">Самолёт как гарантия, а не лотерея.</div></div></a>
+<a class="pcard" href="/projects/p12/"><div class="img ph" data-photo="taste01"></div>
+<div class="in"><div class="code mono">P12</div><div class="t">Констанца–Севилья</div><div class="d">Два города одним коридором.</div></div></a>
+<a class="pcard" href="/projects/p13/"><div class="img ph" data-photo="taste02"></div>
+<div class="in"><div class="code mono">P13</div><div class="t">Ночная доставка</div><div class="d">Город спит — груз уже едет.</div></div></a>
+<a class="pcard" href="/projects/p14/"><div class="img ph" data-photo="taste03"></div>
+<div class="in"><div class="code mono">P14</div><div class="t">Коридор желаний</div><div class="d">Назови желание — увидишь недостающее ребро.</div></div></a>
+<a class="pcard" href="/projects/p15/"><div class="img ph" data-photo="taste04"></div>
+<div class="in"><div class="code mono">P15</div><div class="t">Страхование обещаний</div><div class="d">Обещание, которое видно, если нарушено.</div></div></a>
+<a class="pcard" href="/projects/p16/"><div class="img ph" data-photo="taste05"></div>
+<div class="in"><div class="code mono">P16</div><div class="t">Проверка вторым каналом</div><div class="d">Результат сверяет не тот, кто сделал.</div></div></a>
+<a class="pcard" href="/projects/p17/"><div class="img ph" data-photo="taste06"></div>
+<div class="in"><div class="code mono">P17</div><div class="t">Дороги внутри дома</div><div class="d">Сначала свои маршруты, потом чужие сервисы.</div></div></a>
+<a class="pcard" href="/projects/p18/"><div class="img ph" data-photo="taste07"></div>
+<div class="in"><div class="code mono">P18</div><div class="t">Следствие и аудит</div><div class="d">Не товар. Вне витрины.</div></div></a>
+<a class="pcard" href="/projects/p19/"><div class="img ph" data-photo="taste08"></div>
+<div class="in"><div class="code mono">P19</div><div class="t">Вкус Алексея</div><div class="d">8 законов тёмного люкса.</div></div></a>
+<a class="pcard" href="/projects/p20/"><div class="img ph" data-photo="taste09"></div>
+<div class="in"><div class="code mono">P20</div><div class="t">Музей Klimt Vienna</div><div class="d">Золото как структура Вены.</div></div></a>
+<a class="pcard" href="/projects/p21/"><div class="img ph" data-photo="taste10"></div>
+<div class="in"><div class="code mono">P21</div><div class="t">MIRA</div><div class="d">Замок. Только название.</div></div></a>
+<a class="pcard" href="/projects/p22/"><div class="img ph" data-photo="taste11"></div>
+<div class="in"><div class="code mono">P22</div><div class="t">Personal Angel + МАГНИТ</div><div class="d">Скажи, чего хочешь. Одна кнопка.</div></div></a></div></section>
+
+<footer><span class="mono">HyperReality · Vienna</span><span><a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></footer>
+<script src="/assets/photos1.js"></script>
+<script src="/assets/photos2.js"></script>
+<script src="/assets/elite-frame.js"></script>
+<script>
+var P=window.PHOTOS||{},F=window.ELITE_FRAME||'';
+function psrc(k){return P[k]||F}
+document.querySelectorAll('[data-photo]').forEach(function(e){var s=psrc(e.getAttribute('data-photo'));if(s)e.style.backgroundImage='url("'+s+'")'});
+document.querySelectorAll('[data-photo-img]').forEach(function(e){var s=psrc(e.getAttribute('data-photo-img'));if(s)e.src=s});
+</script>
+
+</body></html>

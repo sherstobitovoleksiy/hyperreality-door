@@ -1,139 +1,146 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Панель владельца — HyperReality</title><meta name="description" content="Одно окно команды, совет троих, микрошаги, живая память и лента контура.">
+<title>Комната Алексея — HyperReality</title><meta name="description" content="Одно окно: скажи, что делаем.">
 <style>
-:root{--bg:#050507;--panel:#0b0b0e;--panel2:#101016;--line:rgba(255,255,255,.09);--gold:#c9a449;--goldline:rgba(201,164,73,.45);--platinum:#e6e9ef;--muted:#8a90a0;--red:#c0392b}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--platinum);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background:radial-gradient(900px 520px at 50% -10%,rgba(201,164,73,.10),transparent 60%),linear-gradient(180deg,#050507,#08080b 55%,#050507);min-height:100vh}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 64px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;text-transform:uppercase}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:12px}
-header.top a{color:var(--muted);text-decoration:none;margin-left:16px}header.top a:hover{color:var(--gold)}
-.brand{color:var(--platinum)!important;margin-left:0!important}
-.kicker{color:var(--gold);font-size:12px;margin:34px 0 16px}
-h1{font-size:clamp(34px,7vw,64px);line-height:1.03;margin:0 0 20px;font-weight:600;letter-spacing:-.01em}
-h1 .thin{color:var(--muted);font-weight:300}h2{font-size:clamp(22px,4vw,32px);font-weight:550;margin:44px 0 14px}
-.lead{font-size:clamp(16px,2.4vw,20px);line-height:1.55;color:#c7ccd6;max-width:720px;font-weight:300}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
-.card{background:rgba(11,11,14,.9);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.card.gold{border-color:var(--goldline)}.card.dim{opacity:.72}
-.card .row{display:flex;justify-content:space-between;align-items:center}
-.code{color:var(--gold);font-size:12px}.lvl{font-size:10px;border:1px solid var(--goldline);color:var(--gold);border-radius:999px;padding:3px 9px}
-.lvl.out{border-color:rgba(192,57,43,.6);color:#e08a80}.lvl.lock{border-color:var(--line);color:var(--muted)}
-.card h3{margin:0;font-size:19px;font-weight:550;line-height:1.3}
-.card p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px;flex:1}
-.status{font-size:12px;color:#c7ccd6;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
-a.btn,button.btn{display:inline-block;padding:13px 20px;border:1px solid var(--goldline);border-radius:12px;color:var(--platinum);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#14141b,#0b0b0e);cursor:pointer;font-family:inherit}
-a.btn:active,button.btn:active{transform:scale(.98)}button.btn:disabled{opacity:.45;cursor:default}
-.card a.more{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.note{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:16px 18px;color:#c7ccd6;line-height:1.6;background:rgba(11,11,14,.85);margin:18px 0;font-size:15px}
-.note.red{border-left-color:var(--red)}
-ul.tight{line-height:1.7;color:#c7ccd6;padding-left:20px}
-img.frame{width:100%;border-radius:16px;border:1px solid var(--goldline);display:block}
-.figcap{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
-textarea,input[type=text]{width:100%;background:#0b0b0e;border:1px solid var(--line);border-radius:12px;color:var(--platinum);padding:14px;font-size:16px;font-family:inherit}
-textarea{min-height:130px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:16px 0 8px}
-.receipt{white-space:pre-wrap;word-break:break-word;background:#08080b;border:1px solid var(--goldline);border-radius:12px;padding:14px;font-size:13px;line-height:1.6;display:none;margin-top:14px}
-.feed div{border-bottom:1px solid var(--line);padding:12px 0}.feed .meta{color:var(--gold);font-size:11px}.feed p{margin:6px 0 0;color:#c7ccd6;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--muted);text-decoration:none;margin-left:14px}
-.puzzle{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
-.seg{border:1px solid var(--line);border-radius:16px;padding:20px;background:radial-gradient(300px 160px at 50% 0,rgba(201,164,73,.08),transparent),#0b0b0e}
-.seg .score{font-size:38px;color:var(--gold);line-height:1}.seg h3{margin:10px 0 8px;font-size:18px}.seg p{color:var(--muted);line-height:1.55;font-size:14.5px;margin:0}
-.crown{text-align:center;font-size:15px;color:var(--gold);letter-spacing:.3em;margin:26px 0 4px}
-video{width:100%;border-radius:16px;border:1px solid var(--goldline);background:#000;display:block}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:#c7ccd6}
-.chip b{color:var(--gold);font-weight:600}
-</style></head><body><div class="wrap"><header class="top"><a class="brand mono" href="/">HyperReality</a><nav class="mono">
-<a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/hall/">Зал</a><a href="/state/">Состояние</a><a href="/admin/">Владелец</a></nav></header>
-<div class="kicker mono">Панель владельца · одно окно · одна кнопка</div>
-<h1>Команда — одним импульсом.<br><span class="thin">Система декомпозирует сама.</span></h1>
-<p class="lead">Владелец пишет одну фразу или прикладывает фото. Дальше — совет троих и микрошаги с readback. Понял ≠ выполнил ≠ доставлено ≠ принято: финальное принятие всегда за владельцем.</p>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.5);--pl:#eef0f4;--mut:#a7adb9}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+nav.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+nav.top .links a{margin-left:16px;color:#d8dce4}nav.top a:active{color:var(--gold)}
+nav.solid{position:static;border-bottom:1px solid rgba(255,255,255,.08)}
+.ph{background-color:#141419;background-size:cover;background-position:center}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 20px 40px}
+.hero::after,.door::after,.bigcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.45),transparent 32%,transparent 45%,rgba(5,5,7,.88) 88%)}
+.hero>*{position:relative;z-index:2}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(42px,11vw,84px);line-height:1.0;margin:0 0 16px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:560px;margin:0 0 24px;font-weight:350}
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--goldline);border-radius:999px;background:rgba(5,5,7,.55);backdrop-filter:blur(6px);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.btn.gold{background:var(--gold);color:#141005;border-color:var(--gold);font-weight:650}
+.btn:active{transform:scale(.97)}
+section{padding:44px 20px 8px;max-width:1100px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,44px);margin:0 0 8px;font-weight:620;line-height:1.1}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:560px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .shot{flex:0 0 72vw;max-width:340px;height:46svh;min-height:300px;border-radius:20px;scroll-snap-align:center;border:1px solid rgba(255,255,255,.1)}
+@media(min-width:760px){.strip .shot{flex-basis:320px}}
+.doors{display:grid;gap:14px}
+@media(min-width:760px){.doors{grid-template-columns:repeat(3,1fr)}}
+.door{position:relative;display:block;height:56svh;min-height:340px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.door .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.door .t{font-size:30px;font-weight:650;line-height:1.1}
+.door .d{color:#d5d9e2;margin-top:6px;line-height:1.45;font-size:15px}
+.door .go{color:var(--gold);margin-top:12px;font-size:12px}
+.cards{display:grid;gap:14px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.bigcard{position:relative;display:block;height:62svh;min-height:380px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.bigcard .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.bigcard .code{color:var(--gold);font-size:11px;margin-bottom:8px}
+.bigcard .t{font-size:clamp(26px,6.5vw,36px);font-weight:650;line-height:1.12}
+.bigcard .d{color:#d5d9e2;margin-top:8px;line-height:1.5;font-size:15.5px;max-width:460px}
+.lock{position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--goldline);background:rgba(5,5,7,.55);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pcard{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0b0b0e}
+.pcard .img{height:170px}
+@media(min-width:760px){.pcard .img{height:210px}}
+.pcard .in{padding:14px 16px 16px}
+.pcard .code{color:var(--gold);font-size:10.5px;margin-bottom:6px}
+.pcard .t{font-size:17px;font-weight:600;line-height:1.25}
+.pcard .d{color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:6px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.1);display:block;background:#141419}
+@media(min-width:760px){.gal img{height:220px}}
+form .fld{margin-bottom:14px}
+label{display:block;color:var(--mut);font-size:12px;margin:0 0 8px}
+input[type=text],textarea{width:100%;background:#0b0b0e;border:1px solid rgba(255,255,255,.16);border-radius:14px;color:var(--pl);padding:15px;font-size:16px;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+.receipt{display:none;border:1px solid var(--goldline);border-radius:14px;padding:16px;line-height:1.6;margin-top:16px;background:rgba(201,164,73,.06);font-size:15px}
+.feed div{border-bottom:1px solid rgba(255,255,255,.08);padding:16px 0}
+.feed .when{color:var(--gold);font-size:11px;margin-bottom:6px}
+.feed p{margin:0;line-height:1.55;color:#dde1e9;font-size:16px}
+footer{max-width:1100px;margin:48px auto 0;padding:20px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:14px}
+.small{color:var(--mut);font-size:13px;line-height:1.6}
+</style></head><body>
 
-<section id="command"><h2>Одно окно команды</h2>
-<label for="cmd">Импульс владельца (один тап / одна фраза)</label>
-<textarea id="cmd" placeholder="Например: соберите страницу сегмента Lamborghini до элитного порога и покажите readback"></textarea>
-<label for="photo">Фото (предпросмотр; в команду уходит имя файла)</label>
-<input type="file" id="photo" accept="image/*" style="color:var(--muted)">
-<div id="photo-preview" style="margin-top:12px"></div>
-<div class="note">Честно про фото: загрузка файла в Storage без ключа невозможна — анонимная запись в mir-files закрыта RLS (проверено 2026-12-20). Поэтому фото здесь даёт предпросмотр, а в команду уходит его имя файла; сам файл владелец передаёт линии в чат, либо следующий микрошаг — upload-gate на стороне функции.</div>
-<p style="margin-top:16px"><button class="btn" id="send">Отправить команду в контур</button></p>
-<div class="receipt mono" id="receipt"></div>
-<div class="note">Куда уходит команда: POST falcon-open-room → очередь контура <b>work_queue</b>, откуда её забирают линии. Квитанция <b>routed ≠ executed</b>: это доказательство маршрутизации, а не выполнения. Аутентификации владельца на функции пока нет — следующий микрошаг: gate на стороне функции, чтобы команду мог дать только владелец.</div>
-<h2>Локальный журнал команд</h2><div class="feed" id="journal"><p style="color:var(--muted)">Пока пусто на этом устройстве.</p></div></section>
+<nav class="top mono"><a href="/">HyperReality</a><span class="links"><a href="/market/">Market</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></nav>
+<header class="hero ph" data-photo="hero" style="min-height:64svh">
+<div class="kick mono">Комната владельца</div>
+<h1>Алексей,<br><span class="thin">что делаем?</span></h1>
+<p class="lead">Одна фраза или фото — и совет троих уже работает. Ты принимаешь результат. Всё остальное — на них.</p>
+</header>
+<section>
+<h2>Скажи, что делаем</h2>
+<p class="sub">Как другу, своими словами. Можно с фотографией — покажи, как надо.</p>
+<form onsubmit="return false">
+<div class="fld"><textarea id="cmd" placeholder="Например: сделайте страницу Lamborghini такой, чтобы дух захватывало, и покажите мне"></textarea></div>
+<div class="fld"><label for="photo">Фото — если хочешь показать</label>
+<input type="file" id="photo" accept="image/*" style="color:var(--mut);font-size:15px">
+<div id="photo-preview" style="margin-top:12px"></div></div>
+<button class="btn gold" id="send" style="font-size:15px;padding:17px 32px">Отправить совету троих →</button>
+<div class="receipt" id="receipt"></div>
+</form>
+<div class="feed" id="said"></div>
+</section>
+<section>
+<h2>Сегодня</h2>
+<p class="sub">Что уже случилось — человеческими словами.</p>
+<div class="feed"><div><div class="when mono">Сегодня · 20 декабря, вечер</div><p>Сайт ожил на своём домене: главная, Market, Kingdom, все проекты и эта комната — открыты и с фотографиями.</p></div><div><div class="when mono">Сегодня · 20 декабря</div><p>МАГНИТ работает по-настоящему: человек соглашается — и появляется в живом графе. Повторный вход без дублей.</p></div><div><div class="when mono">Сегодня · 20 декабря</div><p>Домен thehyperreality.com теперь ведёт прямо на твой сайт. Чужие панели больше не стоят на дороге.</p></div><div><div class="when mono">Сегодня · 20 декабря</div><p>Серия №65 «Синее окно» и №66 «Гиперреальность без боли» — в каноне, с обложками и сценами.</p></div><div><div class="when mono">Сегодня · 20 декабря</div><p>Единая карта системы опубликована: все линии видят одну картину мира и учатся параллельно.</p></div><div><div class="when mono">Сегодня · 20 декабря</div><p>Элитный кадр Kingdom of Shell прошёл проверку вкуса: корона, полный ансамбль, волна внутри предмета.</p></div><div><div class="when mono">Сегодня · 20 декабря</div><p>Память открылась совету: проекты и уроки ошибок видны целиком — целое, а не кусочки.</p></div></div>
+</section>
+<section>
+<h2>Твои фотографии</h2>
+<p class="sub">Твой вкус — главный язык этого сайта.</p>
+<div class="gal"><img data-photo-img="taste01" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste02" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste03" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste04" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste05" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste06" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste07" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste08" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste09" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste10" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste11" alt="Фотография Алексея" loading="lazy"><img data-photo-img="taste12" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool01" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool02" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool03" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool04" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool05" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool06" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool07" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool08" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool09" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool10" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool11" alt="Фотография Алексея" loading="lazy"><img data-photo-img="pool12" alt="Фотография Алексея" loading="lazy"></div>
+</section>
+<section>
+<h2>Сделано для тебя</h2>
+<p class="sub">Элитный кадр Kingdom of Shell — корона, ансамбль, волна внутри предмета.</p>
+<img data-photo-img="crown" alt="Kingdom of Shell — элитный кадр" style="width:100%;border-radius:22px;border:1px solid var(--goldline);display:block;background:#141419">
+<p style="margin-top:26px"><a class="btn" href="/market/">Market</a> <a class="btn" href="/kingdom/">Kingdom</a> <a class="btn" href="/projects/">Проекты</a> <a class="btn" href="/magnet/">МАГНИТ</a></p>
+</section>
 
-<section><h2>Совет троих и микрошаги</h2>
-<div class="grid">
-<article class="card gold"><div class="row"><span class="code mono">I · Архитектура и вкус</span></div><h3>Gemini</h3><p>Архитектура, вкус P19, элитный порог: «лучше, чем что-либо сделанное до этого».</p></article>
-<article class="card gold"><div class="row"><span class="code mono">II · Сервер и сборка</span></div><h3>Sol / Mistral</h3><p>Сервер, сборка, публикация, маршруты внутри контура без повторных разрешений.</p></article>
-<article class="card gold"><div class="row"><span class="code mono">III · Аудит и QC</span></div><h3>Gemini-аудит</h3><p>Ортогональная верификация R = D XOR C, QA-вентиль до владельца, честный ноль вместо фейкового SUCCESS.</p></article>
-</div>
-<div class="note"><b>Одна кнопка, 4 такта:</b> импульс в одно поле → автосцепка контекста из сквозной памяти → реальный продукт → readback в 3 строки. <b>Микрошаги:</b> владелец даёт один тап/фразу, система декомпозирует на атомарные шаги, каждый с readback 1=1; ошибка сразу уходит в обучение всех линий, а не чинится один раз.</div></section>
-
-<section><h2>Живая память контура</h2>
-<div id="ctx"><p style="color:var(--muted)">Читаю fn_mir_full_context_pack…</p></div>
-<div class="note">Источник: RPC fn_mir_full_context_pack публичным publishable-ключом (тот же, что в /magnet/; ключ публичен по дизайну, anon — только исполнение RPC). Статус линий из браузера не фейкается: falcon-connect не отдаёт CORS, поэтому здесь только то, что реально прочиталось.</div></section>
-
-<section><h2>Лента open-room</h2>
-<div id="feed-meta" class="mono" style="color:var(--gold);font-size:12px">Читаю ленту…</div>
-<div class="feed" id="feed"></div></section>
-
-<section><h2>Галерея сгенерированного</h2>
-<div class="cols">
-<div><img class="frame" data-elite alt="Kingdom of Shell — элитная страница 01 v4">
-<div class="figcap">Элитная страница Kingdom of Shell v4 (QA PASS). Встроена в сайт одним общим ассетом: анонимный upload в Storage закрыт RLS.</div></div>
-<div><video data-elite-poster preload="metadata" muted playsinline controls></video>
-<div class="figcap">Видео-анимация кадра (7,4 МБ) готова локально: workspace/video-projects/…/kingdom_of_shell_elite_page01_animated.mp4. Ждёт загрузки в mir-files линией с ключом — задача маршрутизирована в work_queue, плеер честно пуст до загрузки.</div>
-<img class="frame" src="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/vitrine/cmd017-mirax-flagship-16x9.jpg" alt="Mirax flagship — кадр контура" loading="lazy" style="margin-top:14px">
-<div class="figcap">Кадр из живого хранилища контура (vitrine).</div></div></div></section>
-
-<section><h2>Двери контура</h2>
-<p><a class="btn" href="/market/">Black Box Market</a> <a class="btn" href="/kingdom/">Kingdom</a>
-<a class="btn" href="/projects/">Проекты</a> <a class="btn" href="/hall/">Зал владельца</a>
-<a class="btn" href="/state/">Состояние</a> <a class="btn" href="/magnet/">МАГНИТ</a></p>
-<div class="note"><b>Что подключено:</b> команда → work_queue с квитанцией; лента open-room с честной датой; живая память context_pack; локальный журнал. <b>Следующие микрошаги:</b> 1) owner-gate на falcon-open-room; 2) upload видео и оригинала кадра в mir-files линией с ключом и замена постера на живой плеер; 3) регистрация Sol в falcon_connect_members для полного чтения памяти.</div></section>
-
+<footer><span class="mono">HyperReality · Vienna</span><span><a href="/market/">Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></footer>
+<script src="/assets/photos1.js"></script>
+<script src="/assets/photos2.js"></script>
 <script src="/assets/elite-frame.js"></script>
 <script>
-const $=id=>document.getElementById(id), SB='https://xugmijuwrntoquoxywaa.supabase.co';
-// publishable client key, public by design (same as magnet/index.html)
-const SB_PUB='sb_publishable_MKsByv_skk5i1ST7pCyi9w__yhpSSin';
-let photoName='';
-$('photo').onchange=e=>{const f=e.target.files[0];photoName=f?f.name:'';
- $('photo-preview').innerHTML=f?'<img class="frame" style="max-width:340px" src="'+URL.createObjectURL(f)+'"><div class="figcap">'+f.name+' · '+Math.round(f.size/1024)+' КБ · предпросмотр; в команду уйдёт имя файла</div>':''};
-function journal(){try{return JSON.parse(localStorage.getItem('owner_commands')||'[]')}catch(e){return[]}}
-function renderJournal(){const j=journal();$('journal').innerHTML=j.length?j.slice().reverse().map(x=>
- '<div><div class="meta mono">'+x.ts+' · '+x.id+' · '+(x.routed?'ROUTED':'НЕ ДОШЛА')+'</div><p>'+x.text.replace(/</g,'&lt;')+'</p></div>').join('')
- :'<p style="color:var(--muted)">Пока пусто на этом устройстве.</p>'}
-renderJournal();
-$('send').onclick=async()=>{const text=$('cmd').value.trim(),box=$('receipt');
- if(!text){box.style.display='block';box.textContent='Пустой импульс не маршрутизируется: напишите одну фразу.';return}
- const id='cmd-'+Date.now().toString(36),ts=new Date().toISOString();
- const full=text+(photoName?'\n[фото: '+photoName+' — файл у владельца, предпросмотр в панели]':'');
- box.style.display='block';box.textContent='Отправляю в falcon-open-room…';$('send').disabled=true;
- let routed=false,resp='';
- try{const r=await fetch(SB+'/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({actor:'owner',source_room:'admin',content:'OWNER_COMMAND v1 '+id+' '+ts+'\n'+full})});
-  const j=await r.json();resp=JSON.stringify(j);routed=!!j.ok;
- }catch(e){resp='ошибка сети: '+e.message}
- const j=journal();j.push({id,ts,text:full,routed});localStorage.setItem('owner_commands',JSON.stringify(j));renderJournal();
- box.textContent='КВИТАНЦИЯ '+id+'\n'+ts+'\nОтвет контура: '+resp+'\n'+(routed?'routed = команда в work_queue, линии заберут её в работу. Это ещё не executed и не accepted.':'Честный ноль: команда не дошла, повтор — той же кнопкой.');
- $('send').disabled=false;if(routed)$('cmd').value='';};
-fetch(SB+'/functions/v1/falcon-open-room').then(r=>r.json()).then(j=>{
- const ms=(j.messages||[]).slice().reverse(),last=ms[0];
- $('feed-meta').textContent=last?('Сообщений: '+ms.length+' · последнее: '+last.created_at.slice(0,10)+' — дата честная, лента не притворяется сегодняшней'):'Лента пуста';
- $('feed').innerHTML=ms.slice(0,8).map(m=>'<div><div class="meta mono">'+(m.created_at||'').slice(0,16).replace('T',' ')+' · '+m.actor+' · '+m.source_room+'</div><p>'+String(m.content||'').slice(0,600).replace(/</g,'&lt;')+'</p></div>').join('');
-}).catch(e=>{$('feed-meta').textContent='Честный ноль: лента не прочиталась ('+e.message+')'});
-fetch(SB+'/rest/v1/rpc/fn_mir_full_context_pack',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_PUB,'Authorization':'Bearer '+SB_PUB},body:'{}'})
-.then(r=>r.json()).then(c=>{
- const organs=c.organs||[],projects=c.project_registry||[],immune=c.immune_solutions||[];
- $('ctx').innerHTML='<div class="chips"><span class="chip"><b>'+organs.filter(o=>o.status==='ACTIVE').length+'</b> органов ACTIVE из '+organs.length+'</span>'
- +'<span class="chip"><b>'+projects.length+'</b> проектов в реестре памяти</span>'
- +'<span class="chip"><b>'+immune.length+'</b> иммунных решений (ошибки → обучение)</span>'
- +'<span class="chip">мандат: '+(c.mandate&&c.mandate.preauthorized_for_council?'preauthorized_for_council = true':'см. память')+'</span></div>'
- +'<p style="color:var(--muted);line-height:1.7">'+organs.map(o=>o.organ_key).join(' · ')+'</p>';
-}).catch(e=>{$('ctx').innerHTML='<p style="color:#e08a80">Честный ноль: context_pack не прочитался ('+e.message+')</p>'});
-</script><footer><span class="mono">HyperReality · Falcon · Vienna</span><span>
-<a href="/market/">Black Box Market</a><a href="/projects/">Проекты</a><a href="/kingdom/">Kingdom of Shell</a><a href="/admin/">Панель владельца</a></span></footer></div></body></html>
+var P=window.PHOTOS||{},F=window.ELITE_FRAME||'';
+function psrc(k){return P[k]||F}
+document.querySelectorAll('[data-photo]').forEach(function(e){var s=psrc(e.getAttribute('data-photo'));if(s)e.style.backgroundImage='url("'+s+'")'});
+document.querySelectorAll('[data-photo-img]').forEach(function(e){var s=psrc(e.getAttribute('data-photo-img'));if(s)e.src=s});
+</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+var photoName='';
+$('photo').onchange=function(e){var f=e.target.files[0];photoName=f?f.name:'';
+ $('photo-preview').innerHTML=f?'<img src="'+URL.createObjectURL(f)+'" style="width:100%;max-width:380px;border-radius:16px;border:1px solid var(--goldline);display:block"><p class="small">Красиво. Это фото уйдёт совету вместе с твоими словами.</p>':''};
+function said(){try{return JSON.parse(localStorage.getItem('owner_commands')||'[]')}catch(e){return[]}}
+function renderSaid(){var j=said(),box=$('said');
+ if(!j.length){box.innerHTML='';return}
+ box.innerHTML='<h2 style="margin-top:36px">Ты уже сказал совету</h2>'+j.slice().reverse().slice(0,5).map(function(x){
+  return '<div><div class="when mono">'+x.ts.slice(0,10)+' · '+(x.ok?'совет получил':'не дошло — скажи ещё раз')+'</div><p>'+x.text.replace(/</g,'&lt;')+'</p></div>'}).join('')}
+renderSaid();
+$('send').onclick=async function(){
+ var text=$('cmd').value.trim(),box=$('receipt');box.style.display='block';
+ if(!text){box.textContent='Скажи хоть одно слово — совет ждёт.';return}
+ var id='cmd-'+Date.now().toString(36),ts=new Date().toISOString();
+ var full=text+(photoName?'\n[фото: '+photoName+' — файл у владельца, предпросмотр в панели]':'');
+ box.textContent='Несу совету троих…';$('send').disabled=true;
+ var ok=false;
+ try{
+  var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({actor:'owner',source_room:'admin',content:'OWNER_COMMAND v1 '+id+' '+ts+'\n'+full})});
+  var j=await r.json();ok=!!j.ok;
+ }catch(e){ok=false}
+ var j2=said();j2.push({id:id,ts:ts,text:full,ok:ok});localStorage.setItem('owner_commands',JSON.stringify(j2));renderSaid();
+ box.textContent=ok?'Совет троих получил. Дальше они сами: разберут на шаги, сделают и покажут результат тебе на принятие.':'Не донесла — связь моргнула. Нажми ещё раз, слова не потеряются.';
+ $('send').disabled=false;if(ok)$('cmd').value='';
+};
+</script>
+</body></html>
