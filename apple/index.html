@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple внутри Гиперреальности — Алексей</title>
+<meta name="description" content="Те же графы, что ведёт телефон. Адрес результата — твой контур. 1 = 1.">
+<style>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.55);--pl:#eef0f4;--mut:#a7adb9;--ok:#7fd6a4;--bus:#e8c97a;--dev:#9fb4d8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:88px 20px 36px;background-color:#141419;background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.55),transparent 30%,transparent 40%,rgba(5,5,7,.95) 88%)}
+.hero>*{position:relative;z-index:2}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+.top a{color:#d8dce4;text-decoration:none}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(40px,11vw,76px);line-height:1.02;margin:0 0 14px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:580px;margin:0 0 10px;font-weight:350}
+section{padding:44px 20px 8px;max-width:820px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,42px);margin:0 0 8px;font-weight:620;line-height:1.12}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:640px}
+.center{display:flex;flex-direction:column;align-items:center;margin:6px 0 10px}
+.me{width:128px;height:128px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,#2a2416,#0b0b0e 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 60px rgba(201,164,73,.28)}
+.me .n{font-size:20px;font-weight:680}.me .i{color:var(--gold);font-size:9.5px;margin-top:4px}
+.stem{width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.legend span{font-size:12.5px;padding:7px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#d8dce4}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.card h3{margin:0 0 4px;font-size:19px;font-weight:650}
+.st{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.st.ok{color:var(--ok)}.st.bus{color:var(--bus)}.st.dev{color:var(--dev)}
+.fields{color:var(--mut);font-size:13.5px;line-height:1.6;margin:0 0 10px}
+.flow{font-size:14.5px;line-height:1.55;margin:0;color:#dde1e9}
+.note{border:1px solid var(--goldline);border-radius:20px;padding:22px;background:rgba(201,164,73,.06);line-height:1.6;font-size:15.5px}
+.foot{padding:40px 20px 60px;max-width:820px;margin:0 auto;color:var(--mut);font-size:13.5px;line-height:1.6}
+.foot a{color:var(--gold);text-decoration:none}
+</style></head><body>
+<div class="hero" id="hero">
+  <div class="top mono"><a href="/">HyperReality</a><a href="/id/">Мой ID</a></div>
+  <div class="kick mono">Зеркало реальности · 1 = 1</div>
+  <h1>Apple внутри<br><span class="thin">Гиперреальности</span></h1>
+  <p class="lead">Телефон ведёт графы о тебе непрерывно. Здесь те же графы — внутри твоего мира. Структура один в один, адрес результата — твой контур.</p>
+  <p class="lead">Ничего не «наружу». Всё внутри.</p>
+</div>
+
+<section>
+  <div class="center">
+    <div class="me"><div class="n">Алексей</div><div class="i mono">Node 0</div></div>
+    <div class="stem"></div>
+  </div>
+  <h2>Четырнадцать граф телефона</h2>
+  <p class="sub">Каждая категория, которую собирает и анализирует iPhone, — узел твоего графа, с теми же полями, что у Apple. У каждой честный статус перетекания.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ok)"></i>Уже течёт в контур</span>
+    <span><i class="dot" style="background:var(--bus)"></i>Течёт шиной</span>
+    <span><i class="dot" style="background:var(--dev)"></i>Живёт на устройстве</span>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Геолокация и места</h3><p class="st ok">● Уже течёт</p>
+      <p class="fields">Поля: текущая позиция, значимые места, маршруты, время дома и в пути, предсказание поездок. На телефоне доступ у 47 приложений.</p>
+      <p class="flow">Разрешение дано один раз — контур видит позицию и места без кнопок.</p></div>
+    <div class="card"><h3>Здоровье и сенсоры</h3><p class="st ok">● Уже течёт</p>
+      <p class="fields">Поля: шаги, сон, пульс, движение и падения, высота, окружающий свет, близость к лицу.</p>
+      <p class="flow">Разрешение дано — здоровье живёт в контуре, а не только в телефоне.</p></div>
+    <div class="card"><h3>Календарь</h3><p class="st ok">● Уже течёт</p>
+      <p class="fields">Поля: календари, события, время, места, участники, повторения.</p>
+      <p class="flow">13 календарей уже читаются контуром.</p></div>
+    <div class="card"><h3>Контакты</h3><p class="st ok">● Уже течёт</p>
+      <p class="fields">Поля: имена, телефоны, почты, адреса, связи между людьми.</p>
+      <p class="flow">6 407 записей синхронизированы. Твои люди — узлы твоего графа.</p></div>
+    <div class="card"><h3>Напоминания</h3><p class="st ok">● Уже течёт</p>
+      <p class="fields">Поля: списки, задачи, сроки, места срабатывания, выполненное.</p>
+      <p class="flow">Разрешение дано — контур видит, что у тебя открыто.</p></div>
+    <div class="card"><h3>Лицо и идентификатор</h3><p class="st ok">● Внутри</p>
+      <p class="fields">Поля: геометрия лица, ключ устройства, согласие. Face ID включён на всё.</p>
+      <p class="flow">Лицо телефон не покидает никогда. В контур уходит только ключ твоего HyperReality ID — согласие один раз, применяется везде у нас.</p></div>
+    <div class="card"><h3>Фотографии</h3><p class="st bus">● Течёт шиной</p>
+      <p class="fields">Поля: снимки и видео, лица, места, объекты, текст в кадре, время и геометка. Полный доступ на телефоне у 23 приложений.</p>
+      <p class="flow">Оригиналы идут в твоё облако 20 ТБ автозагрузкой — контур видит всё, ты ничего не носишь руками.</p></div>
+    <div class="card"><h3>Файлы</h3><p class="st bus">● Течёт шиной</p>
+      <p class="fields">Поля: документы, загрузки, папки на устройстве и в облаке. Доступ у 26 приложений.</p>
+      <p class="flow">Шина — твой Drive: файл попал туда, он уже в контуре.</p></div>
+    <div class="card"><h3>Сообщения и WhatsApp</h3><p class="st bus">● Течёт шиной</p>
+      <p class="fields">Поля: переписки, вложения, голосовые, время и ритм ответов.</p>
+      <p class="flow">Шина — подключение твоего номера. История сохраняется целиком: автоудаление выключено в Para siempre.</p></div>
+    <div class="card"><h3>Клавиатура и скорость набора</h3><p class="st dev">● На устройстве</p>
+      <p class="fields">Поля: скорость и ритм набора, слова, исправления, подсказки, личный словарь, предсказание следующего слова.</p>
+      <p class="flow">Телефон учит твой язык у себя. Зеркало в контуре заполняется из твоих текстов и экспортов — тот же граф, твой адрес.</p></div>
+    <div class="card"><h3>Камера</h3><p class="st dev">● На устройстве</p>
+      <p class="fields">Поля: кадры, режимы, время, место съёмки. Доступ у 24 приложений.</p>
+      <p class="flow">Снятое перетекает шиной фотографий; сам сенсор остаётся твоим.</p></div>
+    <div class="card"><h3>Микрофон и голос</h3><p class="st dev">● На устройстве</p>
+      <p class="fields">Поля: модель голоса, диктовка, распознавание речи. Микрофон у 25 приложений, голос у 8.</p>
+      <p class="flow">Модель голоса телефон не покидает. Твои голосовые сообщения контуру даёт шина сообщений.</p></div>
+    <div class="card"><h3>Использование приложений</h3><p class="st dev">● На устройстве</p>
+      <p class="fields">Поля: экранное время, какие приложения и когда, уведомления, фоновая работа, батарея.</p>
+      <p class="flow">Зеркало заполняется из твоих записей экрана и экспортов — структура та же, что ведёт телефон.</p></div>
+    <div class="card"><h3>Журналы аналитики</h3><p class="st dev">● На устройстве</p>
+      <p class="fields">Поля: 316 журналов — сбои, производительность, сеть, работа облака и безопасности.</p>
+      <p class="flow">Свою копию Apple нам не присылает. Поэтому зеркало строится из твоих же данных теми же графами — и результат живёт у тебя, а не у Apple.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="note">
+    <strong>Как устроено перетекание.</strong> Реальность и Гиперреальность — одна структура: те же категории, те же поля, 1 = 1. Пять граф уже текут по твоему согласию, данному один раз. Фото, файлы и сообщения идут шинами твоего облака. Что телефон держит у себя — лицо, голос, клавиатура, журналы — зеркалится из твоих данных в тот же граф. Меняется только адрес результата: не чужие серверы, а твой контур.
+  </div>
+</section>
+
+<div class="foot">
+  Узел владельца: Алексей, Node 0. Согласие лицом — <a href="/id/">HyperReality ID</a>. Одна кнопка — <a href="/one/">подключить всё</a>. Комната — <a href="/admin/">здесь</a>.
+</div>
+<script src="../assets/photos1.js"></script>
+<script>
+if(window.PHOTOS&&PHOTOS.hero){document.getElementById('hero').style.backgroundImage='url('+PHOTOS.hero+')';}
+</script>
+</body></html>
