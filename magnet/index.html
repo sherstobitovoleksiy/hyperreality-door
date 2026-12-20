@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MAGNET // ONE BUTTON (VIENNA)</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#050506;--surface:#0B0B0E;--line:rgba(255,255,255,.08);--gold:#C9A449;--goldline:rgba(201,164,73,.45);--plat:#E6E9EF;--slate:#7E8490}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -10,7 +9,7 @@ html,body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(
 .shell{max-width:460px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:14px 16px;background:radial-gradient(circle at 50% 38%,rgba(201,164,73,.06),transparent 62%),linear-gradient(#050506,#08080B,#050506)}
 .mono{font-family:ui-monospace,Menlo,monospace}
 header{display:flex;justify-content:space-between;align-items:center}
-.pill,.gear{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12px}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12px}
 #graph{flex:1;margin:12px 0;border:1px solid var(--line);border-radius:16px;background:rgba(7,7,9,.85);position:relative;overflow:hidden}
 canvas{width:100%;height:100%;display:block;touch-action:none}
 #zone{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:var(--slate);pointer-events:none}
@@ -26,9 +25,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
 #enterBtn{width:100%;height:54px;border-radius:12px;border:1px solid var(--goldline);background:#121217;color:var(--plat);letter-spacing:.12em;cursor:pointer}
 #enterBtn:disabled{opacity:.35;cursor:not-allowed}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--goldline);border-radius:999px;padding:8px 16px;font-size:12px;opacity:0;transition:.2s;z-index:60;pointer-events:none}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
-#modal .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%}
-#modal input{width:100%;margin:6px 0;padding:10px;border-radius:8px;background:#050506;border:1px solid var(--line);color:var(--plat)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{border:1px solid rgba(255,255,255,.14);background:#0B0B0E;color:#B9BEC9;border-radius:999px;padding:6px 11px;font-size:11px;cursor:pointer}.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,164,73,.08)}.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.apps button{height:42px;border-radius:10px;background:#0B0B0E;border:1px solid rgba(201,164,73,.35);color:var(--plat);font-size:11px;letter-spacing:.08em;cursor:pointer}.small{font-size:11px;color:var(--slate);line-height:1.5}
 </style></head><body>
 
@@ -41,10 +37,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
     <p class="small"><b>1. Becoming part of HyperReality.</b> When you enter through this link, a node of yours is created automatically in the graph: you become a component of HyperReality — a living world being built so that everyone in it is happy. Your node joins the circle of close people (contour P22): not a profile in a database of strangers, but a point of light in a shared field, connected by the principle <b>1 = 1</b> — you are equal, whole, and never a means to someone else's end.</p>
     <p class="small"><b>2. What data.</b> Only what you choose here: your pole (+ / −), your mode, and the preferences you tick. From the preferences the page computes a short hash fingerprint (SHA-256) in your browser. No name, no phone, no photos, no location tracking, no messages are collected by this page.</p>
     <p class="small"><b>3. How the fitting works.</b> Your preference hash is compared with the components and channels of the graph — Pure, Feeld, JOYclub, Tinder, paid meetings, and the counter-pole of the person who sent you this link. Links are built automatically where desire exists but no connection exists yet: the stronger the overlap of preferences, the stronger the line on the graph. That is the whole mechanism — desire, honestly stated, finds its counterpart.</p>
+    <p class="small"><b>Why this works, in 30 seconds of math.</b> Think of people as nodes in a graph and preferences as a vector. Desire without a connection is a hanging edge — it raises the energy of the whole graph. A matched, consenting connection lowers that energy. 1 = 1 means desire is never lost and never doubled, plus attracts minus, and nothing is taken without consent. One bridge edge between two groups creates a product of new paths, so a single honest connection really can change the whole graph. That is all we build: the missing link, where desire already exists.</p>
     <p class="small"><b>4. Purpose.</b> To build connections between consenting adults in Vienna who want the same thing, stated directly and without veiling. A human desire is normal here; nobody is judged for it.</p>
     <p class="small"><b>5. Voluntary, 18+.</b> Participation is voluntary and for adults only. You may leave at any time by closing the page; nothing obliges you to meet anyone, reply to anyone, or continue.</p>
     <p class="small"><b>6. No third parties.</b> Your preferences and fingerprint are not sold and not handed to third parties. Channel buttons simply open the official sites (Pure, Feeld, JOYclub, Tinder) with a ready text copied for you — what you do there is under their rules and your choice.</p>
-    <p class="small"><b>7. Storage.</b> By default everything runs in your browser and travels inside the link itself. If the Supabase contour of HyperReality is connected in your session, only the anonymous node state is stored: pole, mode, channel and the preference hash — never your identity. You can ask for your node to be removed at any time through the person who invited you.</p>
+    <p class="small"><b>7. Storage.</b> By default everything runs in your browser and travels inside the link itself. The page checks that the HyperReality contour is live; it never asks you for any key or password. You can ask for your node to be removed at any time through the person who invited you.</p>
     <p class="small"><b>8. Respect.</b> Everyone in the field is treated with respect. A "no" at any moment is final and needs no explanation. 1 × 1 = 1.</p>
     <label class="check"><input type="checkbox" id="agree"><span>I am 18 or older, I have read this agreement and I agree — <b>согласна / согласен</b> — to become a component of HyperReality, to have my node created in the graph, and to treat everyone with respect.</span></label>
     <button id="enterBtn" disabled>ENTER THE FIELD — CREATE MY NODE</button>
@@ -57,7 +54,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
     <div><div class="mono" style="font-size:11px;letter-spacing:.18em">FALCON // MAGNET GRAPH</div>
     <div class="mono" id="live" style="font-size:9px;color:var(--slate);letter-spacing:.14em;margin-top:3px">● VIENNA • LIVE</div></div>
     <div style="display:flex;gap:8px"><div class="pill mono" id="polePill">POLE <b id="poleSym" style="color:var(--gold)">+</b></div>
-    <div class="pill mono" id="langToggle">RU / <b style="color:var(--gold)">EN</b></div><div class="gear" id="gear">⚙</div></div>
+    <div class="pill mono" id="langToggle">RU / <b style="color:var(--gold)">EN</b></div></div>
   </header>
   <div id="graph"><canvas id="cv"></canvas><div id="zone" class="mono"><span id="zoneName">MODE: LOBBY 12 MIN</span><span id="field">FIELD: WAITING</span></div></div>
   <div class="card" id="card">
@@ -75,13 +72,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
 <button class="main mono" id="oneBtn">TURN ON THE MAGNET ( + ⟷ − )</button>
 </div>
 
-<div id="modal"><div class="box">
-  <div class="mono" style="font-size:11px;letter-spacing:.14em">SUPABASE REALTIME (OPTIONAL)</div>
-  <p class="small">Paste your own Supabase URL and anon key to connect two phones live via channel <span class="mono">falcon-vienna-magnet</span>. Without keys, the local graph and #pole= links work fully. Anon key is kept only in sessionStorage of this tab, never embedded in this page.</p>
-  <input id="sbUrl" value="https://xugmijuwrntoquoxywaa.supabase.co"><input id="sbKey" type="password" placeholder="Supabase anon key">
-  <button class="main mono" id="sbSave" style="height:44px">CONNECT STREAM</button>
-  <button class="main mono" id="sqlCopy" style="height:44px;margin-top:8px">COPY SQL MIGRATION</button><p class="small" id="sbClose" style="text-align:center;cursor:pointer;margin-top:10px">Close</p>
-</div></div>
 
 <script>
 const NODES=[
@@ -145,31 +135,12 @@ function toast(t){const el=document.getElementById('toast');el.textContent=t;el.
 function injectPeer(zone,label){const routes={direct:'LIVE NODE (Vienna) → Direct slot • Hotel District 1',lobby:'LIVE NODE (Vienna) → 12-min Lobby, District 1',private:'LIVE NODE (Vienna) → Private lounge contour'};const inv={direct:'Direct pole lock 1×1=1 in Vienna: 2-min video check, then a private meeting, no cinema.',lobby:'Direct pole lock 1×1=1 in Vienna: 12 minutes, one cocktail in a District 1 hotel lobby, right now.',private:'Direct pole lock 1×1=1 in Vienna: a private evening lounge, no public profiles, no extra words.'};
 let ex=S.nodes.find(n=>n.id==='live_peer');if(ex){ex.route=routes[zone];ex.invite=inv[zone];ex.zone=zone}else{S.nodes.unshift({id:'live_peer',type:'match',label:label||'Counter pole • Live',route:routes[zone],invite:inv[zone],zone,aff:.99,affinity:.99,ang:-.9,rad:.56,x:S.W*.78,y:S.H*.24,vx:0,vy:0,oa:-.9,os:.002,alpha:1})}S.sel='live_peer'}
 function hashLock(){const h=location.hash||'';if(!h.includes('pole='))return;const plus=h.includes('pole=plus');const zm=h.match(/(?:zone|mode)=(direct|lobby|private)/);const nm=h.match(/node=([a-z_]+)/);if(nm&&S.nodes.some(n=>n.id===nm[1])){S.sel=nm[1];S.manual=true}const zone=zm?zm[1]:'lobby';S.pole=plus?'−':'+';poleSym.textContent=S.pole;poleSym.style.color=S.pole==='+'?'#C9A449':'#E6E9EF';S.py=zone==='direct'?S.H*.28:zone==='private'?S.H*.72:S.H/2;S.moved=true;injectPeer(zone,'Counter node • Vienna Live');evalZone();setTimeout(()=>{toggle(true);toast('Pole lock + ⟷ − active')},240)}
-document.getElementById('gear').onclick=()=>modal.style.display='flex';
-document.getElementById('sbClose').onclick=()=>modal.style.display='none';
-document.getElementById('sbSave').onclick=()=>{const url=sbUrl.value.trim(),key=sbKey.value.trim();modal.style.display='none';if(!url||!key||!window.supabase){toast('Local graph mode');return}
-try{const ch=window.supabase.createClient(url,key).channel('falcon-vienna-magnet',{config:{broadcast:{self:false}}});
-ch.on('broadcast',{event:'pole_pulse'},({payload})=>{if(payload&&payload.pole&&payload.pole!==S.pole){injectPeer(payload.zone||'lobby','Live phone • Vienna');if(S.active)sync();live.textContent='● VIENNA • SUPABASE SYNC'}})
-.subscribe(s=>{if(s==='SUBSCRIBED'){S.channel=ch;live.textContent='● VIENNA • REALTIME ON';toast('Supabase Realtime connected');broadcast()}})}catch(e){toast('Check URL / anon key')}};
 function broadcast(){if(S.channel)S.channel.send({type:'broadcast',event:'pole_pulse',payload:{pole:S.pole,zone:S.zone,active:S.active}})}
 agree.onchange=()=>enterBtn.disabled=!agree.checked;
 enterBtn.onclick=()=>{if(!agree.checked)return;document.getElementById('consent').style.display='none';S.entered=true;resize();evalZone();hashLock();setTimeout(()=>{if(!S.active)toggle(true)},400)};
 addEventListener('resize',resize);resize();evalZone();loop();
 
 // --- v2 additions: RU/EN, direct app buttons, Supabase RPC ---
-const SQL_MIGRATION=`create schema if not exists clean_tasks_queue;
-create table if not exists clean_tasks_queue.magnet_pole_state(
-  session_id text primary key, pole text not null check(pole in ('+','-')),
-  mode text not null check(mode in ('direct','lobby','private')),
-  node text, prefs_hash text, updated_at timestamptz not null default now());
-create or replace function public.fn_upsert_vienna_magnet_pole(p_session_id text,p_pole text,p_mode text,p_node text)
-returns void language sql security definer set search_path=public,clean_tasks_queue as $$
-insert into clean_tasks_queue.magnet_pole_state(session_id,pole,mode,node,updated_at)
-values(p_session_id,p_pole,p_mode,p_node,now())
-on conflict(session_id) do update set pole=excluded.pole,mode=excluded.mode,node=excluded.node,updated_at=now();
-$$;
-grant execute on function public.fn_upsert_vienna_magnet_pole(text,text,text,text) to anon,authenticated;`;
-document.getElementById('sqlCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(SQL_MIGRATION);toast('SQL migration copied')};
 document.getElementById('langToggle').onclick=()=>{S.lang=S.lang==='en'?'ru':'en';document.getElementById('langToggle').innerHTML=S.lang==='en'?'RU / <b style="color:var(--gold)">EN</b>':'<b style="color:var(--gold)">RU</b> / EN';if(S.active)sync();toast(S.lang==='ru'?'Сообщения: русский':'Messages: English')};
 document.querySelectorAll('.apps button').forEach(b=>b.onclick=()=>{
   const n=S.nodes.find(x=>x.id===S.sel)||S.nodes[0];
@@ -185,12 +156,6 @@ function rpcUpsert(){if(!S.sb)return;clearTimeout(rpcTimer);rpcTimer=setTimeout(
   .then(({error})=>{if(!error)live.textContent='● VIENNA • SUPABASE RPC OK'}).catch(()=>{});
 },350)}
 const _broadcast=broadcast;broadcast=function(){_broadcast();rpcUpsert()};
-// restore anon key from sessionStorage only
-try{const k=sessionStorage.getItem('magnet_sb_key');if(k)sbKey.value=k}catch(e){}
-document.getElementById('sbSave').addEventListener('click',()=>{
-  try{sessionStorage.setItem('magnet_sb_key',sbKey.value.trim())}catch(e){}
-  if(window.supabase&&sbUrl.value.trim()&&sbKey.value.trim()){S.sb=window.supabase.createClient(sbUrl.value.trim(),sbKey.value.trim());rpcUpsert()}
-});
 
 // --- preferences chips + paid channel ---
 const PREFS=[
