@@ -285,4 +285,36 @@ enterBtn.onclick=async()=>{_enter3&&_enter3();await prefsFingerprint();createCom
   toast('Node '+S.componentId+' created — welcome to HyperReality')};
 const _renderChips2=renderChips;
 renderChips=function(){_renderChips2();setTimeout(()=>{if(S.entered)createComponentNode()},60)};
+
+// --- v7: node auto-registered in the contour on consent (no key, no gear) ---
+let nodeTimer=null,nodeSentFp=null;
+async function sendNodeToContour(){
+  if(!S.entered||!S.componentId)return;
+  const payload={id:S.componentId,pole:S.pole,mode:S.zone,prefs_hash:S.fp||null,
+    prefs:[...S.prefs].sort(),consent:{version:'magnet-v7',at:new Date().toISOString(),
+    scope:['pole','mode','prefs','prefs_hash']}};
+  let el=document.getElementById('nodeLine');
+  if(!el){el=document.createElement('div');el.id='nodeLine';el.className='mono';
+    el.style.cssText='font-size:10px;letter-spacing:.08em;margin:-4px 0 10px;line-height:1.6';
+    document.getElementById('compLine').after(el)}
+  try{
+    const r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({actor:'magnet',source_room:'magnet',
+        content:'HYPERREALITY_NODE v7 '+JSON.stringify(payload)})});
+    const j=await r.json();
+    if(j&&j.ok===true){nodeSentFp=S.fp||'';
+      el.style.color='var(--gold)';
+      el.textContent='✓ NODE '+S.componentId+' CREATED IN HYPERREALITY · contour accepted (routed)';
+      live.textContent='● VIENNA • NODE LIVE IN CONTOUR';
+    }else throw new Error('not ok');
+  }catch(e){el.style.color='var(--slate)';
+    el.textContent='NODE '+S.componentId+' · LOCAL MODE — contour unreachable, graph works on this phone';
+    live.textContent='● VIENNA • LOCAL GRAPH';}
+}
+function queueNodeSend(){clearTimeout(nodeTimer);nodeTimer=setTimeout(sendNodeToContour,500)}
+const _enter4=enterBtn.onclick;
+enterBtn.onclick=async()=>{await(_enter4&&_enter4());queueNodeSend()};
+const _renderChips3=renderChips;
+renderChips=function(){_renderChips3();if(S.entered)setTimeout(queueNodeSend,150)};
 </script></body></html>
