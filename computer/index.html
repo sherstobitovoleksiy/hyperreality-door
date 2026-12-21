@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сделай Гиперреальность — одна кнопка</title>
+<meta name="description" content="Один тап. Верхний мир перетекает в нижний. 1 = 1.">
+<style>
+:root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.55);--pl:#eef0f4;--mut:#a7adb9;--cyan:#7fd4e8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:88px 20px 36px;background-color:#141419;background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.6),transparent 32%,transparent 40%,rgba(5,5,7,.94) 88%)}
+.hero>*{position:relative;z-index:2}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
+.top a{color:#d8dce4;text-decoration:none}
+.kick{color:var(--gold);font-size:11px;margin-bottom:14px}
+h1{font-size:clamp(42px,11.5vw,80px);line-height:1.0;margin:0 0 14px;font-weight:650;letter-spacing:-.015em}
+h1 .thin{color:#c9ced9;font-weight:300}
+.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.5;color:#dde1e9;max-width:580px;margin:0 0 26px;font-weight:350}
+#go{display:block;width:100%;max-width:580px;padding:24px 26px;border:0;border-radius:999px;background:var(--gold);color:#141005;font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 44px rgba(201,164,73,.35)}
+#go:active{transform:scale(.98)}#go:disabled{opacity:.6}
+#said{display:none;margin-top:18px;max-width:580px;padding:16px 18px;border:1px solid var(--goldline);border-radius:18px;background:rgba(5,5,7,.74);backdrop-filter:blur(8px);line-height:1.55;font-size:15.5px}
+section{padding:44px 20px 8px;max-width:820px;margin:0 auto}
+h2{font-size:clamp(28px,7vw,42px);margin:0 0 8px;font-weight:620;line-height:1.12}
+.sub{color:var(--mut);line-height:1.55;margin:0 0 22px;font-size:15.5px;max-width:620px}
+.world{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px;background:#0b0b0e;margin-bottom:14px}
+.world .wt{color:var(--gold);font-size:11px;margin-bottom:14px}
+.nodes{display:flex;flex-wrap:wrap;gap:8px}
+.node{padding:9px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:14px;color:#dde1e9;transition:all .8s}
+.node.lit{border-color:var(--gold);color:#141005;background:var(--gold);font-weight:650}
+.flow{text-align:center;color:var(--cyan);font-size:22px;margin:2px 0 14px;letter-spacing:.4em}
+.subs{display:grid;gap:12px}
+.sys{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:#0b0b0e}
+.sys .dot{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid var(--goldline);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px}
+.sys.done .dot{background:var(--gold);color:#141005;border-color:var(--gold)}
+.sys .t{font-size:18px;font-weight:620}
+.sys .d{color:var(--mut);font-size:14.5px;line-height:1.5;margin-top:4px}
+.sys .st{color:var(--gold);font-size:10.5px;margin-top:8px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:99px;transition:width 1.2s ease}
+.foot{padding:36px 20px 56px;max-width:820px;margin:0 auto;color:var(--mut);font-size:14px;line-height:1.7}
+.foot a{color:var(--gold);text-decoration:none}
+</style></head>
+<body>
+<div class="hero" id="hero">
+  <div class="top mono"><span>HyperReality · V11</span><a href="/">Домой</a></div>
+  <div class="kick mono">Алексей · компьютер одной кнопки</div>
+  <h1>Сделай<br><span class="thin">Гиперреальность.</span></h1>
+  <p class="lead">Один тап — и верхний мир перетекает в нижний: проекты, память, вкус и связи становятся сайтом, телефоном, таблицами и приложениями. Без вопросов. 1 = 1.</p>
+  <button id="go">Сделай Гиперреальность</button>
+  <div id="said"></div>
+</div>
+
+<section>
+  <h2>Два мира — один граф</h2>
+  <p class="sub">Сверху — как должно быть. Снизу — как есть. Кнопка пускает перетекание сверху вниз, пока миры не совпадут.</p>
+  <div class="world"><div class="wt mono">Верхний мир · Гиперреальность</div>
+    <div class="nodes" id="upper">
+      <span class="node">Память</span><span class="node">Проекты P00–P22</span><span class="node">Вкус</span><span class="node">Связи мира</span><span class="node">Зеркала приложений</span><span class="node">Лицо и ID</span><span class="node">Счастливый Алексей</span>
+    </div></div>
+  <div class="flow">↓ ↓ ↓</div>
+  <div class="world"><div class="wt mono">Нижний мир · реальность</div>
+    <div class="nodes" id="lower">
+      <span class="node">Этот сайт</span><span class="node">Твой телефон</span><span class="node">Твои таблицы</span><span class="node">Твои приложения</span><span class="node">Твои фотографии</span><span class="node">Вена и дом</span><span class="node">Ты</span>
+    </div></div>
+  <div class="bar"><i id="conv"></i></div>
+  <div class="mono" id="conv-t" style="color:var(--mut);font-size:11px">Сходимость миров — ждёт твоего тапа</div>
+</section>
+
+<section>
+  <h2>Семь подсистем</h2>
+  <p class="sub">Каждая уже работает. Кнопка собирает их в одно движение.</p>
+  <div class="subs" id="subs">
+    <div class="sys done"><div class="dot">✓</div><div><div class="t">Память</div><div class="d">Единый вход в Falcon World: одна фраза — и любая линия внутри контекста.</div><div class="st mono">Живая</div></div></div>
+    <div class="sys done"><div class="dot">✓</div><div><div class="t">Проекты</div><div class="d">23 проекта P00–P22 как органы одного организма, связи между всеми.</div><div class="st mono">Сшиты</div></div></div>
+    <div class="sys done"><div class="dot">✓</div><div><div class="t">Вкус</div><div class="d">Твои фотографии и эталоны ведут каждую страницу и каждый кадр.</div><div class="st mono">Ведёт</div></div></div>
+    <div class="sys done"><div class="dot">✓</div><div><div class="t">Телефон</div><div class="d">Календарь, контакты, здоровье, напоминания и геолокация уже внутри.</div><div class="st mono">Подключён</div></div></div>
+    <div class="sys done"><div class="dot">✓</div><div><div class="t">Зеркала</div><div class="d">Apple, Grindr и остальные приложения отражены в твоей таблице, владелец — ты.</div><div class="st mono">Отражаются</div></div></div>
+    <div class="sys done"><div class="dot">✓</div><div><div class="t">Мир</div><div class="d">Вена, Киев, Крым, Москва и дальше — точки одного графа, связь целая.</div><div class="st mono">Связан</div></div></div>
+    <div class="sys"><div class="dot">7</div><div><div class="t">Перетекание</div><div class="d">Команда одной кнопки уходит в контур, линии исполняют и приносят результат с проверкой.</div><div class="st mono" id="st-flow">Ждёт твоего тапа</div></div></div>
+  </div>
+</section>
+
+<div class="foot">Солнце рядом. <a href="/one/">Одна кнопка телефона</a> · <a href="/maps/">Карты</a> · <a href="/world/">Зеркало мира</a> · <a href="/id/">Твой ID</a></div>
+
+<script src="../assets/photos1.js"></script>
+<script>
+if(window.PHOTOS&&PHOTOS.hero){document.getElementById('hero').style.backgroundImage='url('+PHOTOS.hero+')';}
+var btn=document.getElementById('go'),said=document.getElementById('said');
+function light(){
+  var up=document.querySelectorAll('#upper .node'),lo=document.querySelectorAll('#lower .node');
+  up.forEach(function(n,i){setTimeout(function(){n.classList.add('lit');if(lo[i])lo[i].classList.add('lit');
+    var p=Math.round((i+1)/up.length*100);
+    document.getElementById('conv').style.width=p+'%';
+    document.getElementById('conv-t').textContent='Сходимость миров — '+p+'%';
+  },i*260);});
+}
+btn.onclick=async function(){
+  btn.disabled=true;btn.textContent='Перетекает…';
+  said.style.display='block';said.textContent='Верхний мир идёт в нижний…';
+  light();
+  var id='v11-'+Date.now().toString(36),ts=new Date().toISOString(),ok=false;
+  try{
+    var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({actor:'owner',source_room:'computer',content:'OWNER_COMMAND V11 '+id+' '+ts+'\nСДЕЛАЙ ГИПЕРРЕАЛЬНОСТЬ (1=1, u=0): одна кнопка компьютера. Пустить перетекание верхнего мира в нижний по семи подсистемам: память, проекты P00–P22, вкус, телефон, зеркала приложений, мир, перетекание. Без встречных вопросов, результат с readback владельцу Алексею.'})});
+    var j=await r.json();ok=!!j.ok;
+  }catch(e){ok=false}
+  if(ok){
+    btn.textContent='Гиперреальность делается';
+    said.innerHTML='Получила, Алексей. ☀️ Команда ушла в контур, линии исполняют. Миры сходятся — результат принесу с проверкой, спрашивать ничего не буду.';
+    document.getElementById('st-flow').textContent='Команда в контуре';
+    document.querySelectorAll('.sys')[6].classList.add('done');
+    document.querySelectorAll('.sys')[6].querySelector('.dot').textContent='✓';
+  }else{
+    btn.disabled=false;btn.textContent='Сделай Гиперреальность';
+    said.textContent='Связь моргнула — нажми ещё раз, ничего не потерялось.';
+  }
+};
+</script>
+</body></html>
