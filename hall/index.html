@@ -44,7 +44,7 @@ textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--
 .taste-label:active{transform:scale(.98)}
 .vis-input{position:absolute;width:1px;height:1px;opacity:0.01;overflow:hidden;z-index:-1}
 #thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px
+#thumbs img{width:64px;height:64px;object-fit:contain;background:#0a0a0c;border-radius:10px;border:1px
  solid var(--border)}
 #thumbs img.dis{filter:grayscale(.7) sepia(.2);border-color:var(--red)}
 #thumbs .vid{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#151720;border:1px solid var(--border);border-radius:10px}
@@ -62,11 +62,11 @@ textarea{flex:1;background:#151720;color:var(--platinum);border:1px solid var(--
 .rework{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .rw-pair{display:flex;gap:8px}
 .rw-pair a{flex:1;text-decoration:none;background:#151720;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:11px;color:var(--platinum)}
-.rw-pair img{width:100%;height:96px;object-fit:cover;display:block}
+.rw-pair img{width:100%;height:96px;object-fit:contain;background:#0a0a0c;display:block}
 .rw-pair span{display:block;padding:6px 8px}
 .gal{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .gal a{width:calc(50% - 5px);min-width:150px;display:block;text-decoration:none;color:var(--platinum);background:#151720;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px}
-.gal img{width:100%;height:110px;object-fit:cover;display:block}
+.gal img{width:100%;height:110px;object-fit:contain;background:#0a0a0c;display:block}
 .gal span{display:block;padding:8px 10px}
 .gr-fr
 ame{width:100%;height:640px;border:1px solid var(--border);border-radius:12px;background:#070709}
@@ -74,7 +74,7 @@ ame{width:100%;height:640px;border:1px solid var(--border);border-radius:12px;ba
 a.tile{display:flex;align-items:center;justify-content:space-between;padding:12px;margin-bottom:8px;background:#151720;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--platinum);font-size:14px;font-weight:600}
 a.tile:hover{border-color:var(--gold)}
 a.tile span{color:var(--muted);font-size:11px}
-</style>
+.gal img,.vitrine-grid img,.vitrine-grid .wide img{height:auto;aspect-ratio:auto}textarea{min-width:0}</style>
 <meta name="theme-color" content="#070709" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -82,7 +82,7 @@ a.tile span{color:var(--muted);font-size:11px}
 <meta name="apple-mobile-web-app-title" content="ЕДИНЫЙ ЗАЛ" />
 <link rel="apple-touch-icon" href="https://xugmijuwrntoquoxywaa.supabase.co/storage/v1/object/public/mir-files/falcon-world-clean/G-06-EXPORT/p06_result_lambo_nero_v1.jpg" />
 </head>
-<body>
+<body><nav style="display:flex;gap:14px;flex-wrap:wrap;padding:14px 18px;font-size:12px;letter-spacing:.18em"><a href="/" style="color:var(--gold,#c8a24a)">HYPERREALITY · ГЛАВНАЯ</a><a href="/blackbox/" style="color:#d8dce4">ДВЕРИ</a><a href="/magnet/" style="color:#d8dce4">МАГНИТ</a></nav>
 <header>
 <h1>СОВЕТ ДИРЕКТОРОВ (2 × GEMINI + MISTRAL) · ОБЩАЯ ПАМЯТЬ</h1>
 <span class="pill">✓ Вы уже внутри · Совет 3/3 · живые голоса · 4 контура вкуса · нуль кликов</span>
@@ -151,7 +151,7 @@ storage/v1/object/public/mir-files/p06/P06_HERO_RETOUCH_FINAL_20261204.png" targ
 <style>
 .vitrine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .vitrine-grid figure{margin:0;background:#0b0b0e;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.vitrine-grid img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.vitrine-grid img{width:100%;display:block;aspect-ratio:1/1;object-fit:contain;background:#0a0a0c}
 .vitrine-grid figcaption{padding:8px 10px;font-size:11px;color:var(--muted);line-height:1.4}
 .vitrine-grid .wide img{aspect-ratio:16/9}
 </style>

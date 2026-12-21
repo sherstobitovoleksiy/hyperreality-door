@@ -102,13 +102,13 @@
     background: #050608; border: 1px solid #1F2633; border-radius: 8px;
     padding: 12px; margin-top: 12px; font-size: 12px; color: #BFD0E0; overflow-x: auto;
   }
-</style>
+.one-btn{max-width:100%;white-space:normal;line-height:1.3}.sbtn{max-width:100%;white-space:normal;line-height:1.35}.badge{white-space:normal;text-align:center}@media(max-width:640px){.topbar{flex-direction:column;align-items:stretch}.whead{flex-wrap:wrap;gap:8px}}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <div>
-      <div class="kicker">NODE 0 · ВЛАД (АЛЕКСЕЙ ШЕРСТОБИТОВ) · 9 ПОРТОВ → 1 ПАСПОРТ · БЮДЖЕТ ФОНА 0.00 EUR</div>
+      <div class="kicker">NODE 0 · ВЛАДЕЛЕЦ · 1 = 1</div>
       <div class="title">ГИПЕРРЕАЛЬНОСТЬ V11.0 · ЕДИНЫЙ ПУЛЬТ ДВУХ МИРОВ И ОДНОЙ КНОПКИ</div>
     </div>
     <button class="one-btn" onclick="runHyperRealityOneButton()">⚡ СДЕЛАЙ ГИПЕРРЕАЛЬНОСТЬ · 1 = 1</button>
@@ -171,7 +171,7 @@
 
 <script>
 const coreEntities = [
-  "Вена (Node 0 · 48.22, 16.39)", "Украина (Корни · NOTAM)", "Перекоп / Армянск (Родители)",
+  "Вена (Node 0)", "Украина (Корни · NOTAM)", "Семья",
   "Констанца—Севилья (P12)", "Израиль / Левант (Коридор)", "Дубай (P06 KINGDOM)",
   "Италия / Франция (OEM & Safran)", "Ночной транзит ЕС (P13)",
   "P00 Memory OS & Одна кнопка", "P01 Генеративная реальность", "P02 Structural Falcon D1-128",
@@ -179,15 +179,15 @@ const coreEntities = [
   "P06 Королевство Shell", "P07 Ice Caviar", "P08 Real Result Care", "P09 Пазлбук",
   "P10 Black Box Market", "P11 Reserve Air", "P14 Коридор желаний", "P15 Страхование обещаний",
   "P16 Верификация R=D⊕C", "P17 Data Router", "P18 Аудит GDPR (изолирован)",
-  "P19 Вкус Алексея", "P20 InterContinental Klimt", "P21 MIRA (52 поля, приватно)",
+  "P19 Вкус Алексея", "P20 InterContinental Klimt", "P21 MIRA",
   "P22 Personal Angel & Круг", "iPhone + Mac 0м (Face ID)", "Google AI Ultra 20TB + Antigravity",
   "ChatGPT (4 профиля, 0 кронов)", "Mistral / Sol (S2S)", "Meta Muse VM + WhatsApp",
   "thehyperreality.com (/magnet/ /one/ /id/)", "Google Calendar Вены"
 ];
 
 const stepsData = [
-  ["1. Идентичность 9 → 1", "Склейка 9 почт, 4 доменов и Face ID в Node 0 (энтропия 0.0 бит, w = 1)", "PASS · 1 = 1"],
-  ["2. Приём сигналов D1–D128", "Чтение дельты приложений, 13 листов Мастер-книги (3 526 ячеек) и почты", "PASS · 92.1x fold"],
+  ["1. Идентичность 9 → 1", "Все идентификаторы владельца — один узел Node 0 (w = 1)", "PASS · 1 = 1"],
+  ["2. Приём сигналов D1–D128", "Чтение сигналов контура", "PASS · 92.1x fold"],
   ["3. Авто-синтез 7 слоёв графов", "Операторы O1–O6 строят недостающие подграфы и 253/253 пар проектов", "PASS · λ₂ = 2.9319"],
   ["4. Сборка Верхнего Мира", "Все 4 линии ИИ синхронизированы через паспорт V10.5/V11 без часовых кронов", "PASS · Γ = 0"],
   ["5. Перетягивание вниз (κ)", "Обход нижних блоков через Falcon World, GitHub Pages, Calendar и МАГНИТ v8", "PASS · λ₂ = 0.7274"],
@@ -229,7 +229,7 @@ function runHyperRealityOneButton() {
   document.getElementById("m-state").textContent = "1 = 1 · СИНХРОНИЗИРОВАНО";
   document.getElementById("graph-log").textContent = JSON.stringify({
     command: "СДЕЛАЙ_ГИПЕРРЕАЛЬНОСТЬ",
-    owner_root: "NODE-0-VLAD (Aleksey Sherstobitov, w=1, u=0)",
+    owner_root: "NODE-0 (w=1, u=0)",
     timestamp_utc: ts,
     paired_worlds: { upper_hyperreality_gamma: 0.0, lower_reality_pulled: true, paired_nodes: pairCount * 2 },
     fiedler_lambda2_multiplex: 0.7274,
@@ -252,7 +252,7 @@ function spawnGraphNode() {
     created_upper_node: "HR-" + pairCount + " (" + val + ")",
     created_lower_twin: "LOW-" + pairCount + " (" + val + ")",
     graph_family: layer,
-    route_pull_down: "NODE-0-VLAD -> HR-" + pairCount + " (w=1.0) -> VERTICAL_BRIDGE (kappa=0.95) -> LOW-" + pairCount,
+    route_pull_down: "NODE-0 -> HR-" + pairCount + " (w=1.0) -> VERTICAL_BRIDGE (kappa=0.95) -> LOW-" + pairCount,
     reflection_readback: "1 = 1 · СОСТОЯНИЕ ПЕРЕТЯНУТО В РЕАЛЬНОСТЬ"
   }, null, 2);
   inp.value = "";

@@ -7,7 +7,7 @@
 :root{--bg:#050507;--gold:#c9a449;--goldline:rgba(201,164,73,.55);--pl:#eef0f4;--mut:#a7adb9}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--pl);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:88px 20px 36px;background-color:#141419;background-size:cover;background-position:center}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:88px 20px 36px;background-color:#141419;background-size:100% auto;background-repeat:no-repeat;background-position:center}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.55),transparent 30%,transparent 40%,rgba(5,5,7,.94) 88%)}
 .hero>*{position:relative;z-index:2}
 .top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
@@ -47,14 +47,14 @@ h2{font-size:clamp(28px,7vw,42px);margin:0 0 8px;font-weight:620;line-height:1.1
     <div class="metric"><div class="n">52</div><div class="l">узла в сети</div></div>
     <div class="metric"><div class="n">332</div><div class="l">связи между ними</div></div>
     <div class="metric"><div class="n">1</div><div class="l">целая сеть, висячих узлов нет</div></div>
-    <div class="metric"><div class="n">253 / 253</div><div class="l">межпроектных связей синтезировано</div></div>
+    <div class="metric"><div class="n">253/253</div><div class="l">межпроектных связей синтезировано</div></div>
   </div>
 </section>
 <section>
   <h2>Точки на карте</h2>
   <p class="sub">Каждая точка — узел со своим идентификатором. В зеркале все связаны, перетекание идёт по графу само.</p>
   <div class="grid"><div class="node on"><div class="t">Вена</div><div class="id mono">HR-CITY-VIENNA</div><div class="f">Дом и центр сейчас. Отсюда расходятся все маршруты.</div></div>
-<div class="node on"><div class="t">Киев · Украина</div><div class="id mono">HR-CITY-KYIV</div><div class="f">Родители и дом. Связь целая.</div></div>
+<div class="node on"><div class="t">Киев · Украина</div><div class="id mono">HR-CITY-KYIV</div><div class="f">Дом и корни. Связь целая.</div></div>
 <div class="node on"><div class="t">Крым · Перекоп</div><div class="id mono">HR-REGION-CRIMEA</div><div class="f">Точка на карте внутри зеркала, связана с Киевом и Веной.</div></div>
 <div class="node on"><div class="t">Констанца — Севилья</div><div class="id mono">HR-CORRIDOR-CONSTANTA-SEVILLE</div><div class="f">Воздушный коридор P12, запад — восток одной линией.</div></div>
 <div class="node on"><div class="t">Левант</div><div class="id mono">HR-REGION-LEVANT</div><div class="f">Восточное Средиземноморье в графе маршрутов.</div></div>

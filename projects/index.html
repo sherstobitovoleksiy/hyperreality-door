@@ -10,7 +10,7 @@ a{color:inherit;text-decoration:none}
 nav.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:11px;text-shadow:0 1px 12px #000}
 nav.top .links a{margin-left:16px;color:#d8dce4}nav.top a:active{color:var(--gold)}
 nav.solid{position:static;border-bottom:1px solid rgba(255,255,255,.08)}
-.ph{background-color:#141419;background-size:cover;background-position:center}
+.ph{background-color:#0a0a0c;background-size:contain;background-repeat:no-repeat;background-position:center}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 20px 40px}
 .hero::after,.door::after,.bigcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.45),transparent 32%,transparent 45%,rgba(5,5,7,.88) 88%)}
 .hero>*{position:relative;z-index:2}
@@ -54,7 +54,7 @@ h2{font-size:clamp(28px,7vw,44px);margin:0 0 8px;font-weight:620;line-height:1.1
 .pcard .d{color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:6px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
-.gal img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.1);display:block;background:#141419}
+.gal img{width:100%;height:280px;object-fit:contain;border-radius:16px;border:1px solid rgba(255,255,255,.1);display:block;background:#141419}
 @media(min-width:760px){.gal img{height:220px}}
 form .fld{margin-bottom:14px}
 label{display:block;color:var(--mut);font-size:12px;margin:0 0 8px}
@@ -67,7 +67,7 @@ textarea{min-height:120px;resize:vertical}
 footer{max-width:1100px;margin:48px auto 0;padding:20px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{margin-left:14px}
 .small{color:var(--mut);font-size:13px;line-height:1.6}
-</style></head><body>
+nav.top{flex-wrap:wrap;gap:8px 10px}nav.top .links{display:flex;flex-wrap:wrap;gap:6px 12px}nav.top .links a{margin-left:0;padding:10px 2px}</style></head><body>
 
 <nav class="top mono"><a href="/">HyperReality</a><span class="links"><a href="/market/">Market</a><a href="/kingdom/">Kingdom</a><a href="/magnet/">Магнит</a><a href="/admin/">Владелец</a></span></nav>
 <header class="hero ph" data-photo="crown" style="min-height:72svh">

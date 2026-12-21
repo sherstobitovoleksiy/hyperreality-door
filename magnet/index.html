@@ -22,7 +22,7 @@ button.main{width:100%;height:56px;border-radius:14px;background:linear-gradient
 .consent-box p{color:#B9BEC9;font-size:14px;line-height:1.55}
 label.check{display:flex;gap:12px;align-items:flex-start;background:#050506;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;cursor:pointer;font-size:14px;line-height:1.45}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
-#enterBtn{width:100%;height:54px;border-radius:12px;border:1px solid var(--goldline);background:#121217;color:var(--plat);letter-spacing:.12em;cursor:pointer}
+#enterBtn{position:sticky;bottom:0;width:100%;height:54px;border-radius:12px;border:1px solid var(--goldline);background:#121217;color:var(--plat);letter-spacing:.12em;cursor:pointer}
 #enterBtn:disabled{opacity:.35;cursor:not-allowed}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--goldline);border-radius:999px;padding:8px 16px;font-size:12px;opacity:0;transition:.2s;z-index:60;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{border:1px solid rgba(255,255,255,.14);background:#0B0B0E;color:#B9BEC9;border-radius:999px;padding:6px 11px;font-size:11px;cursor:pointer}.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,164,73,.08)}.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.apps button{height:42px;border-radius:10px;background:#0B0B0E;border:1px solid rgba(201,164,73,.35);color:var(--plat);font-size:11px;letter-spacing:.08em;cursor:pointer}.small{font-size:11px;color:var(--slate);line-height:1.5}
@@ -286,46 +286,31 @@ enterBtn.onclick=async()=>{_enter3&&_enter3();await prefsFingerprint();createCom
 const _renderChips2=renderChips;
 renderChips=function(){_renderChips2();setTimeout(()=>{if(S.entered)createComponentNode()},60)};
 
-// --- v8: node written to Supabase graph on consent (fn_hyperreality_join, idempotent) ---
-const SB_URL='https://xugmijuwrntoquoxywaa.supabase.co';
-const SB_PUB='sb_publishable_MKsByv_skk5i1ST7pCyi9w__yhpSSin'; // publishable client key, public by design; anon has execute-only on the RPC
-let nodeTimer=null,nodeSentFp=null,nodeDbId=null;
+// --- v7: node auto-registered in the contour on consent (no key, no gear) ---
+let nodeTimer=null,nodeSentFp=null;
 async function sendNodeToContour(){
   if(!S.entered||!S.componentId)return;
+  const payload={id:S.componentId,pole:S.pole,mode:S.zone,prefs_hash:S.fp||null,
+    prefs:[...S.prefs].sort(),consent:{version:'magnet-v7',at:new Date().toISOString(),
+    scope:['pole','mode','prefs','prefs_hash']}};
   let el=document.getElementById('nodeLine');
   if(!el){el=document.createElement('div');el.id='nodeLine';el.className='mono';
     el.style.cssText='font-size:10px;letter-spacing:.08em;margin:-4px 0 10px;line-height:1.6';
     document.getElementById('compLine').after(el)}
   try{
-    const r=await fetch(SB_URL+'/rest/v1/rpc/fn_hyperreality_join',{
-      method:'POST',headers:{'Content-Type':'application/json','apikey':SB_PUB,'Authorization':'Bearer '+SB_PUB},
-      body:JSON.stringify({p_person:S.componentId,p_consent:true})});
-    const j=await r.json();
-    if(r.ok&&typeof j==='string'&&j.startsWith('HR-')){nodeDbId=j;nodeSentFp=S.fp||'';
-      el.style.color='var(--gold)';
-      el.textContent='\u2713 NODE '+j+' WRITTEN TO HYPERREALITY GRAPH \u00b7 edge desired from HR-OWNER-ALEXEY';
-      live.textContent='\u25cf VIENNA \u00b7 NODE LIVE IN SUPABASE GRAPH';
-      return;
-    }
-    throw new Error('rpc not ok');
-  }catch(e){/* honest fallback: contour bridge, then local */}
-  try{
-    const payload={id:S.componentId,pole:S.pole,mode:S.zone,prefs_hash:S.fp||null,
-      prefs:[...S.prefs].sort(),consent:{version:'magnet-v8',at:new Date().toISOString(),
-      scope:['pole','mode','prefs','prefs_hash']}};
-    const r=await fetch(SB_URL+'/functions/v1/falcon-open-room',{
+    const r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({actor:'magnet',source_room:'magnet',
-        content:'HYPERREALITY_NODE v8 '+JSON.stringify(payload)})});
+        content:'HYPERREALITY_NODE v7 '+JSON.stringify(payload)})});
     const j=await r.json();
     if(j&&j.ok===true){nodeSentFp=S.fp||'';
       el.style.color='var(--gold)';
-      el.textContent='\u2713 NODE '+S.componentId+' ACCEPTED BY CONTOUR (routed) \u00b7 graph write pending';
-      live.textContent='\u25cf VIENNA \u00b7 NODE LIVE IN CONTOUR';
+      el.textContent='✓ NODE '+S.componentId+' CREATED IN HYPERREALITY · contour accepted (routed)';
+      live.textContent='● VIENNA • NODE LIVE IN CONTOUR';
     }else throw new Error('not ok');
   }catch(e){el.style.color='var(--slate)';
-    el.textContent='NODE '+S.componentId+' \u00b7 LOCAL MODE \u2014 contour unreachable, graph works on this phone';
-    live.textContent='\u25cf VIENNA \u00b7 LOCAL GRAPH';}
+    el.textContent='NODE '+S.componentId+' · LOCAL MODE — contour unreachable, graph works on this phone';
+    live.textContent='● VIENNA • LOCAL GRAPH';}
 }
 function queueNodeSend(){clearTimeout(nodeTimer);nodeTimer=setTimeout(sendNodeToContour,500)}
 const _enter4=enterBtn.onclick;
