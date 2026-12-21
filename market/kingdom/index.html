@@ -1,0 +1,57 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Kingdom of Shell · коллекция · Black Box Market</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07080a;color:#eee7d8;font:16px/1.55 Georgia,serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 70px}a{color:#e8c887}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#c9a45c;font:12px system-ui}
+h1{font-size:clamp(38px,9vw,84px);line-height:.98;margin:14px 0;font-weight:normal}
+.lead{max-width:720px;color:#cfc7b4;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:28px 0}
+.card{display:block;border:1px solid #4a3d24;background:#101114;padding:18px;text-decoration:none}
+.card span{display:block;font-size:20px;color:#f3e5c3}.card small{color:#9d9688;font-family:system-ui}
+nav{position:sticky;top:0;background:#07080af2;padding:12px 0;z-index:5;border-bottom:1px solid #332b1c}
+button,input,select{background:#15161a;color:#eee;border:1px solid #55462a;padding:10px;font:15px system-ui;max-width:100%}
+button.on{background:#e8c887;color:#111}input{width:min(420px,100%)}
+h2{font-size:clamp(28px,6vw,48px);font-weight:normal;margin:52px 0 6px}
+.note{color:#aaa28f;max-width:760px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px;margin-top:18px}
+figure{margin:0;background:#0e0f12;border:1px solid #2b271e}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#050506}
+figcaption{padding:12px 14px 16px;background:#0e0f12}figcaption b{display:block;font-weight:normal;color:#f0e4c8;overflow-wrap:anywhere}
+figcaption small{color:#99917f;font-family:system-ui}figcaption a{font-family:system-ui;font-size:14px}
+.doc{padding:12px 0;border-bottom:1px solid #29241a;overflow-wrap:anywhere}.doc small{display:block;color:#99917f;font-family:system-ui}
+.count{color:#c9a45c;font-family:system-ui}
+</style><div class=wrap>
+<div class=eyebrow>Black Box Market · Kingdom of Shell</div>
+<h1>Королевство<br>в одной комнате</h1>
+<p class=lead>Все документы и картинки коллекции видимы здесь. Отметки вкуса взяты из папок Алексея: что нравится — правильно, что не нравится — неправильно, где идея верна — доработать цвет и довести.</p>
+<div class=grid><a class=card href="https://drive.google.com/file/d/114GRv_uXyMP2Srxqkg02hYAtc_KwaEpM/view?usp=drivesdk"><span>Визуальная книга · 65 страниц</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/file/d/1YgiCbBxf55nodTWUNJHgEjvW2q6mKA4G/view?usp=drivesdk"><span>Галерея с поиском · 591 изображение</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/file/d/1FKUPYllXwO-Rwgon5KLvq6PFimf6a6eJ/view?usp=drivesdk"><span>Единый реестр · 1 821 ссылка</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/file/d/1BRhUHWZdTvfUdUrb-HaaHrX6wLfViopz/view?usp=drivesdk"><span>Внутренний архив документов · 29 файлов</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/file/d/1BmyOTu5-ruuwcVjmYb_FvbdbWin9jThb/view?usp=drivesdk"><span>Оригиналы картинок · часть 1</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/file/d/1l0jsZd4h0QAYwtQiRXAtfyGmL0xoiDRN/view?usp=drivesdk"><span>Оригиналы картинок · часть 2</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/file/d/1Cg8qo-scB6apZwkqOlFXvMY28tUMWEQV/view?usp=drivesdk"><span>Оригиналы картинок · часть 3</span><small>открыть в Drive</small></a><a class=card href="https://drive.google.com/drive/folders/1DILwhMBE5tni0AO53D2NiRShtlbfbu7I"><span>Папка Kingdom of Shell</span><small>открыть в Drive</small></a></div>
+<nav>
+<button data-f="Нравится">Правильные · 62</button>
+<button data-f="Не нравится">Неправильные · 13</button>
+<button data-f="Доработать цвет">Доработать · 23</button>
+<button data-f="">Все картинки · 591</button>
+<button data-f="__docs">Документы · 1 821</button>
+<input id=q type=search placeholder="Поиск: название, раздел, код">
+</nav>
+<h2 id=title>Правильные</h2><p class=note id=note></p><p class=count id=count></p>
+<main id=out class=photos></main>
+<p class=note style="margin-top:50px">Мастер-документ V8 на 826 страниц упомянут в отчёте линии; отдельной ссылки в реестре коллекции не нашлось — честный ноль, ищем в архиве документов. Полнота исторических генераций ChatGPT не подтверждена: отдельная веб-галерея требует авторизации.</p>
+</div>
+<script src="data1.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="data4.js"></script><script src="data5.js"></script><script src="data6.js"></script><script src="docs.js"></script><script>
+const photos=window.__p;const docs=window.__d;
+const out=document.getElementById('out'),q=document.getElementById('q'),title=document.getElementById('title'),note=document.getElementById('note'),count=document.getElementById('count');
+let filter='Нравится';
+const notes={'Нравится':'Понравившиеся Алексею референсы вкуса. Это правильные кадры: на них равняемся.','Не нравится':'Отвергнутые варианты и антивкус. Это неправильные кадры: так не делаем.','Доработать цвет':'Идея нравится, цвет и доведение — нет. Переделать и довести до уровня правильных.','':'Все 591 изображение галереи, точные повторы объединены.','__docs':'Единый реестр: 1 821 ссылка — документы, фото, видео, архивы и папки.'};
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+ const needle=q.value.toLowerCase();title.textContent=filter==='__docs'?'Документы и реестр':(filter||'Все картинки');note.textContent=notes[filter]||'';
+ if(filter==='__docs'){out.className='';const r=docs.filter(d=>d.join(' ').toLowerCase().includes(needle));count.textContent=r.length+' из 1 821';
+  out.innerHTML=r.slice(0,600).map(d=>`<div class=doc><a href="${esc(d[1])}">${esc(d[0])}</a><small>${esc(d[3])} · ${esc(d[2]||'без раздела')} · ${esc(d[4])}</small></div>`).join('')+(r.length>600?'<p class=note>Показаны первые 600 — уточни поиск.</p>':'');return}
+ out.className='photos';const r=photos.filter(p=>(!filter||p[3]===filter)&&(p[0]+' '+p[1]+' '+p[3]).toLowerCase().includes(needle));
+ count.textContent=r.length+' кадров';
+ out.innerHTML=r.map(p=>`<figure><img loading=lazy src="data:image/jpeg;base64,${p[4]}" alt=""><figcaption><b>${esc(p[1])}</b><small>${esc(p[0])} · ${esc(p[3])}</small><br><a href="${esc(p[2])}">открыть исходник</a></figcaption></figure>`).join('');
+}
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.querySelector('button[data-f="Нравится"]').classList.add('on');
+q.oninput=render;render();
+</script></html>
