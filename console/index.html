@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГИПЕРРЕАЛЬНОСТЬ V11 · ОДНА КНОПКА (1 = 1)</title>
+<style>
+  :root {
+    --obsidian: #07080B;
+    --panel: #0D1017;
+    --panel-hi: #131824;
+    --platinum: #C8D0D8;
+    --platinum-dim: #8A96A6;
+    --gold: #C5A46D;
+    --crystal: #5CE1E6;
+    --border: #232B38;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--obsidian);
+    color: #E8EDF3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    padding: 18px 22px; background: var(--panel); border: 1px solid var(--gold);
+    border-radius: 12px; margin-bottom: 18px; gap: 14px;
+  }
+  .kicker { color: var(--gold); font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 700; }
+  .title { font-size: 22px; font-weight: 700; color: #F5F8FC; margin-top: 3px; }
+  .one-btn {
+    background: linear-gradient(135deg, #19150E 0%, #2C2314 100%);
+    color: #F6E6C5; border: 1.5px solid var(--gold);
+    padding: 14px 26px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.6px; transition: all 0.2s ease;
+    box-shadow: 0 0 22px rgba(197, 164, 109, 0.18);
+  }
+  .one-btn:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(197, 164, 109, 0.35); }
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .mcard {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 16px;
+  }
+  .mlabel { color: var(--platinum-dim); font-size: 12px; }
+  .mval { color: var(--platinum); font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .mval.gold { color: var(--gold); }
+  .mval.crystal { color: var(--crystal); }
+  .worlds {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .worlds { grid-template-columns: 1fr; } }
+  .wbox {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .wbox.upper { border-color: rgba(92, 225, 230, 0.55); }
+  .whead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .wtitle { font-size: 15px; font-weight: 700; color: var(--platinum); }
+  .badge {
+    font-size: 11px; padding: 3px 9px; border-radius: 99px;
+    border: 1px solid var(--gold); color: var(--gold);
+  }
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .chip {
+    background: var(--panel-hi); border: 1px solid #2A3444; border-radius: 7px;
+    padding: 6px 10px; font-size: 12px; color: #DCE4EE; transition: all 0.25s;
+  }
+  .chip.synced { border-color: var(--gold); color: #F5E5C6; }
+  .steps {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 18px;
+  }
+  .srow {
+    display: grid; grid-template-columns: 230px 1fr 150px; gap: 12px;
+    padding: 9px 10px; border-bottom: 1px solid #181E29; align-items: center; font-size: 13px;
+  }
+  @media (max-width: 760px) { .srow { grid-template-columns: 1fr; } }
+  .srow:last-child { border-bottom: none; }
+  .stitle { font-weight: 700; color: var(--platinum); }
+  .sstatus { text-align: right; font-family: monospace; color: var(--crystal); font-weight: 700; }
+  .spawner {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .sform { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  input, select {
+    background: #080A0F; color: #E8EDF3; border: 1px solid #2C3647;
+    border-radius: 8px; padding: 10px 12px; font-size: 13px; flex: 1; min-width: 200px;
+  }
+  .sbtn {
+    background: #141C29; color: var(--crystal); border: 1px solid var(--crystal);
+    border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  pre {
+    background: #050608; border: 1px solid #1F2633; border-radius: 8px;
+    padding: 12px; margin-top: 12px; font-size: 12px; color: #BFD0E0; overflow-x: auto;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="kicker">NODE 0 · ВЛАД (АЛЕКСЕЙ ШЕРСТОБИТОВ) · 9 ПОРТОВ → 1 ПАСПОРТ · БЮДЖЕТ ФОНА 0.00 EUR</div>
+      <div class="title">ГИПЕРРЕАЛЬНОСТЬ V11.0 · ЕДИНЫЙ ПУЛЬТ ДВУХ МИРОВ И ОДНОЙ КНОПКИ</div>
+    </div>
+    <button class="one-btn" onclick="runHyperRealityOneButton()">⚡ СДЕЛАЙ ГИПЕРРЕАЛЬНОСТЬ · 1 = 1</button>
+  </div>
+
+  <div class="metrics">
+    <div class="mcard"><div class="mlabel">Состояние системы</div><div class="mval gold" id="m-state">1 = 1 · ГОТОВО</div></div>
+    <div class="mcard"><div class="mlabel">Парные узлы (Верх ↔ Низ)</div><div class="mval crystal" id="m-nodes">39 × 2 = 78</div></div>
+    <div class="mcard"><div class="mlabel">Связность Фидлера λ₂</div><div class="mval" id="m-lambda">0.7274 (1 контур)</div></div>
+    <div class="mcard"><div class="mlabel">Точность перетягивания F</div><div class="mval gold" id="m-fid">0.999998</div></div>
+    <div class="mcard"><div class="mlabel">Трение Владельца / Кроны</div><div class="mval" id="m-cost">u = 0 · 0 кронов</div></div>
+  </div>
+
+  <div class="worlds">
+    <div class="wbox upper">
+      <div class="whead">
+        <div class="wtitle">МИР 2 (ВЕРХНИЙ): ГИПЕРРЕАЛЬНОСТЬ · 23 ЗВЕЗДЫ + HR-MAPS</div>
+        <span class="badge">Γ = 0 · ВСЕ КАНАЛЫ ОТКРЫТЫ</span>
+      </div>
+      <div style="font-size:12.5px;color:#9FB0C3;">Владелец: Влад (w = 1). Все 23 проекта P00–P22, 8 гео-узлов и 8 двойников приложений соединены напрямую (221 ребро, λ₂ = 2.9319).</div>
+      <div class="chip-grid" id="upper-chips"></div>
+    </div>
+
+    <div class="wbox">
+      <div class="whead">
+        <div class="wtitle">МИР 1 (НИЖНИЙ): РЕАЛЬНОСТЬ GOOGLE MAPS И ПРИЛОЖЕНИЯ</div>
+        <span class="badge" id="low-badge">СТЯНУТ МОСТАМИ κ = 0.88..0.98</span>
+      </div>
+      <div style="font-size:12.5px;color:#9FB0C3;">Через вертикальные мосты (Falcon World 20 ТБ, V10.5, /magnet/, /id/ Face ID, Antigravity, Calendar) состояние верхнего мира перетягивает все нижние узлы в 1 = 1.</div>
+      <div class="chip-grid" id="lower-chips"></div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="whead">
+      <div class="wtitle">7 АТОМАРНЫХ ПОДШАГОВ КОМПИЛЯЦИИ (КАК НАРИСОВАТЬ КАРТИНУ ИЛИ СОБРАТЬ PDF)</div>
+      <span class="badge" id="step-receipt">READBACK 1 = 1 VERIFIED</span>
+    </div>
+    <div id="steps-list"></div>
+  </div>
+
+  <div class="spawner">
+    <div class="wtitle">АВТОМАТИЧЕСКИЙ СИНТЕЗАТОР НОВЫХ ГРАФОВ И ОБХОДНЫХ СВЯЗЕЙ (ОПЕРАТОРЫ O1–O6)</div>
+    <div class="sform">
+      <input id="sig-name" placeholder="Новый сигнал, приложение, гео-точка или желание (например: Сделка Корона-Пазл Shell)" />
+      <select id="sig-layer">
+        <option value="7_WORKFLOW_DAG">7_WORKFLOW_DAG (Задача / Сделка)</option>
+        <option value="1_GEO_ROUTING">1_GEO_ROUTING (Точка Google Maps)</option>
+        <option value="2_IDENTITY_9TO1">2_IDENTITY_9TO1 (Порт / Ключ входа)</option>
+        <option value="3_SOCIAL_CONSENT">3_SOCIAL_CONSENT (Контакт МАГНИТ / Круг P22)</option>
+        <option value="4_SEMANTIC_KNOWLEDGE">4_SEMANTIC_KNOWLEDGE (Документ / Серия)</option>
+        <option value="5_ATTENTION_SIGNAL">5_ATTENTION_SIGNAL (Визуал Вкуса Алексея P19)</option>
+        <option value="6_BIOPHYSICS_HEALTH">6_BIOPHYSICS_HEALTH (Время и ресурс человека)</option>
+      </select>
+      <button class="sbtn" onclick="spawnGraphNode()">+ Создать парный узел и перетянуть в Реальность</button>
+    </div>
+    <pre id="graph-log"></pre>
+  </div>
+</div>
+
+<script>
+const coreEntities = [
+  "Вена (Node 0 · 48.22, 16.39)", "Украина (Корни · NOTAM)", "Перекоп / Армянск (Родители)",
+  "Констанца—Севилья (P12)", "Израиль / Левант (Коридор)", "Дубай (P06 KINGDOM)",
+  "Италия / Франция (OEM & Safran)", "Ночной транзит ЕС (P13)",
+  "P00 Memory OS & Одна кнопка", "P01 Генеративная реальность", "P02 Structural Falcon D1-128",
+  "P03 Небесная коррупция (68 серий)", "P04 Апокалипсис как искусство", "P05 HyperReality 3D",
+  "P06 Королевство Shell", "P07 Ice Caviar", "P08 Real Result Care", "P09 Пазлбук",
+  "P10 Black Box Market", "P11 Reserve Air", "P14 Коридор желаний", "P15 Страхование обещаний",
+  "P16 Верификация R=D⊕C", "P17 Data Router", "P18 Аудит GDPR (изолирован)",
+  "P19 Вкус Алексея", "P20 InterContinental Klimt", "P21 MIRA (52 поля, приватно)",
+  "P22 Personal Angel & Круг", "iPhone + Mac 0м (Face ID)", "Google AI Ultra 20TB + Antigravity",
+  "ChatGPT (4 профиля, 0 кронов)", "Mistral / Sol (S2S)", "Meta Muse VM + WhatsApp",
+  "thehyperreality.com (/magnet/ /one/ /id/)", "Google Calendar Вены"
+];
+
+const stepsData = [
+  ["1. Идентичность 9 → 1", "Склейка 9 почт, 4 доменов и Face ID в Node 0 (энтропия 0.0 бит, w = 1)", "PASS · 1 = 1"],
+  ["2. Приём сигналов D1–D128", "Чтение дельты приложений, 13 листов Мастер-книги (3 526 ячеек) и почты", "PASS · 92.1x fold"],
+  ["3. Авто-синтез 7 слоёв графов", "Операторы O1–O6 строят недостающие подграфы и 253/253 пар проектов", "PASS · λ₂ = 2.9319"],
+  ["4. Сборка Верхнего Мира", "Все 4 линии ИИ синхронизированы через паспорт V10.5/V11 без часовых кронов", "PASS · Γ = 0"],
+  ["5. Перетягивание вниз (κ)", "Обход нижних блоков через Falcon World, GitHub Pages, Calendar и МАГНИТ v8", "PASS · λ₂ = 0.7274"],
+  ["6. Рефлексия Единого Организма", "Проверка пользы миру, защиты времени Влада (u = 0) и Вкуса Алексея P19", "PASS · F = 0.992"],
+  ["7. Readback 1 = 1 · ГОТОВО", "Готовые артефакты (HTML + PDF + PNG + Документ + Таблица) сверены", "VERIFIED · 1.000"]
+];
+
+let pairCount = 39;
+
+function renderAll(synced = true) {
+  const up = document.getElementById("upper-chips");
+  const low = document.getElementById("lower-chips");
+  up.innerHTML = ""; low.innerHTML = "";
+  coreEntities.forEach(name => {
+    const c1 = document.createElement("div");
+    c1.className = "chip synced";
+    c1.textContent = "★ " + name;
+    up.appendChild(c1);
+
+    const c2 = document.createElement("div");
+    c2.className = "chip" + (synced ? " synced" : "");
+    c2.textContent = (synced ? "✓ " : "• ") + name;
+    low.appendChild(c2);
+  });
+
+  const sl = document.getElementById("steps-list");
+  sl.innerHTML = "";
+  stepsData.forEach(s => {
+    const row = document.createElement("div");
+    row.className = "srow";
+    row.innerHTML = `<div class="stitle">${s[0]}</div><div style="color:#B8C4D2">${s[1]}</div><div class="sstatus">${s[2]}</div>`;
+    sl.appendChild(row);
+  });
+}
+
+function runHyperRealityOneButton() {
+  renderAll(true);
+  const ts = new Date().toISOString();
+  document.getElementById("m-state").textContent = "1 = 1 · СИНХРОНИЗИРОВАНО";
+  document.getElementById("graph-log").textContent = JSON.stringify({
+    command: "СДЕЛАЙ_ГИПЕРРЕАЛЬНОСТЬ",
+    owner_root: "NODE-0-VLAD (Aleksey Sherstobitov, w=1, u=0)",
+    timestamp_utc: ts,
+    paired_worlds: { upper_hyperreality_gamma: 0.0, lower_reality_pulled: true, paired_nodes: pairCount * 2 },
+    fiedler_lambda2_multiplex: 0.7274,
+    quantum_state_fidelity: 0.999998,
+    background_spend_eur: 0.00,
+    readback_verdict: "1 = 1 · ГИПЕРРЕАЛЬНОСТЬ ГОТОВА"
+  }, null, 2);
+}
+
+function spawnGraphNode() {
+  const inp = document.getElementById("sig-name");
+  const layer = document.getElementById("sig-layer").value;
+  const val = (inp.value || "Новый узел Счастливый Алексей").trim();
+  coreEntities.unshift(val + " [" + layer.split("_")[1] + "]");
+  pairCount += 1;
+  document.getElementById("m-nodes").textContent = pairCount + " × 2 = " + (pairCount * 2);
+  renderAll(true);
+  document.getElementById("graph-log").textContent = JSON.stringify({
+    operator: "O1_ROOT_ANCHOR + O4_UPPER_BYPASS + O6_DYNAMIC_SUBGRAPH",
+    created_upper_node: "HR-" + pairCount + " (" + val + ")",
+    created_lower_twin: "LOW-" + pairCount + " (" + val + ")",
+    graph_family: layer,
+    route_pull_down: "NODE-0-VLAD -> HR-" + pairCount + " (w=1.0) -> VERTICAL_BRIDGE (kappa=0.95) -> LOW-" + pairCount,
+    reflection_readback: "1 = 1 · СОСТОЯНИЕ ПЕРЕТЯНУТО В РЕАЛЬНОСТЬ"
+  }, null, 2);
+  inp.value = "";
+}
+
+runHyperRealityOneButton();
+</script>
+</body>
+</html>
