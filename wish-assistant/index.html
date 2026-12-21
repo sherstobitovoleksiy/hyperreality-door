@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyperReality · Личный Ангел и Хеш Желания (P22 · V13.4)</title>
+<style>
+  :root {
+    --obsidian: #06070A;
+    --card: #0C0F16;
+    --card-hi: #121722;
+    --platinum: #E8EEF5;
+    --muted: #95A2B3;
+    --gold: #C5A46D;
+    --crystal: #5CE1E6;
+    --line: #1E2634;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--obsidian);
+    color: var(--platinum);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.48;
+    padding: 16px 14px 86px;
+    min-height: 100vh;
+  }
+  .shell { max-width: 720px; margin: 0 auto; }
+  .route-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 6px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .pill.active {
+    border-color: var(--gold);
+    color: #F5E6C8;
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #FFFFFF;
+    margin: 6px 0 8px;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: #090C12;
+    border: 1px solid var(--line);
+    color: var(--platinum);
+  }
+  .badge.gold { border-color: var(--gold); color: var(--gold); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 15px;
+    color: #F5E6C8;
+    margin-bottom: 8px;
+  }
+  .stage-list { display: grid; gap: 8px; }
+  .stage {
+    background: var(--card-hi);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .stage.current { border-color: var(--gold); }
+  .stage-title { font-size: 13px; font-weight: 700; color: var(--platinum); }
+  .stage-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .consent-grid { display: grid; gap: 8px; margin-top: 6px; }
+  label.toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--card-hi);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  label.toggle input { margin-top: 2px; accent-color: #C5A46D; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .chip {
+    background: var(--card-hi);
+    border: 1px solid #283244;
+    color: var(--platinum);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chip.sel {
+    background: #1E1910;
+    border-color: var(--gold);
+    color: #F7E7C6;
+  }
+  .cta {
+    width: 100%;
+    background: linear-gradient(135deg, #1B160E 0%, #2E2414 100%);
+    color: #F7E7C6;
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .hash-box {
+    background: #050609;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px;
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--crystal);
+    word-break: break-all;
+  }
+  .note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #080A0F;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 9px 8px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .nav-item {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .nav-item.active { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="route-pills">
+    <div class="pill active">1 · Корона</div>
+    <div class="pill">2 · Дверь P22</div>
+    <div class="pill">3 · Ключ 1=1</div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">P22 · ЛИЧНЫЙ АНГЕЛ &amp; ЦЕНТР ИСПОЛНЕНИЯ ЖЕЛАНИЙ</div>
+    <h1>Делегированное общение и Хеш Желания</h1>
+    <p class="sub">Честное представление ассистента, живой звонок только после взаимной договорённости и криптографический хеш предпочтений без передачи личных данных наружу.</p>
+    <div class="status-strip">
+      <span class="badge gold">Готовность контура: 46/53 (86,79%)</span>
+      <span class="badge">Личных данных наружу: 0 бит</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Три шага делегированного диалога</h2>
+    <div class="stage-list" id="stages">
+      <div class="stage current" onclick="setStage(1)">
+        <div class="stage-title">Шаг 1 · Тихое наблюдение стиля</div>
+        <div class="stage-desc">Линия изучает ритм и тон ответов владельца. Автоматическая отправка сообщений выключена.</div>
+      </div>
+      <div class="stage" onclick="setStage(2)">
+        <div class="stage-title">Шаг 2 · Диалог с честным представлением</div>
+        <div class="stage-desc">Ассистент открыто представляется помощником владельца, согласует интерес и свободное окно в календаре.</div>
+      </div>
+      <div class="stage" onclick="setStage(3)">
+        <div class="stage-title">Шаг 3 · Живой звонок после договорённости</div>
+        <div class="stage-desc">Переход к личному звонку и встрече только после обоюдного подтверждения условий.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Явное согласие и творческий Хеш Желания</h2>
+    <div class="consent-grid">
+      <label class="toggle">
+        <input type="checkbox" id="c_pair" onchange="updateHash()">
+        <span>Подтверждаю спаривание устройства (Pairing) и локальный анализ расписания строго внутри моего контура.</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="c_honest" checked onchange="updateHash()">
+        <span>Обязательное честное представление ассистента собеседнику (без имитации живого человека).</span>
+      </label>
+    </div>
+    <div class="chips" id="prefChips">
+      <button type="button" class="chip sel" onclick="toggleChip(this)">Вечер в Вене</button>
+      <button type="button" class="chip sel" onclick="toggleChip(this)">Живая беседа</button>
+      <button type="button" class="chip" onclick="toggleChip(this)">Путешествие на двоих</button>
+      <button type="button" class="chip" onclick="toggleChip(this)">Творческий проект</button>
+      <button type="button" class="chip" onclick="toggleChip(this)">Классика и архитектура</button>
+    </div>
+    <button type="button" class="cta" onclick="updateHash()">Собрать защищённый Хеш Желания (1 = 1)</button>
+    <div class="hash-box" id="hashOut">HR-WISH-V13-4 · Ожидание расчёта локального отпечатка SHA-256...</div>
+    <p class="note">Центр исполнения желаний работает как творческая витрина совпадения векторов: интимные поля (MIRA P21) никогда не используются для рекламного таргетинга и не покидают устройство.</p>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <a class="nav-item" href="/">Главная</a>
+  <a class="nav-item" href="/blackbox/">Двери</a>
+  <a class="nav-item" href="/magnet/">Магнит</a>
+  <a class="nav-item active" href="/wish-assistant/">Ключ P22</a>
+</nav>
+
+<script>
+let currentStage = 1;
+function setStage(n) {
+  currentStage = n;
+  const items = document.querySelectorAll('#stages .stage');
+  items.forEach((el, idx) => el.classList.toggle('current', idx === n - 1));
+  updateHash();
+}
+function toggleChip(btn) {
+  btn.classList.toggle('sel');
+  updateHash();
+}
+async function updateHash() {
+  const paired = document.getElementById('c_pair').checked;
+  const honest = document.getElementById('c_honest').checked;
+  const selected = Array.from(document.querySelectorAll('#prefChips .chip.sel')).map(b => b.textContent.trim());
+  const payload = JSON.stringify({ stage: currentStage, paired, honest, selected, target: 'NO_INTIMATE_TARGETING' });
+  const buf = new TextEncoder().encode(payload);
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+  const mode = paired ? 'PAIRING_ON' : 'LOCAL_PREVIEW_ONLY';
+  document.getElementById('hashOut').textContent =
+    'HR-WISH-' + hex.slice(0, 16).toUpperCase() + ' · Стадия ' + currentStage + '/3 · ' + mode + ' · SHA256=' + hex.slice(0, 32) + '...';
+}
+updateHash();
+</script>
+</body>
+</html>
