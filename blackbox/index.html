@@ -85,7 +85,29 @@ nav .where{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var
 .tabbar a.on{color:#171106;background:linear-gradient(180deg,var(--gold2),var(--gold))}
 .tabbar a.on b{color:#171106}
 @media(prefers-reduced-motion:reduce){.hero .bg img,.hero::before{animation:none}}
-.door,.shot,.ensemble figure{background:#0a0a0c}.door img,.shot img,.ensemble img{object-fit:contain}</style></head><body>
+.door,.shot,.ensemble figure{background:#0a0a0c}.door img,.shot img,.ensemble img{object-fit:contain}
+/* OWNER RULE 2026-12-21: text never over a photograph. Image whole in its own block, caption below on solid ground. */
+nav{position:static;background:#060607}
+.hero,.final{min-height:0;display:block}
+.hero .bg,.final .bg{position:static}
+.hero .bg img,.final .bg img{height:auto;object-fit:contain;animation:none}
+.hero::after,.hero::before,.final::after{display:none}
+.hero .in{padding:36px 22px 56px;background:#060607}
+.final .in{padding:36px 22px 48px;background:#060607}
+.wave{margin-top:0}
+.door{height:auto;min-height:0;background:#0a0a0c}
+.door img{height:auto;object-fit:contain}
+.door::after{display:none}
+.door .num{position:static;display:block;text-align:right;padding:16px 24px 0;font-size:22px;color:var(--accent);text-shadow:none;background:#0a0a0c}
+.door .in{position:static;background:#0a0a0c;padding:8px 24px 30px}
+.shot{height:auto;min-height:0;align-self:flex-start;background:#0a0a0c}
+.shot img{height:auto;object-fit:contain}
+.shot::after{display:none}
+.shot span{position:static;display:block;padding:14px 18px;text-shadow:none;background:#0a0a0c}
+.ensemble .tall,.ensemble .sq{height:auto;min-height:0}
+.ensemble img{height:auto;object-fit:contain}
+@media(min-width:820px){.door,.door.wide{height:auto}}
+</style></head><body>
 
 <nav><a class="brand" href="../">HyperReality</a><span class="where">Black Box</span></nav>
 <header class="hero">

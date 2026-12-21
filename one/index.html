@@ -38,6 +38,22 @@ h2{font-size:clamp(28px,7vw,42px);margin:0 0 8px;font-weight:620;line-height:1.1
 .path b{color:var(--gold);font-weight:650}
 .foot{padding:36px 20px 56px;max-width:760px;margin:0 auto;color:var(--mut);font-size:14px;line-height:1.6}
 .foot a{color:var(--gold);text-decoration:none}
+</style><style>
+/* OWNER RULE 2026-12-21: text never over a photograph. Image whole in its own block, text below on solid ground. */
+nav.top{position:static;background:#060607;text-shadow:none}
+.hero{min-height:0!important;height:auto!important;display:block;padding:0 0 36px;background:#060607;background-image:none!important}
+.hero::after,.door::after,.bigcard::after,.photohead::after{display:none!important}
+.hero>*:not(.owner-photo){margin-left:20px;margin-right:20px;max-width:calc(100% - 40px)}
+.hero>.top{position:static;margin:0 0 0;padding:18px 20px;background:#060607;text-shadow:none}
+.hero>.owner-photo{margin:0 0 28px}
+.owner-photo{display:block;width:100%;height:auto;object-fit:contain;background:#0a0a0c}
+.door,.bigcard{height:auto;min-height:0;display:block;background:#0a0a0c;background-image:none!important}
+.door .in,.bigcard .in{position:static;padding:22px;background:#0a0a0c}
+.door .lock,.bigcard .lock{position:static;margin:16px 16px 0 auto}
+.hero>button,.hero>.btn,.hero>#said{width:calc(100% - 40px)!important;max-width:560px}
+.photohead{height:auto;min-height:0;margin:0 -18px 26px;background:#0a0a0c;background-image:none!important}
+header.top nav{display:flex;flex-wrap:wrap;gap:6px 12px}header.top nav a{margin-left:0}
+@media(min-width:760px){.hero>*:not(.owner-photo){margin-left:40px;margin-right:40px;max-width:calc(100% - 80px)}.hero>.top{margin:0}}
 </style></head>
 <body>
 <div class="hero" id="hero">
@@ -122,4 +138,24 @@ btn.onclick=async function(){
   }
 };
 </script>
-</body></html>
+<script>
+/* OWNER RULE 2026-12-21: move the photograph out of the background into its own block above the text. */
+(function(){
+  var els=document.querySelectorAll('.hero[data-photo],.door[data-photo],.bigcard[data-photo],.photohead[data-photo],#hero');
+  els.forEach(function(el){
+    if(el.querySelector(':scope > .owner-photo'))return;
+    var src='',bg=el.style.backgroundImage||'';
+    var m=bg.match(/url\(["']?([\s\S]*?)["']?\)/);
+    if(m&&m[1])src=m[1];
+    if(!src){var k=el.getAttribute('data-photo')||'hero';var P=window.PHOTOS||{};src=P[k]||'';}
+    el.style.backgroundImage='none';
+    if(!src)return;
+    var img=document.createElement('img');
+    img.className='owner-photo';img.src=src;img.alt='';
+    var top=el.querySelector(':scope > .top');
+    if(top&&top.nextSibling)el.insertBefore(img,top.nextSibling);
+    else if(top)el.appendChild(img);
+    else el.insertBefore(img,el.firstChild);
+  });
+})();
+</script></body></html>
