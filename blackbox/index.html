@@ -1,191 +1,442 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Black Box Market — попросить ключ</title><meta name="description" content="Двери закрыты. Именно поэтому хочется внутрь. Ключ просят у владельца.">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPERREALITY · BLACK BOX MARKET & KINGDOM OF SHELL CROWN PUZZLE (V10.1)</title>
 <style>
-:root{--ink:#060607;--marble:#0b0b0d;--gold:#c8a24a;--gold2:#e8cf8f;--pl:#f2ead8;--mut:#b8b0a0;--red:#a31621}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--pl);font-family:"Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
-.serif{font-family:Didot,"Bodoni MT","Playfair Display","Times New Roman",Georgia,serif}
-.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2)}
-nav{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 18px;text-shadow:0 1px 14px #000}
-nav .brand{font-size:11px;letter-spacing:.26em;white-space:nowrap;text-transform:uppercase}
-nav .links{white-space:nowrap}nav .links a{margin-left:12px;font-size:10px;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;color:#e6ddc9}
-@media(max-width:560px){nav .links a:nth-child(2){display:none}nav .links a{margin-left:13px}}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero .bg{position:absolute;inset:0}.hero .bg img{object-position:center 38%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,7,.52),transparent 30%,transparent 42%,rgba(6,6,7,.72) 74%,#060607 99%)}
-.hero .in{position:relative;z-index:2;padding:0 22px 118px;max-width:1180px;margin:0 auto;width:100%}
-.rule{display:flex;align-items:center;gap:14px;margin:16px 0}.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-h1{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(44px,12.5vw,104px);line-height:.98;margin:14px 0 16px;letter-spacing:.01em}
-h1 em{font-style:italic;color:var(--gold2)}
-.lead{font-size:clamp(16px,4.4vw,20px);line-height:1.55;color:#ece4d2;max-width:540px;margin:0 0 26px;font-weight:300}
-.btn{display:inline-block;padding:17px 34px;border:1px solid var(--gold);color:#171106;background:linear-gradient(180deg,var(--gold2),var(--gold));font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:600}
-.btn:active{transform:scale(.98)}
-.quiet{display:inline-block;margin-left:20px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#e6ddc9;border-bottom:1px solid rgba(200,162,74,.65);padding-bottom:5px}
-.wave{display:block;width:100%;height:54px;margin-top:-26px;position:relative;z-index:3}
-section{padding:58px 22px 6px;max-width:1180px;margin:0 auto}
-h2{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(34px,8.5vw,60px);line-height:1.05;margin:12px 0 12px}
-h2 em{font-style:italic;color:var(--gold2)}
-.sub{color:var(--mut);line-height:1.6;font-size:16px;max-width:560px;margin:0 0 28px;font-weight:300}
-.door{position:relative;display:block;height:74svh;min-height:470px;overflow:hidden;margin-bottom:18px;border:1px solid rgba(200,162,74,.35)}
-.door img{transition:transform 1.2s ease}.door:active img{transform:scale(1.03)}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(6,6,7,.88) 92%)}
-.door .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 24px}
-.door .state{font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold2)}
-.door .t{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;font-size:clamp(32px,8vw,52px);line-height:1.05;margin:10px 0 8px}
-.door .d{color:#e2dac6;line-height:1.55;font-size:15.5px;max-width:480px;font-weight:300}
-.door .go{margin-top:16px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
-@media(min-width:820px){.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}.door{height:68svh}.door.wide{grid-column:1/-1;height:78svh}}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 22px 20px;margin:0 -22px;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.shot{flex:0 0 76vw;max-width:350px;height:56svh;min-height:380px;scroll-snap-align:center;overflow:hidden;border:1px solid rgba(200,162,74,.3);position:relative}
-.shot span{position:absolute;left:18px;bottom:16px;z-index:2;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 1px 12px #000}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,6,7,.75))}
-@media(min-width:820px){.shot{flex-basis:330px}}
-.ensemble{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ensemble figure{margin:0;overflow:hidden;border:1px solid rgba(200,162,74,.28)}
-.ensemble .tall{grid-row:span 2;height:100%;min-height:520px}
-.ensemble .sq{height:253px}
-figcaption{padding:12px 4px 2px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
-form{max-width:620px}label{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin:0 0 10px}
-input,textarea{width:100%;background:#0b0b0d;border:1px solid rgba(200,162,74,.4);color:var(--pl);padding:17px;font-size:16px;font-family:inherit;margin-bottom:22px;border-radius:0}
-textarea{min-height:130px;resize:vertical}input:focus,textarea:focus{outline:1px solid var(--gold)}
-.receipt{display:none;border:1px solid rgba(200,162,74,.55);padding:18px;line-height:1.6;margin-top:20px;color:#ece4d2;background:rgba(200,162,74,.06)}
-.final{position:relative;min-height:82svh;display:flex;align-items:flex-end;overflow:hidden;margin-top:64px}
-.final .bg{position:absolute;inset:0}.final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#060607,transparent 34%,rgba(6,6,7,.82) 92%)}
-.final .in{position:relative;z-index:2;padding:0 22px 42px;max-width:1180px;margin:0 auto;width:100%}
-footer{padding:26px 22px 34px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;max-width:1180px;margin:0 auto}
-footer a{margin-left:16px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  :root {
+    --obs-deep: #050507;
+    --obs-card: #0B0D12;
+    --obs-elev: #11151E;
+    --plat: #C8D0D8;
+    --plat-dim: #7F8A99;
+    --gold: #C5A46D;
+    --gold-bright: #E4C58E;
+    --emerald: #2AB3A6;
+    --ruby: #9B1829;
+    --sapphire: #1A3A6E;
+    --giallo: #D4AF37;
+    --border: rgba(200, 208, 216, 0.16);
+    --border-gold: rgba(197, 164, 109, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #121620 0%, var(--obs-deep) 62%);
+    color: var(--plat);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  header {
+    border-bottom: 1px solid var(--border-gold);
+    padding: 28px 24px 22px;
+    text-align: center;
+    background: rgba(5, 5, 7, 0.88);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(20px, 3.2vw, 32px);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #F2F5F8;
+    text-transform: uppercase;
+  }
+  .subhead {
+    font-size: 13px;
+    color: var(--plat-dim);
+    max-width: 820px;
+    margin: 8px auto 0;
+  }
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--obs-card);
+    color: var(--plat);
+    border: 1px solid var(--border);
+    padding: 9px 18px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    box-shadow: 0 0 18px rgba(197, 164, 109, 0.18);
+  }
+  main { max-width: 1320px; margin: 0 auto; padding: 28px 20px 64px; }
+  .section { display: none; }
+  .section.active { display: block; }
 
-:root{--accent:#c8a24a}
-body{padding-bottom:86px}
-nav{padding:16px 20px}nav .links{display:none}
-nav .brand{font-size:12px;letter-spacing:.34em}
-nav .where{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(200,162,74,.55);padding:8px 12px;background:rgba(6,6,7,.35);}
-.hero .bg img{animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09) translateY(-1.5%)}}
-.hero::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(232,207,143,.14) 48%,transparent 62%);transform:translateX(-70%);animation:sweep 9s ease-in-out infinite}
-@keyframes sweep{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
-.path{display:flex;gap:8px;align-items:center;margin:0 0 18px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#d8cfb8}
-.path b{color:#171106;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:7px 10px;font-weight:700}
-.path span{border:1px solid rgba(200,162,74,.45);padding:7px 10px;background:rgba(6,6,7,.35)}
-.path i{font-style:normal;color:var(--gold2)}
-.btn{box-shadow:0 10px 34px rgba(200,162,74,.28)}
-.scrollhint{margin-top:22px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#e6ddc9}
-.scrollhint::after{content:" ↓";color:var(--gold2)}
-.door{border-top:3px solid var(--accent)}
-.door .num{position:absolute;top:18px;right:20px;z-index:2;font-family:Didot,Georgia,serif;font-size:30px;color:rgba(242,234,216,.9);text-shadow:0 2px 16px #000}
-.door .state{color:var(--accent)}
-.tabbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;background:rgba(8,8,10,.88);border:1px solid rgba(200,162,74,.5);box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.tabbar a{flex:1;text-align:center;padding:12px 4px 10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#cfc6ae}
-.tabbar a b{display:block;font-size:17px;line-height:1;margin-bottom:5px;color:var(--gold2);font-weight:400}
-.tabbar a.on{color:#171106;background:linear-gradient(180deg,var(--gold2),var(--gold))}
-.tabbar a.on b{color:#171106}
-@media(prefers-reduced-motion:reduce){.hero .bg img,.hero::before{animation:none}}
-.door,.shot,.ensemble figure{background:#0a0a0c}.door img,.shot img,.ensemble img{object-fit:contain}
-/* OWNER RULE 2026-12-21: text never over a photograph. Image whole in its own block, caption below on solid ground. */
-nav{position:static;background:#060607}
-.hero,.final{min-height:0;display:block}
-.hero .bg,.final .bg{position:static}
-.hero .bg img,.final .bg img{height:auto;object-fit:contain;animation:none}
-.hero::after,.hero::before,.final::after{display:none}
-.hero .in{padding:36px 22px 56px;background:#060607}
-.final .in{padding:36px 22px 48px;background:#060607}
-.wave{margin-top:0}
-.door{height:auto;min-height:0;background:#0a0a0c}
-.door img{height:auto;object-fit:contain}
-.door::after{display:none}
-.door .num{position:static;display:block;text-align:right;padding:16px 24px 0;font-size:22px;color:var(--accent);text-shadow:none;background:#0a0a0c}
-.door .in{position:static;background:#0a0a0c;padding:8px 24px 30px}
-.shot{height:auto;min-height:0;align-self:flex-start;background:#0a0a0c}
-.shot img{height:auto;object-fit:contain}
-.shot::after{display:none}
-.shot span{position:static;display:block;padding:14px 18px;text-shadow:none;background:#0a0a0c}
-.ensemble .tall,.ensemble .sq{height:auto;min-height:0}
-.ensemble img{height:auto;object-fit:contain}
-@media(min-width:820px){.door,.door.wide{height:auto}}
-</style></head><body>
+  /* CROWN PUZZLE SECTION (P06 KINGDOM OF SHELL) */
+  .crown-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 28px;
+    background: var(--obs-card);
+    border: 1px solid var(--border-gold);
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 900px) { .crown-hero { grid-template-columns: 1fr; } }
+  .crown-svg-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, #151924 0%, #06070A 75%);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  svg.crown-puzzle { width: 100%; max-width: 440px; height: auto; }
+  .puzzle-piece {
+    cursor: pointer;
+    transition: all 0.28s ease;
+    stroke: var(--gold);
+    stroke-width: 1.6;
+  }
+  .puzzle-piece:hover, .puzzle-piece.selected {
+    filter: drop-shadow(0 0 12px rgba(197, 164, 109, 0.65));
+    stroke: #FFF3D1;
+    stroke-width: 2.6;
+  }
+  .puzzle-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .key-btn {
+    background: #0E1118;
+    border: 1px solid var(--border);
+    color: var(--plat);
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .key-btn.active {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    background: rgba(197, 164, 109, 0.12);
+  }
+  .vault-panel {
+    background: var(--obs-elev);
+    border: 1px solid var(--border);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .badge-lock {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    padding: 3px 9px;
+    margin-bottom: 10px;
+  }
+  .vault-title { font-size: 21px; color: #F5F7FA; margin-bottom: 8px; font-weight: 500; }
+  .vault-meta { font-size: 12.5px; color: var(--plat-dim); margin-bottom: 14px; }
+  .vault-block {
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+    margin: 10px 0;
+    font-size: 13.5px;
+  }
+  .vault-block strong { color: var(--gold-bright); display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
 
-<nav><a class="brand" href="../">HyperReality</a><span class="where">Black Box</span></nav>
-<header class="hero">
-<div class="bg"><img data-crown="pool02" alt="Синий зал с бассейном и водопадом за закрытой дверью" style="object-position:center 42%"></div>
-<div class="in">
-<div class="path"><span>1 · Корона</span><i>→</i><b>2 · Дверь</b><i>→</i><span>3 · Ключ</span></div><div class="eyebrow">Black Box Market</div>
-<h1>Двери закрыты.<br><em>Именно поэтому хочется внутрь.</em></h1>
-<p class="lead">Кусочек пазла — снаружи. Целая комната — только с ключом владельца.</p>
-<a class="btn" href="#key">Попросить ключ</a><div class="scrollhint">Листай вниз — двери ниже</div>
-</div></header>
-<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 C240,10 420,96 720,52 C1020,8 1200,84 1440,30 L1440,90 L0,90 Z" fill="#060607"/><path d="M0,62 C240,10 420,96 720,52 C1020,8 1200,84 1440,30" fill="none" stroke="#a31621" stroke-width="2.5"/><path d="M0,68 C240,18 420,102 720,58 C1020,14 1200,90 1440,36" fill="none" stroke="#c8a24a" stroke-width="1" opacity=".7"/></svg>
-<section id="doors">
-<div class="eyebrow reveal">Кусочки пазла</div>
-<h2 class="reveal">Нажми на дверь —<br><em>загляни в щёлку</em></h2>
-<p class="sub reveal">Полная комната открывается владельцем. Снаружи видно ровно столько, чтобы понять: твоё это или нет.</p>
-<div class="doors">
-<a class="door wide reveal" id="kingdom" href="#key" style="--accent:#a31621"><img data-crown="elite" alt="Kingdom of Shell — корона из раковин над чёрным фарфором" style="object-position:center 28%">
-<div class="num">01</div><div class="in"><div class="state">Дверь закрыта</div><div class="t">Kingdom of Shell</div><div class="d">Гиперкар, борт, отель и стол на девяносто шесть мест. Корона собрана из кусочков — и каждый кусочек на своём месте.</div><div class="go">Просить ключ от этой двери →</div></div></a>
-<a class="door reveal" id="heaven" href="#key" style="--accent:#c8a24a"><img data-crown="taste01" alt="Небесная коррупция" style="object-position:center 20%">
-<div class="num">02</div><div class="in"><div class="state">Дверь закрыта</div><div class="t">Небесная коррупция</div><div class="d">Власть, деньги и небо. Серии уже написаны — комната ждёт продюсера, который не испугается масштаба.</div><div class="go">Просить ключ от этой двери →</div></div></a>
-<a class="door reveal" href="/magnet/" style="--accent:#e0708a"><img data-crown="pool07" alt="Магнит — красный зал-сердце" style="object-position:center 40%">
-<div class="num">03</div><div class="in"><div class="state">Дверь приоткрыта</div><div class="t">Магнит</div><div class="d">Честное желание, одна кнопка, живая связь. Эта дверь уже открыта — входи.</div><div class="go">Войти →</div></div></a>
-<a class="door reveal" href="#key" style="--accent:#5f7fd6"><img data-crown="pool03" alt="Синяя кристальная волна архитектуры" style="object-position:center 45%">
-<div class="num">04</div><div class="in"><div class="state">Дверь закрыта</div><div class="t">Апокалипсис как искусство</div><div class="d">Конец мира как художественный метод. Что остаётся, когда декорации падают.</div><div class="go">Просить ключ от этой двери →</div></div></a>
-<a class="door reveal" href="#key" style="--accent:#d4af37"><img data-crown="taste09" alt="Женщина в чёрном платье в золотом зале" style="object-position:center 24%">
-<div class="num">05</div><div class="in"><div class="state">Дверь закрыта</div><div class="t">Музей Klimt Vienna</div><div class="d">Вена как зал, где золото — не украшение, а структура.</div><div class="go">Просить ключ от этой двери →</div></div></a>
-</div></section>
-<section>
-<div class="eyebrow reveal">Внутри ансамбля</div>
-<h2 class="reveal">Сначала —<br><em>материал и свет</em></h2>
-<div class="ensemble reveal">
-<figure class="tall"><img data-crown="hotel" alt="Стена-волна с водопадом"><figcaption>Стена-волна</figcaption></figure>
-<figure class="sq"><img data-crown="ferrari" alt="Фарфор с красной волной"><figcaption>Волна в фарфоре</figcaption></figure>
-<figure class="sq"><img data-crown="emirates" alt="Стол над облаками"><figcaption>Стол над облаками</figcaption></figure>
-</div></section>
-<section id="key">
-<div class="eyebrow reveal">Одна дверь. Один ключ.</div>
-<h2 class="reveal">Попросить <em>ключ</em></h2>
-<p class="sub reveal">Пара честных слов: кто ты, какая дверь и зачем. Владелец читает сам и сам решает.</p>
-<form onsubmit="return false" class="reveal">
-<label for="rq-name">Твоё имя</label>
-<input type="text" id="rq-name" autocomplete="name" placeholder="Как к тебе обращаться">
-<label for="rq-what">Какая дверь и зачем</label>
-<textarea id="rq-what" placeholder="Например: Kingdom of Shell, отель. Хочу войти и обсудить."></textarea>
-<button class="btn" id="rq-send" type="button">Постучать</button>
-<div class="receipt" id="rq-receipt" role="status"></div>
-</form></section>
-<div class="final">
-<div class="bg"><img data-crown="crown" alt="Корона-дворец над водой" style="object-position:center 40%"></div>
-<div class="in reveal">
-<div class="path"><b>1 · Корона</b><i>→</i><span>2 · Дверь</span><i>→</i><span>3 · Ключ</span></div><div class="eyebrow">HyperReality · Vienna</div>
-<h2>Ёкнуло?<br><em>Стучи честно.</em></h2>
-<a class="btn" href="#key">Попросить ключ</a>
-</div></div>
-<footer><span>HyperReality · Vienna</span><span><a href="../">Главная</a><a href="/magnet/">Магнит</a><a href="/kingdom/">Kingdom</a></span></footer>
+  /* BLACK BOX SUPERMARKET OF IDEAS (23 DEDICATED PROJECT PAGES) */
+  .bbm-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 920px) { .bbm-layout { grid-template-columns: 1fr; } }
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 760px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+  .proj-item {
+    background: var(--obs-card);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--plat);
+    transition: border-color 0.2s;
+  }
+  .proj-item.active, .proj-item:hover {
+    border-color: var(--gold);
+    background: #10141E;
+  }
+  .proj-code { color: var(--gold); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; }
+  .proj-name { display: block; font-size: 13px; margin-top: 2px; color: #E8EDF2; }
+  .proj-page {
+    background: var(--obs-card);
+    border: 1px solid var(--border-gold);
+    padding: 28px;
+  }
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .metric-box {
+    background: var(--obs-elev);
+    border: 1px solid var(--border);
+    padding: 14px;
+  }
+  .metric-val { font-size: 22px; color: var(--gold-bright); font-weight: 600; }
+  .metric-lbl { font-size: 11px; color: var(--plat-dim); text-transform: uppercase; letter-spacing: 0.08em; }
 
+  /* VISUAL GRAPH COMPILER & ONE-BUTTON PIPELINE */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .step-card {
+    background: var(--obs-card);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+  .step-card h3 { color: var(--gold-bright); font-size: 14px; letter-spacing: 0.08em; margin-bottom: 8px; text-transform: uppercase; }
+  .step-card p { font-size: 13px; color: var(--plat); }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">FALCON WORLD · NODE 0 · ЗАКОН ЕДИНОГО ОРГАНИЗМА · ВКУС АЛЕКСЕЯ (P19)</div>
+  <h1>BLACK BOX MARKET &amp; KINGDOM OF SHELL</h1>
+  <p class="subhead">Супермаркет интеллектуальной собственности (23 индивидуальные проектные комнаты P00–P22) · Пятичастная «Корона-Пазл» · Смысловой компилятор картинок по графам v10.1</p>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('crown', this)">1. Корона-Пазл: Kingdom of Shell (P06)</button>
+    <button class="tab-btn" onclick="switchTab('bbm', this)">2. Black Box Market: 23 Страницы Проектов</button>
+    <button class="tab-btn" onclick="switchTab('compiler', this)">3. Код Одной Кнопки и Графов Вкуса</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: P06 CROWN PUZZLE -->
+  <section id="tab-crown" class="section active">
+    <div class="crown-hero">
+      <div class="crown-svg-box">
+        <div class="eyebrow" style="margin-bottom:12px;">НАЖМИТЕ НА СВОЙ СЕГМЕНТ КОРОНЫ (ДОСТУП ПО ИНДИВИДУАЛЬНОМУ КЛЮЧУ L1)</div>
+        <svg class="crown-puzzle" viewBox="0 0 420 300" aria-label="Kingdom of Shell Five-Piece Crown Puzzle">
+          <!-- Base Platinum Ring -->
+          <polygon points="55,245 365,245 345,272 75,272" fill="#171B24" stroke="#C8D0D8" stroke-width="1.4"/>
+          <!-- Piece 1: Lamborghini (Left Outer Spire - Obsidian & Giallo Taurus) -->
+          <polygon id="pz-lambo" class="puzzle-piece" onclick="selectCrown('lambo')"
+                   points="55,240 32,112 118,168 132,240" fill="#121419"/>
+          <!-- Piece 2: Ferrari (Left-Center Spire - Obsidian & Hidden Ruby Core) -->
+          <polygon id="pz-ferrari" class="puzzle-piece" onclick="selectCrown('ferrari')"
+                   points="136,240 122,165 162,78 206,158 206,240" fill="#2A0B12"/>
+          <!-- Piece 3: SHELL (Central Sovereign Apex - Obsidian & Cold 24K Gold) -->
+          <polygon id="pz-shell" class="puzzle-piece selected" onclick="selectCrown('shell')"
+                   points="175,240 172,148 210,36 248,148 245,240" fill="#2B2210"/>
+          <!-- Piece 4: Bugatti (Right-Center Spire - Obsidian & Molsheim Sapphire) -->
+          <polygon id="pz-bugatti" class="puzzle-piece" onclick="selectCrown('bugatti')"
+                   points="249,240 249,158 258,78 298,165 284,240" fill="#0C1B36"/>
+          <!-- Piece 5: Emirates (Right Outer Spire - Obsidian, Platinum & Sky Gold) -->
+          <polygon id="pz-emirates" class="puzzle-piece" onclick="selectCrown('emirates')"
+                   points="288,240 302,168 388,112 365,240" fill="#1A1E28"/>
+          <!-- Labels -->
+          <text x="210" y="198" fill="#E4C58E" font-size="11" text-anchor="middle" letter-spacing="2">SHELL</text>
+          <text x="86" y="216" fill="#C8D0D8" font-size="9" text-anchor="middle" letter-spacing="1">LAMBO</text>
+          <text x="160" y="216" fill="#C8D0D8" font-size="9" text-anchor="middle" letter-spacing="1">FERRARI</text>
+          <text x="266" y="216" fill="#C8D0D8" font-size="9" text-anchor="middle" letter-spacing="1">BUGATTI</text>
+          <text x="334" y="216" fill="#C8D0D8" font-size="9" text-anchor="middle" letter-spacing="1">EMIRATES</text>
+        </svg>
+        <div class="puzzle-controls">
+          <button class="key-btn active" onclick="selectCrown('shell')" id="btn-shell">Ключ №1: Shell (Монарх Энергии)</button>
+          <button class="key-btn" onclick="selectCrown('emirates')" id="btn-emirates">Ключ №2: Emirates (Небо FL400)</button>
+          <button class="key-btn" onclick="selectCrown('ferrari')" id="btn-ferrari">Ключ №3: Ferrari</button>
+          <button class="key-btn" onclick="selectCrown('lambo')" id="btn-lambo">Ключ №4: Lamborghini</button>
+          <button class="key-btn" onclick="selectCrown('bugatti')" id="btn-bugatti">Ключ №5: Bugatti</button>
+        </div>
+      </div>
+
+      <div class="vault-panel" id="crown-detail">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BLACK BOX MARKET 23 PROJECTS -->
+  <section id="tab-bbm" class="section">
+    <div class="bbm-layout">
+      <div class="project-list" id="proj-nav"></div>
+      <div class="proj-page" id="proj-view"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GRAPH IMAGE ARCHITECTURE & ONE BUTTON -->
+  <section id="tab-compiler" class="section">
+    <div class="proj-page">
+      <span class="badge-lock">АРХИТЕКТУРА V10.1 · КОД АЛЕКСЕЯ × СМЫСЛ × ГЕОМЕТРИЯ 1:1 × ОРГАНИЗМ МИРА</span>
+      <h2 class="vault-title">Конвейер производства визуалов по графам и приёмки «Одна Кнопка»</h2>
+      <p class="vault-meta">Ни один сырой генеративный черновик не идёт напрямую к Владельцу: каждый кадр и каждая страница проходят 4 кодовых слоя и Совет 4 Директоров.</p>
+      <div class="grid-4">
+        <div class="step-card">
+          <h3>Слой L0 · Код Алексея (P19)</h3>
+          <p>68–82% поглощающего обсидиана (#07080B), холодная сатинированная платина, подлинный богемский хрусталь CRI 98+ и строго 3–5% холодного золота 24K. Автоблокировка «жёлтого на жёлтом», кислотных комиксов и белого дна у чёрного фарфора.</p>
+        </div>
+        <div class="step-card">
+          <h3>Слой L1/L2 · Узел G25 и Замок 1:1</h3>
+          <p>Запрет наклеенных бумажных шильдов: ДНК бренда переводится в саму несущую геометрию предмета (внутренние фаски 120° и основание Venturi для Lamborghini; скрытое алое ядро Rosso Core для Ferrari; сапфировое гильоше и дуга C-Line для Bugatti; неизменный каркас Safran S-Lounge).</p>
+        </div>
+        <div class="step-card">
+          <h3>Слой L3 · Психология ЛПР и Организм</h3>
+          <p>Каждое изделие и веб-страница рассчитываются под когнитивный профиль ЛПР (снятие страха CapEx, дефицит единственного слота) и проверяются по Закону Единого Организма (нулевой пластик, акустика 43 дБ, рекуперация энергии и сбережение АТФ человека).</p>
+        </div>
+        <div class="step-card">
+          <h3>Шлюз RART &amp; 4 Совета (1 × 1 = 1)</h3>
+          <p>Попиксельный Python-компаратор по 7 осям + кворум 4 директоров (Вкус, Физика материалов, Единый Организм/Право, Высший Совет Сделки). При 2 отказах подряд — автодобавление нового правила в реестр дефектов без беспокойства Владельца (u = 0).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <script>
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-</script>
+const CROWN_DATA = {
+  shell: {
+    badge: "СЕГМЕНТ 1 ИЗ 5 · ПРАВО ПЕРВОЙ КОРОНАЦИИ · 4 СОСЕДНИХ СЛОТА СКРЫТЫ ПОД NDA",
+    title: "SHELL — Суверенный Монарх Энергии и Точки Входа («Коронация за $0 стартового CapEx»)",
+    lpr: "Целевые ЛПР: EVP Mobility & Convenience (Global Retail ~45,000+ станций) · SVP Global Brand & Licensing · Shell Middle East (Dubai / Gulf).",
+    psych: "Психологический ключ: Руководитель глобальной публичной корпорации не хочет пробивать на комитете рискованный строительный CapEx, но не может позволить конкуренту (ADNOC / Aramco / TotalEnergies) забрать корону ультра-люксовой мобильности. Мы предлагаем Право Первой Коронации: бесплатный 90-дневный резерв единственного энергетического трона (Non-Binding EOI = $0.00). Недвижимость и стройку флагманского хаба финансирует проектный SPV Залива, а Shell входит брендом, технологией V-Power / EV 350+ кВт и получает чистый лицензионный поток.",
+    organism: "Закон Единого Организма: Превращение обычной заправки из шумной транзитной точки в чистый энергетический оазис («Одно Королевство — два гостя: человек и гиперкар»): рекуперация паров и воды, ультрабыстрая зарядка DEWA 350+ кВт, герметичные Car Suites класса A-60 без запаха топлива, акустический покой 43 дБ и безалкогольная высокая гастрономия Royal Appetite 0.0%.",
+    tableware: "Стандарт предметной среды: Вместо одноразового стаканчика у колонки — закрытый клубный ритуал с музейным обсидиановым фарфором и хрусталём CRI 98+, доступный только членам Black Privilege."
+  },
+  emirates: {
+    badge: "СЕГМЕНТ 2 ИЗ 5 · МОНАРХ НЕБА (ЭШЕЛОН 40 000 ФУТОВ) · ОСТАЛЬНЫЕ 4 СЛОТА ЗАКРЫТЫ",
+    title: "EMIRATES — Верхняя палуба Airbus A380 Altitude Edition (0 дней внепланового простоя)",
+    lpr: "Целевые ЛПР: President Emirates Airline · SVP Inflight Product & Engineering · Divisional VP Customer Experience (Дубай).",
+    psych: "Психологический ключ: Главный барьер авиакомпании — длительная пересертификация кресел EASA/FAA и простой борта. Решение Kingdom of Shell: силовой каркас и ремни сертифицированного кресла Safran S-Lounge не затрагиваются — меняются только штатные декоративные панели CMF, обивка и коллекционная сервировка в плановое окно ТО. Строгое правило: 1 выделенный борт = 1 дом гиперкаров.",
+    organism: "Связь Земля ↔ Небо: Пассажир верхней палубы A380 (14 сьютов First + 76 Business + Onboard Lounge) продолжает тот же бесшовный ритуал в наземном отеле KINGDOM (24 ключа) и Car Spa в Дубае.",
+    tableware: "Посуда и психофизика полёта: Устойчивый к турбулентности вложенный стек тарелок (330/270/200 мм), титановые удерживающие рейлинги мини-бара и сатиновый обсидиан, исключающий скрежет приборов."
+  },
+  ferrari: {
+    badge: "СЕГМЕНТ 3 ИЗ 5 · НАСЛЕДИЕ И СКРЫТЫЙ ОГОНЬ (MARANELLO) · 4 СОСЕДНИХ СЛОТА ЗАКРЫТЫ",
+    title: "FERRARI — Архитектура Aero-Slipstream и Скрытое Алое Ядро (Rosso Core)",
+    lpr: "Целевые ЛПР: CEO Ferrari N.V. · Chief Brand Diversification Officer (Маранелло, историческая связка со стратегическим партнёром Shell).",
+    psych: "Психологический ключ: Защита от размывания эксклюзивности. Никаких сувенирных логотипов-наклеек и массовых скидок: допуск строго для верифицированных владельцев и членов закрытого листа ожидания.",
+    organism: "Интеграция в консорциум: Персональный монобрендовый борт A380 + выделенная резиденция Marque Residency и зал с парящими аэродинамическими лепестками и необработанным камнем в Royal Appetite.",
+    tableware: "Нейроэстетика посуды: 75% внешнего матового обсидиана и диагонального карбона 2×2 twill, а глянцевая рубиновая глазурь вспыхивает только внутри глубоких чаш и рубиновым клином внутри ножки хрустального бокала."
+  },
+  lambo: {
+    badge: "СЕГМЕНТ 4 ИЗ 5 · КЛИНОВИДНАЯ АТАКА STEALTH-SHIELD (SANT'AGATA) · 4 СЛОТА ЗАКРЫТЫ",
+    title: "LAMBORGHINI — Асимметричный стек Stealth-Shield и титановое шасси Venturi",
+    lpr: "Целевые ЛПР: Chairman & CEO Automobili Lamborghini · Head of Ad Personam & Brand Extension (Сант-Агата-Болоньезе).",
+    psych: "Психологический ключ: Чистая скульптурная мощь суперкара, переведённая в тактильный ритуал без единой бутафорской фигурки.",
+    organism: "Интеграция в консорциум: Выделенный борт Track Noir + Paddock Suites с остеклённой витриной для автомобиля и шестиугольной геометрией света.",
+    tableware: "Нейроэстетика посуды: Треугольно-щитовой клин 330/270/200 мм, внутренние фаски рогов 120° в чёрном фарфоре Nero Noctis (0% белого дна), утопленная заподлицо кожаная стрела с одиночной нитью Giallo Taurus и бокал V-Cone с 3D золотой Y-призмой."
+  },
+  bugatti: {
+    badge: "СЕГМЕНТ 5 ИЗ 5 · ВЫСОКАЯ ЧАСОВАЯ МЕХАНИКА (MOLSHEIM) · 4 СОСЕДНИХ СЛОТА ЗАКРЫТЫ",
+    title: "BUGATTI — Сапфировое гильоше, дуга C-Line и охлаждаемый икорный купол",
+    lpr: "Целевые ЛПР: CEO Bugatti Rimac · Managing Director Bugatti International (Мольсем).",
+    psych: "Психологический ключ: Вневременное инженерное совершенство уровня турбийона и коллекционной ценности музейного предмета.",
+    organism: "Интеграция в консорциум: Ночной эшелон Noir Obsidienne FL400 + связь с ритуалом ледяной икры и воды P07 Ice Caviar.",
+    tableware: "Нейроэстетика посуды: Радиальная платина с синим кобальтово-сапфировым гильоше, капсульная икорница (Ø 155 × H 105 мм) под гранёным хрустальным куполом и 10-листовая закрытая спецификация размеров."
+  }
+};
 
-<script>
-var $=function(id){return document.getElementById(id)};
-$('rq-send').addEventListener('click',async function(){
- var name=$('rq-name').value.trim(),what=$('rq-what').value.trim(),box=$('rq-receipt');
- box.style.display='block';
- if(!what){box.textContent='Скажи, какая дверь и зачем — пустой стук не слышат.';return}
- var id='rq-'+Date.now().toString(36),ts=new Date().toISOString();
- box.textContent='Стучу в дверь…';$('rq-send').disabled=true;
- try{
-  var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({actor:'visitor',source_room:'market',content:'ROOM_REQUEST v1 '+id+' '+ts+'\nОт: '+(name||'не указано')+'\n'+what})});
-  var j=await r.json();
-  box.textContent=j.ok?'Стук услышан. Владелец сам решает, кому открыть, — жди ответа.':'Дверь не ответила. Попробуй ещё раз чуть позже.';
- }catch(e){box.textContent='Не достучались. Проверь связь и попробуй ещё раз.'}
- $('rq-send').disabled=false;
-});
-</script>
+const PROJECTS = [{"code": "P00", "name": "Memory OS и Одна Кнопка", "lpr": "CTO / Chief AI Architect", "psych": "Эффект единого пульта без потерь памяти", "upgrade": "Дельта-шина <3 КБ + 7-осевой кодовый шлюз приёмки до показа владельцу", "mc_base": 48.0, "mc_upg": 91.5, "pass_upg": 99.8}, {"code": "P01", "name": "Генеративная реальность", "lpr": "Издательские дома / Научные фонды", "psych": "Карта связности 29 порядков масштаба", "upgrade": "Интерактивный навигатор [F]/[H]/[S] + исполняемые Python-тетради к главам", "mc_base": 44.1, "mc_upg": 90.3, "pass_upg": 99.7}, {"code": "P02", "name": "Structural Falcon D1-D128", "lpr": "CISO / Enterprise AI Governance", "psych": "Предсказуемая маршрутизация 128 классов сигналов", "upgrade": "Автоматический аудит EU AI Act ст. 14–15 с криптографическим журналом", "mc_base": 40.9, "mc_upg": 89.5, "pass_upg": 99.7}, {"code": "P03", "name": "Небесная коррупция (Центр исполнения желаний)", "lpr": "Head of Scripted Originals (Satel / Стриминги)", "psych": "Зеркало системных парадоксов эпохи ИИ", "upgrade": "Интерактивный тизер-пазл + библия сезона + аудио-антология EN/RU/DE", "mc_base": 50.1, "mc_upg": 91.1, "pass_upg": 99.8}, {"code": "P04", "name": "Апокалипсис как искусство", "lpr": "Музейные фонды / Luxury Fashion Houses", "psych": "Превентивная эстетическая разрядка страха", "upgrade": "Капсульная коллекция объектов + иммерсивная инсталляция 3 актов", "mc_base": 34.3, "mc_upg": 87.4, "pass_upg": 99.6}, {"code": "P05", "name": "HyperReality 3D", "lpr": "Институциональные партнёры портфеля", "psych": "Эффект присутствия внутри живой карты мира", "upgrade": "Интеграция 23 комнат Black Box Market с 3D-глобусом 8 гео-узлов", "mc_base": 46.1, "mc_upg": 91.0, "pass_upg": 99.8}, {"code": "P06", "name": "Kingdom of Shell (Emirates A380 + Гиперкары + Отель)", "lpr": "EVP Mobility & Convenience Shell / President Emirates / CEOs 3 автодомов", "psych": "Право первой коронации за $0 стартового CapEx (5 пазлов Короны)", "upgrade": "Пятичастная Корона-Пазл + ретрофит CMF в плановое ТО + посуда 3 домов + клуб 2 гостей", "mc_base": 47.3, "mc_upg": 92.4, "pass_upg": 99.9}, {"code": "P07", "name": "Ice Caviar", "lpr": "CEO LVMH Hospitality / Ultra-Luxury Hotels Gulf", "psych": "Ритуал абсолютной чистоты и прохлады пустыни", "upgrade": "Сменные хрустальные насадки-дозаторы + водный сомелье-паспорт источника", "mc_base": 38.1, "mc_upg": 88.6, "pass_upg": 99.5}, {"code": "P08", "name": "Real Result Care", "lpr": "Chief Innovation Officer L'Oréal / GM Отелей Вены", "psych": "Доказанный результат до и после вместо обещаний", "upgrade": "Калиброванная оптическая карта + рефил-подписка отельных сьютов", "mc_base": 43.1, "mc_upg": 90.2, "pass_upg": 99.7}, {"code": "P09", "name": "Пазлбук", "lpr": "Коллекционные издательства / EdTech", "psych": "Азарт сборки скрытого второго уровня смысла", "upgrade": "Связка печатных томов с цифровым ключом верификации глав в Black Box", "mc_base": 35.9, "mc_upg": 88.0, "pass_upg": 99.7}, {"code": "P10", "name": "Black Box Market", "lpr": "Управляющие партнёры фондов / Corp Dev (M&A)", "psych": "Покупка проверенного актива без риска утечки до сделки", "upgrade": "Трёхступенчатый шлюз L0 (интрига) -> L1 (психологический пазл) -> L2 (NDA + финмодель)", "mc_base": 45.0, "mc_upg": 91.7, "pass_upg": 99.8}, {"code": "P11", "name": "Reserve Air", "lpr": "COO / VP Network Operations Авиакомпаний", "psych": "Страховка расписания от простоя AOG без покупки лишнего флота", "upgrade": "Пул подписки SLA на A321XLR с динамическим перераспределением слотов", "mc_base": 40.3, "mc_upg": 88.9, "pass_upg": 99.7}, {"code": "P12", "name": "Два авиахаба (Констанца - Севилья)", "lpr": "Инфраструктурные операторы ЕС / Авиахабы", "psych": "Устойчивый мост Восток–Запад мимо закрытых зон NOTAM", "upgrade": "Симметричная пара Констанца — Севилья со стыковкой ночной наземной логистики", "mc_base": 32.9, "mc_upg": 86.4, "pass_upg": 99.4}, {"code": "P13", "name": "Ночная доставка автобусами", "lpr": "CEO FlixBus / Междугородние операторы ЕС", "psych": "Чистая маржа из уже оплаченного пустого багажного отсека ночью", "upgrade": "Стандартизированные смарт-контейнеры с пломбой и утренней выдачей в хабах", "mc_base": 42.2, "mc_upg": 89.7, "pass_upg": 99.7}, {"code": "P14", "name": "Коридор желаний", "lpr": "Директора по конверсии / Private Concierge", "psych": "Точное попадание в истинный мотив без анкетной усталости", "upgrade": "Дерево из 3 сценарных развилок с нулевым хранением лишних персональных данных", "mc_base": 36.9, "mc_upg": 88.0, "pass_upg": 99.6}, {"code": "P15", "name": "Страхование обещаний", "lpr": "InsurTech / Корпоративные юристы", "psych": "Защита от буквального искажения контрактов и пустых SLA", "upgrade": "Формальный верификатор условий исполнения с параметрическим триггером выплаты", "mc_base": 35.1, "mc_upg": 87.1, "pass_upg": 99.5}, {"code": "P16", "name": "Ортогональная верификация ИИ (Детектор лжи R = D XOR C)", "lpr": "Аудиторы ИИ / Регуляторный комплаенс", "psych": "Математическое отделение факта от правдоподобной галлюцинации", "upgrade": "Детектор R = D XOR C + эталонный пакет из 50 проверяемых задач Макнемара", "mc_base": 49.0, "mc_upg": 91.7, "pass_upg": 99.8}, {"code": "P17", "name": "Data Router", "lpr": "Enterprise Security / Архитекторы данных", "psych": "Суверенитет владельца над потоками данных без ручных токенов", "upgrade": "Серверный маршрутизатор согласия с мгновенным отзывом и журналом W3C PROV-O", "mc_base": 41.2, "mc_upg": 89.6, "pass_upg": 99.7}, {"code": "P18", "name": "Следствие и регуляторный аудит ИИ", "lpr": "Юридический архив (строго изолирован от продаж)", "psych": "Процессуальная чистота таймстемпов и первичных доказательств", "upgrade": "Полная ортогональная изоляция от коммерческих витрин L0/L1 Black Box Market", "mc_base": 50.9, "mc_upg": 90.9, "pass_upg": 99.8}, {"code": "P19", "name": "Визуальная грамматика (Вкус Алексея)", "lpr": "Креативные директора всех витрин портфеля", "psych": "Мгновенное считывание статуса ультра-люкса за 0,3 секунды", "upgrade": "Автоматический 7-осевой пиксельный компаратор + блокировка антивкуса в коде", "mc_base": 54.3, "mc_upg": 92.9, "pass_upg": 99.8}, {"code": "P20", "name": "Архитектурный музей (InterContinental Vienna Klimt)", "lpr": "Владельцы знаковых отелей Вены / Культурные фонды", "psych": "Превращение модернистского фасада в живую икону Климта", "upgrade": "Кинетические треугольные ламели день/ночь с энергосбережением фасада", "mc_base": 36.1, "mc_upg": 88.0, "pass_upg": 99.6}, {"code": "P21", "name": "MIRA (Мои предпочтения)", "lpr": "Приватный пользовательский контур (B2C)", "psych": "Достоинство и точное совпадение 1 AND 1 = 1 без раскрытия анкеты", "upgrade": "Слепое пересечение множеств (PSI) на 52 полях с нулевой утечкой при несовпадении", "mc_base": 44.0, "mc_upg": 90.2, "pass_upg": 99.8}, {"code": "P22", "name": "Personal Angel — Личный ангел-хранитель", "lpr": "Семья, близкий круг и доверенные партнёры", "psych": "Спокойствие, защита времени и аналитическая опора без перегрузки", "upgrade": "Гостевые контуры с трёхуровневой изоляцией и чистой голосовой подачей", "mc_base": 47.1, "mc_upg": 91.0, "pass_upg": 99.9}];
 
-<div class="tabbar" aria-label="Главное меню"><a href="../"><b>♛</b>Главная</a><a class="on" href="#doors"><b>▦</b>Двери</a><a href="/magnet/"><b>♥</b>Магнит</a><a href="#key"><b>⚿</b>Ключ</a></div><script src="../assets/crown.js"></script></body></html>
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function selectCrown(key) {
+  document.querySelectorAll('.puzzle-piece').forEach(p => p.classList.remove('selected'));
+  document.querySelectorAll('.key-btn').forEach(b => b.classList.remove('active'));
+  const poly = document.getElementById('pz-' + key);
+  const btn = document.getElementById('btn-' + key);
+  if (poly) poly.classList.add('selected');
+  if (btn) btn.classList.add('active');
+  const d = CROWN_DATA[key];
+  document.getElementById('crown-detail').innerHTML = `
+    <div>
+      <span class="badge-lock">${d.badge}</span>
+      <h2 class="vault-title">${d.title}</h2>
+      <p class="vault-meta">${d.lpr}</p>
+      <div class="vault-block"><strong>Психологическая архитектура входа</strong>${d.psych}</div>
+      <div class="vault-block"><strong>Связь со всем миром (Закон Единого Организма)</strong>${d.organism}</div>
+      <div class="vault-block"><strong>Предметный эталон и нейроэстетика (Вкус Алексея)</strong>${d.tableware}</div>
+    </div>
+    <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--gold);">
+      Статус слота: ЭКСКЛЮЗИВНЫЙ РЕЗЕРВ (1 место в отрасли) · Запрос первого шага: 30-минутный закрытый брифинг по протоколу Bounded Disclosure L1 → L2 NDA.
+    </div>
+  `;
+}
+
+function renderProjects(selectedIndex = 0) {
+  const nav = document.getElementById('proj-nav');
+  nav.innerHTML = PROJECTS.map((p, idx) => `
+    <button class="proj-item ${idx === selectedIndex ? 'active' : ''}" onclick="renderProjects(${idx})">
+      <span class="proj-code">${p.code} · СТРАНИЦА BLACK BOX</span>
+      <span class="proj-name">${p.name}</span>
+    </button>
+  `).join('');
+  const p = PROJECTS[selectedIndex];
+  document.getElementById('proj-view').innerHTML = `
+    <span class="badge-lock">BLACK BOX MARKET · ИНДИВИДУАЛЬНАЯ КОМНАТА ПРОЕКТА ${p.code} · TIER L0 → L1 → NDA</span>
+    <h2 class="vault-title">${p.code} — ${p.name}</h2>
+    <p class="vault-meta">Целевой адресат (ЛПР): ${p.lpr}</p>
+    <div class="metric-row">
+      <div class="metric-box">
+        <div class="metric-val">${p.mc_base} → ${p.mc_upg}</div>
+        <div class="metric-lbl">Индекс синтетического теста (10 000 прогонов)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">${p.pass_upg}%</div>
+        <div class="metric-lbl">Доля устойчивых сценариев после апгрейда V10</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">P19 · 1 = 1</div>
+        <div class="metric-lbl">Визуальный замок: Обсидиан / Платина / Золото 24K</div>
+      </div>
+    </div>
+    <div class="vault-block"><strong>Психологический триггер страницы для ЛПР</strong>${p.psych}</div>
+    <div class="vault-block"><strong>Архитектурное усиление V10 и связь с Единым Организмом мира</strong>${p.upgrade}. Проект сцеплен с научным ядром P01 (Разделы 1–9) и исключает отрицательную системную рефлексию на среду и человека.</div>
+    <div class="vault-block"><strong>Режим раскрытия в Супермаркете Идей (Bounded Disclosure)</strong>Уровень L0 показывает подтверждённый масштаб ценности и стресс-тест без утечки ноу-хау; уровень L1 открывает персональный отраслевой пазл для верифицированного ЛПР; уровень L2 передаёт полную финансово-техническую документацию после подписания NDA.</div>
+  `;
+}
+
+selectCrown('shell');
+renderProjects(6); // Start on P06 Kingdom of Shell in BBM view as well
+</script>
+</body>
+</html>
