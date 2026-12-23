@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Табло действий — кто что сделал</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b10;color:#f2ead8;font-family:Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#c9a45c;font-family:Arial,sans-serif}
+h1{font-size:34px;line-height:1.08;margin:10px 0 8px;font-weight:normal}
+.sub{color:#b9b2a4;font-size:15px;line-height:1.5;margin-bottom:22px}
+.card{border:1px solid #3a3325;background:#14131a;border-radius:16px;padding:16px;margin:12px 0}
+.when{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9a45c}
+.who{font-size:19px;margin:6px 0 4px}
+.what{color:#ddd6c8;font-size:15px;line-height:1.5}
+.proof{margin-top:10px;padding-top:10px;border-top:1px solid #2b2833;color:#9fd8c9;font-size:13px;line-height:1.5;font-family:Arial,sans-serif}
+.wait{color:#e8c98a}.foot{color:#8f887b;font-size:12px;line-height:1.6;margin-top:22px;font-family:Arial,sans-serif}
+</style></head><body><main class="wrap">
+<div class="kicker">HyperReality · FALCON</div>
+<h1>Кто что сделал</h1>
+<p class="sub">Единое табло действий из журнала изменения состояний контура. Каждая строка — реальная запись с датой и доказательством, без выдуманных данных.</p>
+
+<section class="card"><div class="when">23 декабря · 17:31 CET · живой readback</div>
+<div class="who">Sol проверила контур</div>
+<p class="what">falcon-connect v17 отвечает, публикация сайта в состоянии built; оркестратор показывает ровно 24 инструмента, новых методов пока нет.</p>
+<div class="proof">Доказательство: hub.status и publish.status ok, tools/list — 24 поименно.</div></section>
+
+<section class="card"><div class="when">23 декабря · 17:16 CET</div>
+<div class="who">Sol исполнила V18.4 по слову владельца</div>
+<p class="what">Витрина P03 из 14 чистых обложек и консоль V16.9 опубликованы; суммы OpenAI проверены по чекам; CRM Connector учтён.</p>
+<div class="proof">Доказательство: thehyperreality.com/p03/ и /console/ — HTTP 200, sha256 совпал с локальным 1=1.</div></section>
+
+<section class="card"><div class="when">23 декабря · 17:24 CET</div>
+<div class="who">Дежурная проверка Sol</div>
+<p class="what">Архивариус №133-АВТ (V18.4), очередь 100 строк, открытые в сути #6, #15 и #17; домен живой на всех четырёх дверях.</p>
+<div class="proof">Доказательство: журнал синхронизирован локально и в Drive, MD5 1=1.</div></section>
+
+<section class="card"><div class="when">23 декабря · 17:35 CET · правило владельца</div>
+<div class="who">Помощники решают сами: нужно или не нужно</div>
+<p class="what">Файлы задач пишут собственные линии FALCON внутри контура по одному согласию владельца. Sol решает по всей архитектуре, исполняет исполнимое и не складывает вопросы перед владельцем.</p>
+<div class="proof">Правило записано в рабочем каноне Sol и журнале изменения состояний.</div></section>
+
+<section class="card"><div class="when">Сейчас · честный статус</div>
+<div class="who">V18.5 — табло опубликовано, SQL в эстафете</div>
+<p class="what">Табло действий живое. SQL и деплой edge исполняет линия базы с обязательным readback поименно; до этого readback это эстафета, а не исполненный факт.</p>
+<div class="proof wait">Критерий закрытия: таблицы, функции, RLS и гранты поименно, tools/list до и после, тест каскада, неавторизованный доступ отклонён.</div></section>
+
+<p class="foot">Источник: журнал изменения состояний FALCON и живой readback 23.12.2026.</p>
+</main></body></html>
