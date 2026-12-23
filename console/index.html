@@ -2,148 +2,179 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FALCON · Два мира V11.1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>THEHYPERREALITY · ОДНА КНОПКА V16.9 · КУПОЛ P25 (288 ПЛИТ)</title>
 <style>
   :root {
-    --obsidian: #07080B;
-    --panel: #0D1017;
-    --panel-hi: #131824;
-    --platinum: #C8D0D8;
-    --platinum-dim: #8A96A6;
+    --obs: #07080B;
+    --card: #0D1017;
+    --plat: #C8D0D8;
+    --bright: #F2E8D5;
     --gold: #C5A46D;
-    --crystal: #5CE1E6;
-    --border: #232B38;
+    --gold-dim: rgba(197,164,109,0.34);
+    --teal: #1A6B68;
+    --ruby: #8E1B2E;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--obsidian);
-    color: #E8EDF3;
+    background: var(--obs);
+    color: var(--plat);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
-    padding: 20px;
-    min-height: 100vh;
+    padding: 16px 14px 86px;
+    line-height: 1.45;
   }
-  .wrap { max-width: 1280px; margin: 0 auto; }
-  .topbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    padding: 18px 22px; background: var(--panel); border: 1px solid var(--gold);
-    border-radius: 12px; margin-bottom: 18px; gap: 14px;
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .header {
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px;
+    background: linear-gradient(145deg, #10131C 0%, #07080B 100%);
+    margin-bottom: 14px;
   }
-  .kicker { color: var(--gold); font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 700; }
-  .title { font-size: 22px; font-weight: 700; color: #F5F8FC; margin-top: 3px; }
-  .one-btn {
-    background: linear-gradient(135deg, #19150E 0%, #2C2314 100%);
-    color: #F6E6C5; border: 1.5px solid var(--gold);
-    padding: 14px 26px; border-radius: 10px; font-size: 15px; font-weight: 700;
-    cursor: pointer; letter-spacing: 0.6px; transition: all 0.2s ease;
-    box-shadow: 0 0 22px rgba(197, 164, 109, 0.18);
+  .kicker { color: var(--gold); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  h1 { color: var(--bright); font-size: 19px; margin-top: 4px; letter-spacing: 0.03em; }
+  .axiom {
+    margin-top: 10px; padding: 9px 12px; border-left: 2px solid var(--gold);
+    background: rgba(197,164,109,0.07); font-size: 12px; color: var(--bright);
   }
-  .one-btn:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(197, 164, 109, 0.35); }
-  .metrics {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px; margin-bottom: 18px;
+  .impulse-box {
+    background: var(--card); border: 1px solid var(--gold-dim);
+    border-radius: 12px; padding: 14px; margin-bottom: 14px;
   }
-  .mcard {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 10px; padding: 13px 16px;
-  }
-  .mlabel { color: var(--platinum-dim); font-size: 12px; }
-  .mval { color: var(--platinum); font-size: 20px; font-weight: 700; margin-top: 4px; }
-  .mval.gold { color: var(--gold); }
-  .mval.crystal { color: var(--crystal); }
-  .worlds {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;
-  }
-  @media (max-width: 900px) { .worlds { grid-template-columns: 1fr; } }
-  .wbox {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px;
-  }
-  .wbox.upper { border-color: rgba(92, 225, 230, 0.55); }
-  .whead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .wtitle { font-size: 15px; font-weight: 700; color: var(--platinum); }
-  .badge {
-    font-size: 11px; padding: 3px 9px; border-radius: 99px;
-    border: 1px solid var(--gold); color: var(--gold);
-  }
-  .chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-  .chip {
-    background: var(--panel-hi); border: 1px solid #2A3444; border-radius: 7px;
-    padding: 6px 10px; font-size: 12px; color: #DCE4EE; transition: all 0.25s;
-  }
-  .chip.synced { border-color: var(--gold); color: #F5E5C6; }
-  .steps {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; margin-bottom: 18px;
-  }
-  .srow {
-    display: grid; grid-template-columns: 230px 1fr 150px; gap: 12px;
-    padding: 9px 10px; border-bottom: 1px solid #181E29; align-items: center; font-size: 13px;
-  }
-  @media (max-width: 760px) { .srow { grid-template-columns: 1fr; } }
-  .srow:last-child { border-bottom: none; }
-  .stitle { font-weight: 700; color: var(--platinum); }
-  .sstatus { text-align: right; font-family: monospace; color: var(--crystal); font-weight: 700; }
-  .spawner {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px;
-  }
-  .sform { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   input, select {
-    background: #080A0F; color: #E8EDF3; border: 1px solid #2C3647;
-    border-radius: 8px; padding: 10px 12px; font-size: 13px; flex: 1; min-width: 200px;
+    background: #050609; color: var(--bright); border: 1px solid var(--gold-dim);
+    border-radius: 8px; padding: 11px 12px; font-size: 14px; flex: 1 1 100%; min-width: 0; width: 100%;
   }
-  .sbtn {
-    background: #141C29; color: var(--crystal); border: 1px solid var(--crystal);
-    border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+  .gold-btn {
+    background: linear-gradient(135deg, #1F190F 0%, #332816 50%, #1A140C 100%);
+    color: var(--bright); border: 1.5px solid var(--gold); border-radius: 9px;
+    padding: 12px 14px; font-weight: 700; font-size: 13px; white-space: normal; line-height: 1.35; height: auto; letter-spacing: 0.04em;
+    cursor: pointer; width: 100%; margin-top: 8px;
   }
-  pre {
-    background: #050608; border: 1px solid #1F2633; border-radius: 8px;
-    padding: 12px; margin-top: 12px; font-size: 12px; color: #BFD0E0; overflow-x: auto;
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (min-width: 701px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  label { display:block; color: var(--gold); font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; margin-top:10px; }
+  input::placeholder { color: rgba(200,208,216,.55); }
+  select { line-height: 1.5; height: 50px; padding-top: 10px; padding-bottom: 10px; }
+  .card { background: var(--card); border: 1px solid rgba(200,208,216,0.16); border-radius: 12px; padding: 14px; }
+  .card h2 { color: var(--gold); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--bright); word-break: break-all; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: rgba(7,8,11,0.96);
+    border-top: 1px solid var(--gold-dim); display: flex; justify-content: space-around;
+    padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
   }
+  .bottom-nav a { color: var(--plat); text-decoration: none; font-size: 12px; font-weight: 600; }
+  .bottom-nav a.active { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="kicker">NODE-0-VLAD · 9 ПОЧТ & 4 ДОМЕНА → 1 ПАСПОРТ · P00–P25 (30 УЗЛОВ БД)</div>
+    <h1>THEHYPERREALITY · ОДНА КНОПКА V16.9</h1>
+    <div class="axiom">ЗАМОК КОНТЕКСТА: Конструкция P00–P25 (288 плит купола Пазл-Бог) собрана целиком и верна. При сомнении — детерминированный разбор сверху вниз от H0 до Уровня 0 (|Ψ⟩, CMOS, 1550 нм, АТФ).</div>
+  </div>
 
-.wrap>*{min-width:0}.whead{flex-wrap:wrap;gap:8px}.metrics{display:grid;grid-template-columns:repeat(4,1fr)}.chip{cursor:pointer;overflow-wrap:anywhere;text-align:left}.chip[aria-pressed=true]{background:#e2c491;color:#080a0f}.chip:hover{border-color:white}.title{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);font-weight:400}.one-btn{max-width:100%;white-space:normal}.spawner{margin-bottom:18px}.sform>*{min-width:0}.chip-grid{max-height:365px;overflow:auto;align-content:flex-start}.sform input{flex:2}#detail{padding:10px 0;color:#d9e3ed}a{color:var(--crystal)}.hint{color:#b4c3d6;font-size:13px;margin:6px 0}.mval{font-size:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit}section{margin-bottom:14px}#msg{color:#e2c491;margin-top:8px}summary{cursor:pointer}.sbtn{font-size:14px}
-@media(max-width:760px){body{padding:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sform>*{flex:1 1 100%!important;width:100%}.mcard{min-width:0;padding:10px}.wbox{min-width:0}.sstatus{text-align:left}.topbar{padding:14px}.chip-grid{max-height:250px}input,select{font-size:16px}.one-btn{width:100%}}
-</style></head><body><main class="wrap">
-<header class="topbar"><div><div class="kicker">FALCON WORLD　/　P05　·　V11.1</div><div class="title">Два мира</div><div class="hint">Локальная модель · 21 декабря 2026</div></div><button class="one-btn" onclick="run()">Проверить и сохранить граф</button></header>
-<div class="metrics"><div class="mcard"><div class="mlabel">Парные узлы</div><div class="mval gold" id="m0">—</div></div><div class="mcard"><div class="mlabel">Проекты</div><div class="mval crystal" id="m1">—</div></div><div class="mcard"><div class="mlabel">География / шлюзы</div><div class="mval gold" id="m2">—</div></div><div class="mcard"><div class="mlabel">Сверка копии</div><div class="mval crystal" id="m3">—</div></div></div>
-<section class="spawner"><div class="kicker">ВЫБРАННАЯ ПАРА</div><div id="detail"></div>
-<div class="hint">Нажми на узел в любом мире, чтобы найти его пару. Статусы проектов взяты из мастер-таблицы на дату сборки. Изменения хранятся в этом браузере. Внешние сервисы не запускаются.</div>
-<div class="sform"><input id="sig-name" aria-label="Название узла" maxlength="110" placeholder="Название нового узла"><select aria-label="Слой" id="sig-layer">
-        <option value="7_WORKFLOW_DAG">7_WORKFLOW_DAG (Задача / Сделка)</option>
-        <option value="1_GEO_ROUTING">1_GEO_ROUTING (Точка Google Maps)</option>
-        <option value="2_IDENTITY_9TO1">2_IDENTITY_9TO1 (Порт / Ключ входа)</option>
-        <option value="3_SOCIAL_CONSENT">3_SOCIAL_CONSENT (Контакт МАГНИТ / Круг P22)</option>
-        <option value="4_SEMANTIC_KNOWLEDGE">4_SEMANTIC_KNOWLEDGE (Документ / Серия)</option>
-        <option value="5_ATTENTION_SIGNAL">5_ATTENTION_SIGNAL (Визуал Вкуса Алексея P19)</option>
-        <option value="6_BIOPHYSICS_HEALTH">6_BIOPHYSICS_HEALTH (Время и ресурс человека)</option>
-      </select><button class="sbtn" onclick="spawn()">Добавить пару</button></div>
-<div id="msg" role="status"></div></section>
-<div class="worlds"><div class="wbox upper"><div class="whead"><div class="wtitle">Верхний мир · замысел</div><span class="badge" id="n0"></span></div><div class="chip-grid" id="c0"></div></div><div class="wbox "><div class="whead"><div class="wtitle">Нижний мир · учёт</div><span class="badge" id="n1"></span></div><div class="chip-grid" id="c1"></div></div></div>
-<section class="steps"><div class="whead"><div class="wtitle">Семь проверок</div><span class="badge">Локальные данные</span></div><div id="checks">Нажми «Проверить и сохранить граф».</div></section>
-<section class="spawner"><div class="wtitle">Снимок графа</div><div class="hint">В JSON сохраняются оба списка узлов, связи и результаты проверок. Для переноса на другое устройство скачай копию.</div>
-<div class="sform"><button class="sbtn" onclick="saveFile()">Скачать JSON</button><button class="sbtn" onclick="$('file').click()">Загрузить JSON</button><input id="file" type="file" accept=".json" hidden></div><details><summary>Журнал проверки</summary><pre id="log"></pre></details>
-<p class="hint">Паспорт V11.0 указывает λ₂ = 0,7274 и F = 0,999998 для авторской модели. Здесь проверяются пары, без расчёта этих показателей и без проверки внешних API.</p></section></main>
+  <div class="impulse-box">
+    <div class="kicker">ЕДИНЫЙ ИМПУЛЬС ВЛАДЕЛЬЦА (ГОЛОС / ДИКТОВКА IPHONE → ВСЕ 4 ЛИНИИ ИИ)</div>
+    <label for="ownerSignal">Импульс владельца</label>
+    <div class="row">
+      <input id="ownerSignal" type="text" placeholder="Скажи или введи импульс (например: Выпусти питч P06 / Проверь дельту)...">
+    </div>
+    <button class="gold-btn" onclick="dispatchOneButton()">⚡ ЗАПУСТИТЬ ОДНОЙ КНОПКОЙ · 1 = 1</button>
+    <div id="dispatchOut" class="mono" style="margin-top:8px;">Статус: КОНСОЛЬ V16.9 · ОТПРАВКА В ШИНУ НЕ ПОДКЛЮЧЕНА (ЧЕСТНЫЙ НОЛЬ) · КНОПКА ФОРМИРУЕТ ЛОКАЛЬНУЮ КВИТАНЦИЮ</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Функтор перевода ID в Гиперреальность (3 точки)</h2>
+      <label for="rawIdInput">Идентификатор</label>
+      <div class="row">
+        <input id="rawIdInput" type="text" placeholder="Вставь любой ID (Gmail hex16, Drive 1..., Case, UUID)...">
+        <select id="meridianSel">
+          <option value="0">М00 · P00 Ядро</option>
+          <option value="1">М01 · P01 Монография</option>
+          <option value="3">М03 · P03 Небесная коррупция</option>
+          <option value="6">М06 · P06 Kingdom of Shell</option>
+          <option value="17">М17 · P17 Data Router</option>
+          <option value="24">М24 · P25 Купол 288</option>
+        </select>
+      </div>
+      <button class="gold-btn" onclick="translateToHyperReality()">ПЕРЕВЕСТИ ID В КОНТУР ГИПЕРРЕАЛЬНОСТИ</button>
+      <div id="idOut" class="mono" style="margin-top:10px;">Ожидание сигнала идентификатора...</div>
+    </div>
+
+    <div class="card">
+      <h2>Срез купола P25 (24 × 12 = 288 плит)</h2>
+      <div class="mono">
+        • Проекты: P00–P25 (26 узлов · Лист 14 = 30 узлов)<br>
+        • Мастер-план: 86/89 в контуре (96,63% с V16.9, по Архивариусу №124-АВТ)<br>
+        • Почта 9→1: Фильтр Gmail query → Label_68 (по Архивариусу №124-АВТ)<br>
+        • Сайт: /, /magnet/, /hall/, /owner/ HTTP 200 (дежурная проверка 23.12.2026 03:10 CET)<br>
+        • Шум Multigravity Demo: ОТСЕЧЁН (0 ручных кликов)
+      </div>
+    </div>
+  </div>
+<p style="text-align:center;font-size:13px;margin-top:4px;"><a href="/p03/" style="color:var(--gold);text-decoration:none;">Витрина P03 · Небесная коррупция — 14 обложек</a></p>
+</div>
+
+<nav class="bottom-nav">
+  <a href="/">Корона</a>
+  <a href="/blackbox/">Двери (23+)</a>
+  <a href="/console/" class="active">Одна кнопка</a>
+  <a href="/magnet/">Магнит</a>
+  <a href="/owner/">Ключ</a>
+</nav>
+
 <script>
-const names=["Вена (Node 0 · 48.22, 16.39)","Украина (Корни · NOTAM)","Перекоп / Армянск (Родители)","Констанца—Севилья (P12)","Израиль / Левант (Коридор)","Дубай (P06 KINGDOM)","Италия / Франция (OEM & Safran)","Ночной транзит ЕС (P13)","P00 Memory OS & Одна кнопка","P01 Генеративная реальность","P02 Structural Falcon D1-128","P03 Небесная коррупция (68 серий)","P04 Апокалипсис как искусство","P05 HyperReality 3D","P06 Королевство Shell","P07 Ice Caviar","P08 Real Result Care","P09 Пазлбук","P10 Black Box Market","P11 Reserve Air","P12 Два авиахаба · Констанца — Севилья","P13 Ночная доставка автобусами","P14 Коридор желаний","P15 Страхование обещаний","P16 Верификация R=D⊕C","P17 Data Router","P18 Аудит GDPR (изолирован)","P19 Вкус Алексея","P20 InterContinental Klimt","P21 MIRA (52 поля, приватно)","P22 Personal Angel & Круг","iPhone + Mac 0м (Face ID)","Google AI Ultra 20TB + Antigravity","ChatGPT (4 профиля, 0 кронов)","Mistral / Sol (S2S)","Meta Muse VM + WhatsApp","thehyperreality.com (/magnet/ /one/ /id/)","Google Calendar Вены","Falcon World · Google Drive"],info={"P00":"Memory OS и Одна Кнопка","P01":"Генеративная реальность","P02":"Structural Falcon D1-D128","P03":"Небесная коррупция (Центр исполнения желаний)","P04":"Апокалипсис как искусство","P05":"HyperReality 3D","P06":"Kingdom of Shell (Emirates A380 + Гиперкары + Отель)","P07":"Ice Caviar","P08":"Real Result Care","P09":"Пазлбук","P10":"Black Box Market","P11":"Reserve Air","P12":"Два авиахаба (Констанца - Севилья)","P13":"Ночная доставка автобусами","P14":"Коридор желаний","P15":"Страхование обещаний","P16":"Ортогональная верификация ИИ (Детектор лжи R = D XOR C)","P17":"Data Router","P18":"Следствие и регуляторный аудит ИИ","P19":"Визуальная грамматика (Вкус Алексея)","P20":"Архитектурный музей (InterContinental Vienna Klimt)","P21":"MIRA (Мои предпочтения)","P22":"Personal Angel — Личный ангел-хранитель"},$=id=>document.getElementById(id),key='falcon.p05.v11.1',base=names.map((name,i)=>({name,layer:i<8?'geo':i<31?'project':'gateway'}));
-let more=[],sel=13,last=null;
-const valid=x=>Array.isArray(x)&&x.length<=500&&x.every(t=>typeof t?.name==='string'&&t.name.trim()&&t.name.length<=110&&[...$('sig-layer').options].some(o=>o.value===t.layer))&&new Set([...base,...x].map(t=>t.name.trim().toLowerCase())).size===base.length+x.length;
-function graph(){let rows=base.concat(more);return {version:'11.1',upper:rows.map((n,i)=>({...n,id:'HR-'+(i+1)})),lower:rows.map((n,i)=>({...n,id:'LOW-'+(i+1)})),edges:rows.map((n,i)=>['HR-'+(i+1),'LOW-'+(i+1)])}}
-function choose(i,scroll=true){sel=i;const g=graph(),n=g.upper[i];$('detail').textContent=n.id+' ↔ '+g.lower[i].id+'   ·   '+(n.layer==='project'?info[n.name.slice(0,3)]:n.name)+'   /   '+n.layer;for(let j of [0,1]){let box=$('c'+j);[...box.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));if(scroll){let b=box.children[i];box.scrollTop+=b.getBoundingClientRect().top-box.getBoundingClientRect().top-10}}}
-function draw(){let g=graph();[g.upper,g.lower].forEach((rows,j)=>{let box=$('c'+j);box.replaceChildren();$('n'+j).textContent=rows.length+' узлов';rows.forEach((v,i)=>{let b=document.createElement('button');b.className='chip'+(j?'':' synced');b.textContent=v.name;b.onclick=()=>choose(i);box.append(b)})});$('m0').textContent=g.edges.length+' × 2 = '+2*g.edges.length;$('m1').textContent=base.filter(n=>n.layer==='project').length+' / 23';$('m2').textContent=base.filter(n=>n.layer==='geo').length+' / '+base.filter(n=>n.layer==='gateway').length;choose(sel,false)}
-function run(){let g=graph(),ids=new Set(g.upper.filter(x=>x.layer==='project').map(x=>x.name.slice(0,3)));let c=[
-['Проекты','Все коды P00–P22',ids.size===23&&Object.keys(info).every(k=>ids.has(k))],
-['География','8 исходных узлов',base.filter(n=>n.layer==='geo').length===8],
-['Шлюзы','8 меток подключений',base.filter(n=>n.layer==='gateway').length===8],
-['Уникальность','Названия и слои новых пар',valid(more)],
-['Связи','Одна связь на каждую пару',g.edges.every(([u,l],i)=>u===g.upper[i].id&&l===g.lower[i].id&&g.upper[i].name===g.lower[i].name)&&g.edges.length===g.upper.length],
-['Отображение','Два списка на экране',[0,1].every(j=>$('c'+j).children.length===g.edges.length&&[...$('c'+j).children].every((b,i)=>b.textContent===g.upper[i].name))]];
-let ok=false;if(c.every(t=>t[2]))try{let v=JSON.stringify(g);localStorage.setItem(key,v);ok=localStorage.getItem(key)===v}catch{}
-c.push(['Хранилище','Чтение сохранённой копии',ok]);last={utc:new Date().toISOString(),checks:c};$('m3').textContent=c.filter(x=>x[2]).length+' / 7';$('checks').replaceChildren();c.forEach(([a,b,v])=>{let e=document.createElement('div');e.className='srow';e.innerHTML='<div class="stitle">'+a+'</div><div>'+b+'</div><div class="sstatus">'+(v?'Пройдено':'Нет')+'</div>';$('checks').append(e)});$('log').textContent=JSON.stringify(last,null,2);$('msg').textContent=ok?'Сохранено и прочитано обратно · '+g.edges.length+' пар.':'Локальная копия не подтверждена. Скачай JSON.'}
-function spawn(){let name=$('sig-name').value.trim(),layer=$('sig-layer').value;let x=more.concat({name,layer});if(!valid(x))return $('msg').textContent='Нужно непустое уникальное имя. Лимит — 500 новых пар.';more=x;sel=base.length+more.length-1;draw();choose(sel);run();$('sig-name').value=''}
-function saveFile(){run();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...graph(),receipt:last},null,2)],{type:'application/json'}));a.download='Falcon_Graph.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function restore(g){let old=more;try{if(g.version!=='11.1')throw Error();let x=g.upper.slice(base.length).map(({name,layer})=>({name,layer}));if(!valid(x))throw Error();more=x;let v=graph();for(let k of ['upper','lower','edges'])if(JSON.stringify(v[k])!==JSON.stringify(g[k]))throw Error();sel=13;draw()}catch(e){more=old;throw e}}
-$('file').onchange=async e=>{try{let f=e.target.files[0];if(f.size>1500000)throw Error();restore(JSON.parse(await f.text()));run()}catch{$('msg').textContent='Файл отклонён. Проверь версию и связи.'}e.target.value=''};
-$('sig-name').onkeydown=e=>{if(e.key==='Enter')spawn()};draw();try{let g=localStorage.getItem(key);if(g){restore(JSON.parse(g));$('msg').textContent='Загружена локальная копия.'}}catch{$('msg').textContent='Сохранённая копия недоступна.'}
-</script></body></html>
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function translateToHyperReality() {
+  const raw = document.getElementById("rawIdInput").value.trim();
+  const m = parseInt(document.getElementById("meridianSel").value, 10) || 0;
+  if (!raw) return;
+  let cls = "КЛАСС III · Крипто-токен (CSPRNG -> Индексное связывание)";
+  let timeInfo = "Собственных часов нет -> привязка к такту приёма";
+  let p = 3;
+  if (/^[0-9a-fA-F]{16}$/.test(raw)) {
+    const big = BigInt("0x" + raw);
+    const tsMs = Number(big >> 20n);
+    cls = "КЛАСС I · 64-битные часы Snowflake/Gmail (3 точки -> 1=1)";
+    timeInfo = "Извлечённое время UTC: " + new Date(tsMs).toISOString();
+    p = 2;
+  } else if (/^1[A-Za-z0-9_-]{43}$/.test(raw)) {
+    cls = "КЛАСС III · Google Doc/Sheet (Префикс '1' + 256 бит / 32 байта)";
+    p = 8;
+  } else if (/^1[A-Za-z0-9_-]{32}$/.test(raw)) {
+    cls = "КЛАСС III · Google Folder/Media (Префикс '1' + 192 бита / 24 байта = База-24)";
+    p = 4;
+  } else if (/^[0-9]{7,10}$/.test(raw)) {
+    cls = "КЛАСС I · Монотонный глобальный автоинкремент очереди";
+    p = 10;
+  } else if (/^[0-9a-fA-F]{40,64}$/.test(raw)) {
+    cls = "КЛАСС II · Контентно-адресуемый хеш (1=1 от байтов)";
+    p = 5;
+  }
+  const h = (await sha256Hex("NODE-0-VLAD::" + raw)).slice(0, 12).toUpperCase();
+  const tile = (m % 24) * 12 + (p % 12) + 1;
+  document.getElementById("idOut").innerHTML =
+    "HR-UID: HR-M" + String(m).padStart(2, "0") + "P" + String(p).padStart(2, "0") + "-" + h +
+    "<br>Плита купола P25: #" + tile + " из 288" +
+    "<br>Тип: " + cls +
+    "<br>" + timeInfo;
+}
+
+async function dispatchOneButton() {
+  const sig = document.getElementById("ownerSignal").value.trim() || "SYNC_DELTA_V16_9";
+  const h = (await sha256Hex(sig + "::" + Date.now())).slice(0, 10).toUpperCase();
+  document.getElementById("dispatchOut").textContent =
+    "Локальная квитанция CMD-" + h + " сформирована. Отправка в шину в этой сборке НЕ подключена (честный ноль).";
+}
+</script>
+</body>
+</html>
