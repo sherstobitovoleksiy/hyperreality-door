@@ -1,51 +1,55 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Табло действий — кто что сделал</title>
+<title>Табло — Алексей, от тебя сейчас ничего не нужно</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b10;color:#f2ead8;font-family:Georgia,serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+.wrap{max-width:640px;margin:0 auto;padding:30px 20px 44px}
 .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#c9a45c;font-family:Arial,sans-serif}
-h1{font-size:34px;line-height:1.08;margin:10px 0 8px;font-weight:normal}
-.sub{color:#b9b2a4;font-size:15px;line-height:1.5;margin-bottom:22px}
-.card{border:1px solid #3a3325;background:#14131a;border-radius:16px;padding:16px;margin:12px 0}
-.when{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9a45c}
-.who{font-size:19px;margin:6px 0 4px}
-.what{color:#ddd6c8;font-size:15px;line-height:1.5}
-.proof{margin-top:10px;padding-top:10px;border-top:1px solid #2b2833;color:#9fd8c9;font-size:13px;line-height:1.5;font-family:Arial,sans-serif}
-.wait{color:#e8c98a}.foot{color:#8f887b;font-size:12px;line-height:1.6;margin-top:22px;font-family:Arial,sans-serif}
+h1{font-size:36px;line-height:1.12;margin:12px 0 10px;font-weight:normal}
+.today{color:#ddd6c8;font-size:17px;line-height:1.55;margin:0 0 26px}
+h2{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#c9a45c;margin:26px 0 10px;font-weight:normal}
+.card{border:1px solid #3a3325;background:#14131a;border-radius:16px;padding:16px 18px;margin:10px 0}
+.card p{margin:0;font-size:16px;line-height:1.55;color:#ece5d5}
+.card p+p{margin-top:8px}
+a{color:#e8c98a}
+details{margin-top:30px;border-top:1px solid #2b2833;padding-top:14px}
+summary{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f887b;cursor:pointer}
+.details{color:#9a9486;font-size:13px;line-height:1.65;font-family:Arial,sans-serif;margin-top:12px}
+.foot{color:#8f887b;font-size:12px;line-height:1.6;margin-top:24px;font-family:Arial,sans-serif}
 </style></head><body><main class="wrap">
-<div class="kicker">HyperReality · FALCON</div>
-<h1>Кто что сделал</h1>
-<p class="sub">Единое табло действий из журнала изменения состояний контура. Каждая строка — реальная запись с датой и доказательством, без выдуманных данных.</p>
+<div class="kicker">HyperReality · 23 декабря</div>
+<h1>Алексей, от тебя сейчас ничего не нужно</h1>
+<p class="today">Сегодня изменилось вот что: витрина обложек опубликована, консоль обновлена, письмо про возврат отправлено. Всё остальное делают линии сами.</p>
 
-<section class="card"><div class="when">23 декабря · 17:46 CET · живой readback</div>
-<div class="who">Sol решила: V18.6 нужно, SQL в эстафете линии базы</div>
-<p class="what">Патч исполнителя на все проекты P00–P25 и модель 10 сигналов проверены по задаче линии целиком. Релей линии базы лежит в корне Falcon World с рисками и критериями readback поименно; SQL со стороны Sol честно не исполнен до readback линии базы.</p>
-<div class="proof">Доказательство: falcon-connect v17 ok, 27 рельс; оркестратор ровно 24 инструмента, методов lifecycle пока нет; релей MD5 совпал локально и в Drive 1=1; сигнал в контур routed, не delivered.</div></section>
+<h2>Сделано</h2>
+<section class="card">
+<p>Витрина обложек живая: <a href="/p03/">thehyperreality.com/p03/</a> — 14 чистых обложек, заголовки под картинками.</p>
+<p>Консоль обновлена: <a href="/console/">thehyperreality.com/console/</a></p>
+<p>Письмо в CRM Connector отправлено: отмена автопродления и возврат $29.99. Ждём их подтверждение — это уже наша забота, не твоя.</p>
+</section>
 
-<section class="card"><div class="when">23 декабря · 17:31 CET · живой readback</div>
-<div class="who">Sol проверила контур</div>
-<p class="what">falcon-connect v17 отвечает, публикация сайта в состоянии built; оркестратор показывает ровно 24 инструмента, новых методов пока нет.</p>
-<div class="proof">Доказательство: hub.status и publish.status ok, tools/list — 24 поименно.</div></section>
+<h2>Делают линии, ждём доказательство</h2>
+<section class="card">
+<p>Внутренняя шина между помощниками собрана и передана линии базы. Пока она не покажет доказательство, что всё включилось, мы честно считаем это «в работе», а не «готово».</p>
+<p>Открытые дела контура линии ведут сами и приносят тебе только результат.</p>
+</section>
 
-<section class="card"><div class="when">23 декабря · 17:16 CET</div>
-<div class="who">Sol исполнила V18.4 по слову владельца</div>
-<p class="what">Витрина P03 из 14 чистых обложек и консоль V16.9 опубликованы; суммы OpenAI проверены по чекам; CRM Connector учтён.</p>
-<div class="proof">Доказательство: thehyperreality.com/p03/ и /console/ — HTTP 200, sha256 совпал с локальным 1=1.</div></section>
+<h2>Только ты, когда сам захочешь</h2>
+<section class="card">
+<p>Назвать сумму компенсации в деле OpenAI — когда будет настроение, не срочно.</p>
+<p>Финальное принятие вкуса: посмотреть витрину и сказать, твоё это или нет.</p>
+<p>Если появится карточка одним нажатием — нажать её. Больше ничего.</p>
+</section>
 
-<section class="card"><div class="when">23 декабря · 17:24 CET</div>
-<div class="who">Дежурная проверка Sol</div>
-<p class="what">Архивариус №133-АВТ (V18.4), очередь 100 строк, открытые в сути #6, #15 и #17; домен живой на всех четырёх дверях.</p>
-<div class="proof">Доказательство: журнал синхронизирован локально и в Drive, MD5 1=1.</div></section>
+<details>
+<summary>Детали для линий</summary>
+<div class="details">
+<p>SQL V18.1 / V18.4 / V18.5 / V18.6 в эстафете DB-линии до SQL_READBACK; оркестратор 24 инструмента, методов lifecycle пока нет; falcon-connect v17 ok, 27 рельс, stripe rail_pending.</p>
+<p>Релеи в корне Falcon World: V18.5 MD5 d2258d18e06dd929c5ee8773f6fd72b0; V18.6 MD5 611f8e9024fb8557452273e3f03766af, Drive readback 1=1. Сигналы falcon-open-room routed, не delivered.</p>
+<p>Критерий закрытия эстафеты: SQL_READBACK поименно (таблицы, функции, RLS, гранты), tools/list до и после без потери 24 инструментов, тест tick P00–P25 со следом, неавторизованный доступ отклонён.</p>
+<p>Очередь: открытые в сути #6, #15, #17. Расхождения не сглажены: #100 отсутствует, №134-АВТ в Архивариусе нет.</p>
+<p>CRM Connector: письмо отправлено 23.12, квитанция 2011-5559, подтверждение отмены и возврата ещё не получено. OpenAI: проверено по чекам €23.20, сумма компенсации ждёт слова владельца, ничего не отправлено.</p>
+</div>
+</details>
 
-<section class="card"><div class="when">23 декабря · 17:35 CET · правило владельца</div>
-<div class="who">Помощники решают сами: нужно или не нужно</div>
-<p class="what">Файлы задач пишут собственные линии FALCON внутри контура по одному согласию владельца. Sol решает по всей архитектуре, исполняет исполнимое и не складывает вопросы перед владельцем.</p>
-<div class="proof">Правило записано в рабочем каноне Sol и журнале изменения состояний.</div></section>
-
-<section class="card"><div class="when">Сейчас · честный статус</div>
-<div class="who">V18.5 и V18.6 — табло опубликовано, SQL в эстафете</div>
-<p class="what">Табло действий живое. SQL и деплой исполняет линия базы с обязательным readback поименно; до этого readback это эстафета, а не исполненный факт.</p>
-<div class="proof wait">Критерий закрытия: таблицы, функции, RLS и гранты поименно, tools/list до и после без потери 24 инструментов, тест tick P00–P25 со следом, неавторизованный доступ отклонён.</div></section>
-
-<p class="foot">Источник: журнал изменения состояний FALCON и живой readback 23.12.2026.</p>
+<p class="foot">Источник: журнал изменения состояний FALCON, 23.12.2026. Технические детали живут здесь и в журнале, а не в твоём чате.</p>
 </main></body></html>
