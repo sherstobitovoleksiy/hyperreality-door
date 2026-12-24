@@ -54,11 +54,12 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 <div class="ghost" id="leave" role="button">Выйти на этом устройстве</div>
 </div>
 <p id="msg"></p>
+<p id="serverstate" class="hint" style="margin:14px 0 0"></p>
 
 <div id="inside" hidden>
 <section>
 <h2 class="serif">Ты внутри. Все идентификаторы — один человек.</h2>
-<p class="hint">Честно о входе: лицо проверяет сам телефон — WebAuthn / Face ID на устройстве, ключ хранится на устройстве. Серверной проверки подписи у сайта пока нет, поэтому состояние «внутри» — локальное для этого устройства, а не серверная сессия.</p>
+<p class="hint">Честно о входе: лицо подтверждает телефон (WebAuthn / Face ID), а подпись теперь проверяет сервер контура — Supabase-функция hr-owner-auth. Сессия контура живёт 30 дней. Если сервер недоступен, страница честно работает в запасном режиме: локальный ключ этого устройства.</p>
 <p class="hint">Алексей Шерстобитов и Влад — один владелец, Node 0. Телефоны остаются приватными и на сайт не выносятся.</p>
 <div class="card">
 <div class="row"><b>Узел</b><span>HR-OWNER-ALEXEY</span></div>
@@ -105,6 +106,7 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 </main>
 <nav><a href="/">Главная</a><a href="/blackbox/">Двери</a><a href="/magnet/">Магнит</a><a class="on" href="/owner/">Владелец</a></nav>
 <script src="/assets/crown.js"></script>
+<script src="/scripts/hr-owner-auth.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 if(window.PHOTOS&&PHOTOS.crown)$('hero').src=PHOTOS.crown;
@@ -112,12 +114,15 @@ function b64u(buf){var b=new Uint8Array(buf),s='';b.forEach(function(x){s+=Strin
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
 async function contour(text){try{var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actor:'owner',source_room:'owner-door',content:text})});var j=await r.json();return !!j.ok}catch(e){return false}}
 function openInside(text,quiet){$('inside').hidden=false;$('gate').hidden=true;$('insidestate').hidden=false;localStorage.setItem('hr_owner_inside','1');localStorage.setItem('hr_owner_inside_at',new Date().toISOString());$('msg').textContent=text;if(!quiet)$('inside').scrollIntoView({behavior:'smooth'})}
-$('leave').onclick=function(){localStorage.removeItem('hr_owner_inside');localStorage.removeItem('hr_owner_inside_at');$('inside').hidden=true;$('insidestate').hidden=true;$('gate').hidden=false;$('msg').textContent='Ты вышел на этом устройстве. Ключ лицом на телефоне сохранён — вход снова в одно касание.'};
+$('leave').onclick=async function(){try{await hrLogout()}catch(_e){}localStorage.removeItem('hr_owner_inside');localStorage.removeItem('hr_owner_inside_at');$('inside').hidden=true;$('insidestate').hidden=true;$('gate').hidden=false;$('msg').textContent='Ты вышел на этом устройстве. Ключ лицом на телефоне сохранён — вход снова в одно касание.'};
 if(localStorage.getItem('hr_owner_inside')==='1'&&localStorage.getItem('hr_id_cred')){openInside('С возвращением, Алексей. ☀️ Лицо уже подтверждено на этом устройстве — ты внутри, входить ещё раз не нужно.',true)}
+(async function(){try{var s=await hrServerSession();if(s&&s.ok){openInside('С возвращением, Алексей. ☀️ Серверное узнавание живо: сессия контура HR-OWNER-ALEXEY подтверждена сервером.',true);$('serverstate').textContent='● Серверная сессия жива · подпись лица проверена сервером hr-owner-auth';return}}catch(_e){}$('serverstate').textContent='Серверное узнавание подключено: войди лицом — сервер выдаст сессию контура на 30 дней';})();
 $('create').onclick=async function(){
  if(!window.PublicKeyCredential){$('msg').textContent='Открой эту страницу в Safari на твоём iPhone — там лицо работает.';return}
  $('msg').textContent='Телефон смотрит на тебя…';
  try{
+    try{await hrServerRegister();var ok2=await contour('OWNER_ID v2 '+new Date().toISOString()+'\nАлексей создал ключ лицом в двери владельца. Подпись проверена сервером (hr-owner-auth). Узел HR-OWNER-ALEXEY.');openInside(ok2?'Готово, Алексей. ☀️ Лицо — твой ключ: подпись проверена сервером, сессия контура 30 дней.':'Ключ создан и подтверждён сервером. Ты внутри; связь с контуром довяжем при входе.');return}catch(_e){}
+
   var cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'HyperReality',id:'thehyperreality.com'},user:{id:new TextEncoder().encode('HR-OWNER-ALEXEY'),name:'sherstobitovoleksiy@gmail.com',displayName:'Алексей'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},timeout:120000,attestation:'none'}});
   var cid=b64u(cred.rawId);localStorage.setItem('hr_id_cred',cid);
   var ok=await contour('OWNER_ID v1 '+new Date().toISOString()+'\nАлексей создал ключ лицом в двери владельца. Узел HR-OWNER-ALEXEY. Публичный номер ключа: '+cid);
@@ -128,6 +133,8 @@ $('enter').onclick=async function(){
  if(!window.PublicKeyCredential){$('msg').textContent='Открой эту страницу в Safari на твоём iPhone — там лицо работает.';return}
  $('msg').textContent='Телефон смотрит на тебя…';
  try{
+    try{await hrServerLogin();contour('OWNER_ID v2 '+new Date().toISOString()+'\nАлексей вошёл лицом в дверь владельца. Подпись проверена сервером, сессия контура 30 дней. Узел HR-OWNER-ALEXEY.');openInside('Это ты, Алексей. ☀️ Лицо узнано сервером — сессия контура жива 30 дней, без единого пароля.');return}catch(_e){}
+
   var opts={challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:'thehyperreality.com',userVerification:'required',timeout:120000};
   var saved=localStorage.getItem('hr_id_cred');if(saved)opts.allowCredentials=[{type:'public-key',id:unb64u(saved)}];
   var cred=await navigator.credentials.get({publicKey:opts});
