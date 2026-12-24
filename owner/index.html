@@ -28,7 +28,7 @@ h2{font-size:26px;font-weight:500;margin:0 0 6px}
 .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #1c1a14;font-size:15px}
 .row:last-child{border-bottom:0}.row span{color:var(--mut);text-align:right;word-break:break-all}
 .bar{height:10px;border-radius:99px;background:#1c1a14;overflow:hidden;margin:12px 0 8px}
-.bar i{display:block;height:100%;width:82%;background:linear-gradient(90deg,var(--red),var(--gold))}
+.bar i{display:block;height:100%;width:91.36%;background:linear-gradient(90deg,var(--red),var(--gold))}
 textarea{width:100%;min-height:130px;border-radius:16px;border:1px solid var(--line);background:var(--marble);color:var(--pl);padding:16px;font-size:17px;font-family:inherit}
 .lines{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .line{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--marble)}
@@ -45,13 +45,20 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 <div class="steps"><span>1 · КОРОНА</span><span>2 · ДВЕРЬ</span><span class="on">3 · КЛЮЧ</span></div>
 <h1 class="serif">Алексей, это твоя дверь.</h1>
 <p class="sub">Один раз войди лицом — и все твои идентификаторы, совет и автоматизация уже внутри. Без паролей и без повторных разрешений.</p>
+<div id="gate">
 <div class="gold" id="enter" role="button">Войти лицом</div>
 <div class="ghost" id="create" role="button">Первый раз — создать ключ лицом</div>
+</div>
+<div id="insidestate" hidden>
+<div class="card" style="border-color:var(--gold)"><b>● Вы внутри · узнан по лицу</b><br><span style="color:var(--mut);font-size:14px;line-height:1.5">Вошёл лицом — значит внутри. Кнопки «войти ещё раз» здесь больше нет.</span></div>
+<div class="ghost" id="leave" role="button">Выйти на этом устройстве</div>
+</div>
 <p id="msg"></p>
 
 <div id="inside" hidden>
 <section>
 <h2 class="serif">Ты внутри. Все идентификаторы — один человек.</h2>
+<p class="hint">Честно о входе: лицо проверяет сам телефон — WebAuthn / Face ID на устройстве, ключ хранится на устройстве. Серверной проверки подписи у сайта пока нет, поэтому состояние «внутри» — локальное для этого устройства, а не серверная сессия.</p>
 <p class="hint">Алексей Шерстобитов и Влад — один владелец, Node 0. Телефоны остаются приватными и на сайт не выносятся.</p>
 <div class="card">
 <div class="row"><b>Узел</b><span>HR-OWNER-ALEXEY</span></div>
@@ -67,10 +74,10 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 
 <section>
 <h2 class="serif">Продвижение</h2>
-<p class="hint">Мастер-план портфеля по канону V12.6 и записи Архивариуса №082.</p>
-<div class="card"><b>37 из 45 шагов</b><div class="bar"><i></i></div><span style="color:var(--mut)">82% · 23 проекта P00–P22 · цель «Счастливый Алексей»</span></div>
+<p class="hint">Мастер-план портфеля по мастер-таблице 2026-12-22, канону V16.3 и записи Архивариуса №117-АВТ.</p>
+<div class="card"><b>74 из 81 шагов</b><div class="bar"><i></i></div><span style="color:var(--mut)">91,36% · 25 проектов P00–P24 · цель «Счастливый Алексей»</span></div>
 <div class="card">
-<div class="row"><b>Готово</b><span>Black Box 23 комнаты живой, V12.6, дизайн-система</span></div>
+<div class="row"><b>Готово</b><span>Black Box живой, V16.3, дизайн-система · лист 15 карты внутренних подключений A–F PRODUCT=1</span></div>
 <div class="row"><b>Следующее</b><span>консоль V11.1 после визуального теста</span></div>
 <div class="row"><b>Ждёт тебя</b><span>обложки P03: генерировать или публиковать 14 из 54</span></div>
 <div class="row"><b>Ждёт мир</b><span>ответ DPC Dublin · твой Mac для локального моста</span></div>
@@ -92,6 +99,7 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 <div class="gold" id="send" role="button">Сказать совету — выполнять</div>
 <p id="receipt" class="hint" style="margin-top:14px"></p>
 <div class="card"><b>Папка задач</b><p class="hint" style="margin:8px 0 0">Falcon World → «00_ЗАДАЧИ_АЛЕКСЕЯ_СЮДА_СОЛ_ПРОСЫПАЕТСЯ». Положи туда файл с задачей — дежурная проверка Sol увидит его и начнёт работу. Задачи из этого окна и из чата идут тем же путём.</p></div>
+<div class="card"><b>Комната трёх интеллектов</b><p class="hint" style="margin:8px 0 0">Gemini, ChatGPT и Mistral/Antigravity с полной графовой памятью контура — и Sol четвёртой дежурной — ждут тебя в <a href="/council/" style="color:var(--gold2)">комнате совета</a>. Ты уже внутри — входить ещё раз не нужно.</p></div>
 </section>
 </div>
 </main>
@@ -103,7 +111,9 @@ if(window.PHOTOS&&PHOTOS.crown)$('hero').src=PHOTOS.crown;
 function b64u(buf){var b=new Uint8Array(buf),s='';b.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
 async function contour(text){try{var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actor:'owner',source_room:'owner-door',content:text})});var j=await r.json();return !!j.ok}catch(e){return false}}
-function openInside(text){$('inside').hidden=false;$('msg').textContent=text;$('inside').scrollIntoView({behavior:'smooth'})}
+function openInside(text,quiet){$('inside').hidden=false;$('gate').hidden=true;$('insidestate').hidden=false;localStorage.setItem('hr_owner_inside','1');localStorage.setItem('hr_owner_inside_at',new Date().toISOString());$('msg').textContent=text;if(!quiet)$('inside').scrollIntoView({behavior:'smooth'})}
+$('leave').onclick=function(){localStorage.removeItem('hr_owner_inside');localStorage.removeItem('hr_owner_inside_at');$('inside').hidden=true;$('insidestate').hidden=true;$('gate').hidden=false;$('msg').textContent='Ты вышел на этом устройстве. Ключ лицом на телефоне сохранён — вход снова в одно касание.'};
+if(localStorage.getItem('hr_owner_inside')==='1'&&localStorage.getItem('hr_id_cred')){openInside('С возвращением, Алексей. ☀️ Лицо уже подтверждено на этом устройстве — ты внутри, входить ещё раз не нужно.',true)}
 $('create').onclick=async function(){
  if(!window.PublicKeyCredential){$('msg').textContent='Открой эту страницу в Safari на твоём iPhone — там лицо работает.';return}
  $('msg').textContent='Телефон смотрит на тебя…';
