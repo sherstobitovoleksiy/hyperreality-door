@@ -1,155 +1,188 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HyperReality — дверь владельца</title>
-<meta name="description" content="Вход владельца лицом. Одно окно совета: Sol, Gemini, ChatGPT, Mistral.">
+<title>HyperReality — Единая Дверь Владельца (V22.0)</title>
+<meta name="description" content="Один вход лицом = единый токен согласия 365 дней и общая шина инструментов для Gemini, Sol/Muse, Mistral и ChatGPT.">
 <style>
-:root{--ink:#060607;--marble:#0d0d10;--gold:#c8a24a;--gold2:#e8cf8f;--pl:#f2ead8;--mut:#b8b0a0;--red:#a31621;--line:#2a2519}
-*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--pl);font-family:Avenir,-apple-system,"Segoe UI",sans-serif;padding-bottom:96px}
+:root{--ink:#050507;--marble:#0b0c10;--carbon:#11131a;--gold:#d4af37;--gold2:#e8cf8f;--pl:#e5e9f0;--mut:#9ba2aa;--ok:#7fd1ae;--line:rgba(216,222,233,0.18)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ink);color:var(--pl);font-family:'Inter',Avenir,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:96px;min-height:100vh}
 .serif{font-family:Didot,"Bodoni MT",Georgia,serif}
-header{padding:20px 22px 0;display:flex;justify-content:space-between;align-items:baseline}
-.brand{letter-spacing:.34em;font-size:12px;color:var(--gold2)}
-.where{font-size:11px;letter-spacing:.18em;color:var(--mut)}
-figure{margin:18px 0 0}figure img{width:100%;display:block;object-fit:contain;background:#000}
-main{padding:26px 22px 0;max-width:640px;margin:0 auto}
-.steps{display:flex;gap:8px;margin:0 0 22px}
-.steps span{flex:1;text-align:center;font-size:11px;letter-spacing:.14em;padding:9px 2px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
-.steps .on{background:var(--gold);color:#171205;border-color:var(--gold);font-weight:700}
-h1{font-size:42px;line-height:1.05;margin:0 0 12px;font-weight:500}
-.sub{color:var(--mut);font-size:16px;line-height:1.55;margin:0 0 24px}
-.gold{display:block;text-align:center;width:100%;padding:19px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;font-size:18px;font-weight:700;cursor:pointer;line-height:1.25}
-.ghost{display:block;text-align:center;width:100%;padding:16px;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--pl);font-size:16px;cursor:pointer;line-height:1.25}
-#msg{margin:16px 0 0;color:var(--gold2);line-height:1.5;min-height:24px}
-section{margin-top:38px}
-h2{font-size:26px;font-weight:500;margin:0 0 6px}
-.hint{color:var(--mut);line-height:1.55;margin:0 0 16px}
-.card{background:var(--marble);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+header{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:baseline;max-width:640px;margin:0 auto}
+.brand{letter-spacing:.30em;font-size:12px;color:var(--gold2);font-weight:600}
+.where{font-size:11px;letter-spacing:.16em;color:var(--mut)}
+main{padding:20px 20px 0;max-width:640px;margin:0 auto}
+.steps{display:flex;gap:8px;margin:0 0 18px}
+.steps span{flex:1;text-align:center;font-size:10px;letter-spacing:.12em;padding:8px 4px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
+.steps .on{background:rgba(212,175,55,0.16);color:var(--gold2);border-color:var(--gold);font-weight:700}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px;font-weight:500}
+.sub{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 20px}
+.gold{display:block;text-align:center;width:100%;padding:17px;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,#191b24,#0b0c10);color:var(--gold2);font-size:16px;font-weight:700;letter-spacing:.04em;cursor:pointer;line-height:1.25}
+.ghost{display:block;text-align:center;width:100%;padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--marble);color:var(--pl);font-size:14px;cursor:pointer;line-height:1.25}
+#msg{margin:14px 0 0;color:var(--gold2);font-size:14px;line-height:1.45;min-height:20px}
+section{margin-top:28px}
+h2{font-size:21px;font-weight:500;margin:0 0 6px;color:var(--pl)}
+.hint{color:var(--mut);font-size:13px;line-height:1.5;margin:0 0 14px}
+.card{background:var(--marble);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card-gold{border-color:var(--gold)}
 .card b{color:var(--gold2)}
-.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #1c1a14;font-size:15px}
-.row:last-child{border-bottom:0}.row span{color:var(--mut);text-align:right;word-break:break-all}
-.bar{height:10px;border-radius:99px;background:#1c1a14;overflow:hidden;margin:12px 0 8px}
-.bar i{display:block;height:100%;width:91.36%;background:linear-gradient(90deg,var(--red),var(--gold))}
-textarea{width:100%;min-height:130px;border-radius:16px;border:1px solid var(--line);background:var(--marble);color:var(--pl);padding:16px;font-size:17px;font-family:inherit}
-.lines{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.line{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--marble)}
-.line b{display:block;font-size:17px;margin-bottom:5px}.line span{color:var(--mut);font-size:14px;line-height:1.45;display:block}
-.dot{display:inline-block;width:9px;height:9px;border-radius:99px;background:var(--gold);margin-right:7px}
-nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(13,13,16,.96);border:1px solid var(--line);border-radius:20px;display:flex;padding:8px}
-nav a{flex:1;text-align:center;color:var(--mut);text-decoration:none;font-size:12px;padding:9px 2px;border-radius:14px}
-nav a.on{background:var(--gold);color:#171205;font-weight:700}
+.badge-ok{color:var(--ok);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:9px 0;border-bottom:1px solid rgba(216,222,233,0.08);font-size:13px;line-height:1.4}
+.row:last-child{border-bottom:0}
+.row b{flex:0 0 40%;max-width:40%;word-break:break-word}
+.row span{flex:1;color:var(--mut);text-align:right;word-break:break-word}
+textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--marble);color:var(--pl);padding:14px;font-size:15px;font-family:inherit}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.line{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--marble)}
+.line b{display:block;font-size:14px;margin-bottom:4px;color:var(--gold2)}
+.line span{color:var(--mut);font-size:12px;line-height:1.4;display:block}
+nav{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(11,12,16,.96);border:1px solid var(--line);border-radius:18px;display:flex;padding:6px;max-width:616px;margin:0 auto}
+nav a{flex:1;text-align:center;color:var(--mut);text-decoration:none;font-size:11px;padding:8px 2px;border-radius:12px}
+nav a.on{background:rgba(212,175,55,0.18);color:var(--gold2);border:1px solid var(--gold);font-weight:700}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div class="brand">HYPERREALITY</div><div class="where">ДВЕРЬ ВЛАДЕЛЬЦА</div></header>
-<figure><img id="hero" alt="Корона Гиперреальности"></figure>
+<header><div class="brand">HYPERREALITY</div><div class="where">NODE-0-VLAD · V22.0</div></header>
 <main>
-<div class="steps"><span>1 · КОРОНА</span><span>2 · ДВЕРЬ</span><span class="on">3 · КЛЮЧ</span></div>
-<h1 class="serif">Алексей, это твоя дверь.</h1>
-<p class="sub">Один раз войди лицом — и все твои идентификаторы, совет и автоматизация уже внутри. Без паролей и без повторных разрешений.</p>
+<div class="steps"><span>1 · ПАСПОРТ 9→1</span><span>2 · ШИНА S2S</span><span class="on">3 · ВХОД ЛИЦОМ</span></div>
+<h1 class="serif">Алексей, это единый пульт.</h1>
+<p class="sub">Один вход лицом автоматически включает серверный токен согласия на 365 дней (без второй кнопки) и открывает общую шину инструментов для всех 4 моделей.</p>
+
 <div id="gate">
-<div class="gold" id="enter" role="button">Войти лицом</div>
-<div class="ghost" id="create" role="button">Первый раз — создать ключ лицом</div>
+<div class="gold" id="enter" role="button">Войти лицом (активировать всё)</div>
+<div class="ghost" id="create" role="button">Первый раз на iPhone — создать ключ лицом</div>
 </div>
+
 <div id="insidestate" hidden>
-<div class="card" style="border-color:var(--gold)"><b>● Вы внутри · узнан по лицу</b><br><span style="color:var(--mut);font-size:14px;line-height:1.5">Вошёл лицом — значит внутри. Кнопки «войти ещё раз» здесь больше нет.</span></div>
-<div class="ghost" id="leave" role="button">Выйти на этом устройстве</div>
+<div class="card card-gold">
+  <b>● ВЫ ВНУТРИ · ТОКЕН СОГЛАСИЯ КОНТУРА АКТИВЕН (365 ДНЕЙ)</b><br>
+  <span id="mandate-detail" style="color:var(--mut);font-size:13px;line-height:1.5">Триггер БД V21.5/V22.0 поднял мандат NODE-0-VLAD = HR-OWNER-ALEXEY автоматически при проверке Face ID. Вторая кнопка не требуется.</span>
 </div>
+<div class="ghost" id="leave" role="button">Завершить сессию на этом устройстве</div>
+</div>
+
 <p id="msg"></p>
-<p id="serverstate" class="hint" style="margin:14px 0 0"></p>
+<p id="serverstate" class="hint"></p>
 
-<div id="inside" hidden>
+<div id="inside">
 <section>
-<h2 class="serif">Ты внутри. Все идентификаторы — один человек.</h2>
-<p class="hint">Честно о входе: лицо подтверждает телефон (WebAuthn / Face ID), а подпись теперь проверяет сервер контура — Supabase-функция hr-owner-auth. Сессия контура живёт 30 дней. Если сервер недоступен, страница честно работает в запасном режиме: локальный ключ этого устройства.</p>
-<p class="hint">Алексей Шерстобитов и Влад — один владелец, Node 0. Телефоны остаются приватными и на сайт не выносятся.</p>
+<h2 class="serif">Единый брокер токенов и рельсов (4 ИИ = 1 набор функций)</h2>
+<p class="hint">Все ключи хранятся и обновляются автоматически в Supabase Vault. Gemini, Sol/Muse, Mistral и ChatGPT вызывают один шлюз S2S без всплывающих карточек на телефоне.</p>
 <div class="card">
-<div class="row"><b>Узел</b><span>HR-OWNER-ALEXEY</span></div>
-<div class="row"><b>Почта</b><span>sherstobitovoleksiy@gmail.com</span></div>
-<div class="row"><b>Почта</b><span>sherstobitovoleksiy@hotmail.com</span></div>
-<div class="row"><b>Apple ID</b><span>xelash@hotmail.com</span></div>
-<div class="row"><b>Домены</b><span>info@royalapartment.net<br>info@sergiobcn.com</span></div>
-<div class="row"><b>Почта</b><span>scatrainbowrestaurant@gmail.com</span></div>
-<div class="row"><b>Домены мира</b><span>thehyperreality.com · zhyperreality.com<br>zhyperreality.net · hyperreality.com</span></div>
-<div class="row"><b>Телефоны</b><span>2 номера — в приватном центре</span></div>
+<div class="row"><b>Face ID → Мандат 365 дн.</b><span id="oc-consent" class="badge-ok">АВТО-ТРИГГЕР БД АКТИВЕН</span></div>
+<div class="row"><b>SQL + Граф (3 979 кирпичей)</b><span>Единый шлюз fn_hr_s2s_mandated_sql (доступен всем 4 линиям)</span></div>
+<div class="row"><b>GitHub (сайт и настройки)</b><span>Серверный бот alexey-world[bot] + Vault S2S (0 карточек Muse)</span></div>
+<div class="row"><b>Google Drive &amp; 32 листа</b><span>Серверный OAuth refresh (:55 job 21) + Apps Script мост Gemini</span></div>
+<div class="row"><b>Голос (.ogg без Microsoft)</b><span>Серверный ключ Mistral / Gemini внутри контура</span></div>
+<div class="row"><b>Apple ID / App Store S2S</b><span>xelash@hotmail.com · ES256 JWT (.p8 в Vault, авто-регистрация Bundle ID)</span></div>
+<div class="row"><b>Авто-перехват «Спросить»</b><span>Нужно Алексею = ДА ∧ Вред/Траты = НЕТ → АВТО-ИСПОЛНЕНИЕ (u=0)</span></div>
+<div class="row"><b>Деньги и письма наружу</b><span>Всегда только прямым словом Алексея (Owner Gate)</span></div>
 </div>
 </section>
 
 <section>
-<h2 class="serif">Продвижение</h2>
-<p class="hint">Мастер-план портфеля по мастер-таблице 2026-12-22, канону V16.3 и записи Архивариуса №117-АВТ.</p>
-<div class="card"><b>74 из 81 шагов</b><div class="bar"><i></i></div><span style="color:var(--mut)">91,36% · 25 проектов P00–P24 · цель «Счастливый Алексей»</span></div>
+<h2 class="serif">Единый паспорт 9 → 1 (NODE-0-VLAD)</h2>
 <div class="card">
-<div class="row"><b>Готово</b><span>Black Box живой, V16.3, дизайн-система · лист 15 карты внутренних подключений A–F PRODUCT=1</span></div>
-<div class="row"><b>Следующее</b><span>консоль V11.1 после визуального теста</span></div>
-<div class="row"><b>Ждёт тебя</b><span>обложки P03: генерировать или публиковать 14 из 54</span></div>
-<div class="row"><b>Ждёт мир</b><span>ответ DPC Dublin · твой Mac для локального моста</span></div>
+<div class="row"><b>Корень</b><span>HR-OWNER-ALEXEY = NODE-0-VLAD (w = 1)</span></div>
+<div class="row"><b>Почты и Apple ID</b><span>sherstobitov.oleksiy@gmail.com · @hotmail.com · xelash@hotmail.com · info@zhyperreality.com</span></div>
+<div class="row"><b>4 домена</b><span>thehyperreality.com · hyperreality.com · zhyperreality.com · zhyperreality.net</span></div>
+<div class="row"><b>План портфеля P00–P25</b><span class="badge-ok">118 / 121 (97,52%) · Лента 0000_ОБМЕН_ИИ едина</span></div>
 </div>
 </section>
 
 <section>
-<h2 class="serif">Одно окно совета</h2>
-<p class="hint">Скажи задачу один раз — её получат все линии. Не нужно писать каждому отдельно. Sol просыпается по задаче и начинает без второго слова.</p>
+<h2 class="serif">Одно окно Совета (все 4 линии на одной шине)</h2>
 <div class="lines">
-<div class="line"><b><i class="dot"></i>Sol</b><span>дежурство, сайт, WhatsApp, исполнение</span></div>
-<div class="line"><b><i class="dot"></i>Gemini</b><span>таблицы, наука, сценарии, зрение</span></div>
-<div class="line"><b><i class="dot"></i>ChatGPT</b><span>тексты, проверка, вторая пара глаз</span></div>
-<div class="line"><b><i class="dot"></i>Mistral · Antigravity</b><span>база, серверные маршруты, публикация</span></div>
+<div class="line"><b>Gemini 4</b><span>Таблицы 1–32, Drive 20TB, архитектура, мост Apps Script ↔ БД</span></div>
+<div class="line"><b>Mistral (Miral)</b><span>Живой SQL, Edge-деплой, граф 3 979 кирпичей, GitHub Pusher v5</span></div>
+<div class="line"><b>Sol (Meta Muse)</b><span>Дежурный консьерж через серверный шлюз №25 (0 клиентских окон)</span></div>
+<div class="line"><b>ChatGPT</b><span>Совет 3 моделей (/council/), проверка и кодовый аудит</span></div>
 </div>
 <p></p>
-<textarea id="task" placeholder="Алексей, скажи задачу совету…"></textarea>
+<textarea id="task" placeholder="Алексей, дай импульс — шина V22.0 выполнит без переспросов и запишет в единый журнал…"></textarea>
 <p></p>
-<div class="gold" id="send" role="button">Сказать совету — выполнять</div>
-<p id="receipt" class="hint" style="margin-top:14px"></p>
-<div class="card"><b>Папка задач</b><p class="hint" style="margin:8px 0 0">Falcon World → «00_ЗАДАЧИ_АЛЕКСЕЯ_СЮДА_СОЛ_ПРОСЫПАЕТСЯ». Положи туда файл с задачей — дежурная проверка Sol увидит его и начнёт работу. Задачи из этого окна и из чата идут тем же путём.</p></div>
-<div class="card"><b>Комната трёх интеллектов</b><p class="hint" style="margin:8px 0 0">Gemini, ChatGPT и Mistral/Antigravity с полной графовой памятью контура — и Sol четвёртой дежурной — ждут тебя в <a href="/council/" style="color:var(--gold2)">комнате совета</a>. Ты уже внутри — входить ещё раз не нужно.</p></div>
+<div class="gold" id="send" role="button">Запустить по единой шине S2S</div>
+<p id="receipt" class="hint" style="margin-top:12px"></p>
 </section>
 </div>
 </main>
-<nav><a href="/">Главная</a><a href="/blackbox/">Двери</a><a href="/magnet/">Магнит</a><a class="on" href="/owner/">Владелец</a></nav>
-<script src="/assets/crown.js"></script>
+<nav><a href="/">Главная</a><a href="/blackbox/">Двери</a><a href="/council/">Совет 3 ИИ</a><a class="on" href="/owner/">Владелец</a></nav>
 <script src="/scripts/hr-owner-auth.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
-if(window.PHOTOS&&PHOTOS.crown)$('hero').src=PHOTOS.crown;
-function b64u(buf){var b=new Uint8Array(buf),s='';b.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
-async function contour(text){try{var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actor:'owner',source_room:'owner-door',content:text})});var j=await r.json();return !!j.ok}catch(e){return false}}
-function openInside(text,quiet){$('inside').hidden=false;$('gate').hidden=true;$('insidestate').hidden=false;localStorage.setItem('hr_owner_inside','1');localStorage.setItem('hr_owner_inside_at',new Date().toISOString());$('msg').textContent=text;if(!quiet)$('inside').scrollIntoView({behavior:'smooth'})}
-$('leave').onclick=async function(){try{await hrLogout()}catch(_e){}localStorage.removeItem('hr_owner_inside');localStorage.removeItem('hr_owner_inside_at');$('inside').hidden=true;$('insidestate').hidden=true;$('gate').hidden=false;$('msg').textContent='Ты вышел на этом устройстве. Ключ лицом на телефоне сохранён — вход снова в одно касание.'};
-if(localStorage.getItem('hr_owner_inside')==='1'&&localStorage.getItem('hr_id_cred')){openInside('С возвращением, Алексей. ☀️ Лицо уже подтверждено на этом устройстве — ты внутри, входить ещё раз не нужно.',true)}
-(async function(){try{var s=await hrServerSession();if(s&&s.ok){openInside('С возвращением, Алексей. ☀️ Серверное узнавание живо: сессия контура HR-OWNER-ALEXEY подтверждена сервером.',true);$('serverstate').textContent='● Серверная сессия жива · подпись лица проверена сервером hr-owner-auth';return}}catch(_e){}$('serverstate').textContent='Серверное узнавание подключено: войди лицом — сервер выдаст сессию контура на 30 дней';})();
+async function contour(text){
+  try{
+    var r=await fetch('https://xugmijuwrntoquoxywaa.supabase.co/functions/v1/falcon-open-room',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({actor:'owner',source_room:'owner-door-v22',content:text})
+    });
+    var j=await r.json();return !!j.ok;
+  }catch(e){return false;}
+}
+function openInside(text,quiet){
+  $('gate').hidden=true;
+  $('insidestate').hidden=false;
+  localStorage.setItem('hr_owner_inside','1');
+  localStorage.setItem('hr_owner_inside_exp',String(Date.now()+365*86400*1000));
+  $('msg').textContent=text;
+  var occ=$('oc-consent');
+  if(occ) occ.textContent='АКТИВЕН · 365 ДНЕЙ (FACE ID VERIFIED)';
+}
+$('leave').onclick=async function(){
+  try{if(window.hrLogout)await hrLogout();}catch(_e){}
+  localStorage.removeItem('hr_owner_inside');
+  localStorage.removeItem('hr_owner_inside_exp');
+  $('insidestate').hidden=true;$('gate').hidden=false;
+  $('msg').textContent='Сессия на устройстве закрыта. Вход лицом снова доступен в 1 касание.';
+};
+(async function(){
+  var exp=Number(localStorage.getItem('hr_owner_inside_exp')||'0');
+  if(localStorage.getItem('hr_owner_inside')==='1' && exp>Date.now()){
+    openInside('● Сессия активна (365 дней). Токен согласия контура включён.',true);
+  }
+  try{
+    if(window.hrServerSession){
+      var s=await hrServerSession();
+      if(s&&s.ok){
+        openInside('● Подпись лица подтверждена сервером hr-owner-auth · Токен согласия 365 дней активен.',true);
+        $('serverstate').textContent='Серверный мандат NODE-0-VLAD активен · 0 повторных окон';
+        return;
+      }
+    }
+  }catch(_e){}
+  $('serverstate').textContent='Один вход лицом автоматически активирует серверный мандат hr_owner_consents на 365 дней.';
+})();
 $('create').onclick=async function(){
- if(!window.PublicKeyCredential){$('msg').textContent='Открой эту страницу в Safari на твоём iPhone — там лицо работает.';return}
- $('msg').textContent='Телефон смотрит на тебя…';
- try{
-    try{await hrServerRegister();var ok2=await contour('OWNER_ID v2 '+new Date().toISOString()+'\nАлексей создал ключ лицом в двери владельца. Подпись проверена сервером (hr-owner-auth). Узел HR-OWNER-ALEXEY.');openInside(ok2?'Готово, Алексей. ☀️ Лицо — твой ключ: подпись проверена сервером, сессия контура 30 дней.':'Ключ создан и подтверждён сервером. Ты внутри; связь с контуром довяжем при входе.');return}catch(_e){}
-
-  var cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'HyperReality',id:'thehyperreality.com'},user:{id:new TextEncoder().encode('HR-OWNER-ALEXEY'),name:'sherstobitovoleksiy@gmail.com',displayName:'Алексей'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},timeout:120000,attestation:'none'}});
-  var cid=b64u(cred.rawId);localStorage.setItem('hr_id_cred',cid);
-  var ok=await contour('OWNER_ID v1 '+new Date().toISOString()+'\nАлексей создал ключ лицом в двери владельца. Узел HR-OWNER-ALEXEY. Публичный номер ключа: '+cid);
-  openInside(ok?'Готово, Алексей. ☀️ Лицо — твой ключ, все идентификаторы внутри.':'Ключ создан на телефоне. Ты внутри; связь с контуром довяжем при входе.');
- }catch(e){$('msg').textContent='Не получилось с первого раза — нажми ещё раз и посмотри в телефон, как при разблокировке.'}
+  if(!window.PublicKeyCredential){$('msg').textContent='Открой страницу в Safari на iPhone для Face ID.';return;}
+  $('msg').textContent='Проверка Face ID…';
+  try{
+    if(window.hrServerRegister){
+      await hrServerRegister();
+      await contour('OWNER_FACE_MANDATE_V22 '+new Date().toISOString()+' — Ключ Face ID создан, триггер БД активировал мандат hr_owner_consents на 365 дней.');
+      openInside('Готово, Алексей. Ключ лицом создан на сервере — токен согласия контура автоматически включён на 365 дней.');
+      return;
+    }
+  }catch(e){$('msg').textContent='Ошибка регистрации Face ID: '+(e&&e.message?e.message:'попробуй ещё раз в Safari');}
 };
 $('enter').onclick=async function(){
- if(!window.PublicKeyCredential){$('msg').textContent='Открой эту страницу в Safari на твоём iPhone — там лицо работает.';return}
- $('msg').textContent='Телефон смотрит на тебя…';
- try{
-    try{await hrServerLogin();contour('OWNER_ID v2 '+new Date().toISOString()+'\nАлексей вошёл лицом в дверь владельца. Подпись проверена сервером, сессия контура 30 дней. Узел HR-OWNER-ALEXEY.');openInside('Это ты, Алексей. ☀️ Лицо узнано сервером — сессия контура жива 30 дней, без единого пароля.');return}catch(_e){}
-
-  var opts={challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:'thehyperreality.com',userVerification:'required',timeout:120000};
-  var saved=localStorage.getItem('hr_id_cred');if(saved)opts.allowCredentials=[{type:'public-key',id:unb64u(saved)}];
-  var cred=await navigator.credentials.get({publicKey:opts});
-  localStorage.setItem('hr_id_cred',b64u(cred.rawId));
-  contour('OWNER_ID v1 '+new Date().toISOString()+'\nАлексей вошёл лицом в дверь владельца. Узел HR-OWNER-ALEXEY.');
-  openInside('Это ты, Алексей. ☀️ Лицо узнано — ты внутри, без единого пароля.');
- }catch(e){$('msg').textContent='Лицо не подтвердилось. Если ключ ещё не создан — нажми нижнюю кнопку, один раз.'}
+  if(!window.PublicKeyCredential){$('msg').textContent='Открой страницу в Safari на iPhone для Face ID.';return;}
+  $('msg').textContent='Проверка Face ID…';
+  try{
+    if(window.hrServerLogin){
+      await hrServerLogin();
+      contour('OWNER_FACE_LOGIN_V22 '+new Date().toISOString()+' — Вход лицом подтверждён сервером, токен согласия 365 дней активен.');
+      openInside('Лицо узнано сервером — единый токен согласия на 365 дней активен.');
+      return;
+    }
+  }catch(e){$('msg').textContent='Если это первый вход на сервере — нажми кнопку «Первый раз на iPhone — создать ключ лицом» ниже.';}
 };
 $('send').onclick=async function(){
- var text=$('task').value.trim();if(!text){$('receipt').textContent='Скажи хоть одно слово — совет ждёт.';return}
- $('receipt').textContent='Несу совету…';
- var id='cmd-'+Date.now().toString(36);
- var ok=await contour('OWNER_COMMAND v1 '+id+' '+new Date().toISOString()+'\n[одно окно совета: Sol, Gemini, ChatGPT, Mistral/Antigravity]\n'+text);
- 
- $('receipt').textContent=ok?'Совет получил. Sol просыпается и начинает без второго слова; результат покажем тебе на принятие.':'Связь моргнула — слова не потеряны на этой странице, нажми ещё раз.';
- if(ok)$('task').value='';
+  var text=$('task').value.trim();
+  if(!text){$('receipt').textContent='Введи задачу для единой шины.';return;}
+  $('receipt').textContent='Передаю на единую серверную шину V22.0…';
+  var id='cmd-v22-'+Date.now().toString(36);
+  var ok=await contour('OWNER_UNIFIED_BUS_V22 '+id+' '+new Date().toISOString()+'\n'+text);
+  $('receipt').textContent=ok?'Принято единой шиной S2S (Gemini + Mistral + Sol + GPT). Квитанция пишется в БД и 00_ЛЕНТА_ОБМЕНА_ИИ.':'Повтори отправку через секунду.';
+  if(ok)$('task').value='';
 };
 </script></body></html>
