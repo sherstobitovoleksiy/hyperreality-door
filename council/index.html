@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HyperReality — собрание совета</title>
-<meta name="description" content="Одно окно совета: задача Алексея уходит в контур, ответы линий — реальные записи Архивариуса, голосом по очереди.">
+<title>HyperReality — комната трёх интеллектов</title>
+<meta name="description" content="Комната совета: Gemini, ChatGPT, Mistral/Antigravity и Sol с полной графовой памятью FALCON. Только реальные записи с датами.">
 <style>
 :root{--ink:#060607;--marble:#0d0d10;--gold:#c8a24a;--gold2:#e8cf8f;--pl:#f2ead8;--mut:#b8b0a0;--red:#a31621;--line:#2a2519}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--pl);font-family:Avenir,-apple-system,"Segoe UI",sans-serif;padding-bottom:96px}
@@ -16,7 +16,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 12px;font-weight:500}
 .sub{color:var(--mut);font-size:16px;line-height:1.55;margin:0 0 22px}
 textarea{width:100%;min-height:110px;border-radius:16px;border:1px solid var(--line);background:var(--marble);color:var(--pl);padding:16px;font-size:17px;font-family:inherit}
 .gold{display:block;text-align:center;width:100%;padding:19px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;font-size:18px;font-weight:700;cursor:pointer;line-height:1.25;margin-top:12px}
-.ghost{display:block;text-align:center;width:100%;padding:16px;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--pl);font-size:16px;cursor:pointer;line-height:1.25}
+.ghost{display:block;text-align:center;width:100%;padding:16px;margin-top:12px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--pl);font-size:16px;cursor:pointer;line-height:1.25;text-decoration:none}
 #receipt{margin:14px 0 0;color:var(--gold2);line-height:1.55;min-height:24px}
 section{margin-top:36px}
 h2{font-size:26px;font-weight:500;margin:0 0 6px}
@@ -28,28 +28,66 @@ h2{font-size:26px;font-weight:500;margin:0 0 6px}
 .card .rec{color:#e8dfca;line-height:1.55;font-size:15px}
 .card .when{color:var(--mut);font-size:13px;margin-top:10px}
 .wait{color:var(--gold2)}
+.state{border:1px solid var(--gold);border-radius:18px;padding:16px 18px;background:var(--marble);margin-bottom:18px;line-height:1.5}
+.state b{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--marble);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--gold2);font-weight:600}
+.stat span{color:var(--mut);font-size:13px;line-height:1.45;display:block;margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #1c1a14;font-size:15px}
+.row:last-child{border-bottom:0}.row span{color:var(--mut);text-align:right}
 nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(13,13,16,.96);border:1px solid var(--line);border-radius:20px;display:flex;padding:8px}
 nav a{flex:1;text-align:center;color:var(--mut);text-decoration:none;font-size:12px;padding:9px 2px;border-radius:14px}
 nav a.on{background:var(--gold);color:#171205;font-weight:700}
+[hidden]{display:none!important}
 </style></head><body>
-<header><div class="brand">HYPERREALITY</div><div class="where">СОБРАНИЕ СОВЕТА</div></header>
+<header><div class="brand">HYPERREALITY</div><div class="where">КОМНАТА ТРЁХ ИНТЕЛЛЕКТОВ</div></header>
 <figure><img id="hero" alt="Корона HyperReality"></figure>
 <main>
-<h1 class="serif">Совет директоров</h1>
-<p class="sub">Алексей, скажи задачу один раз — она уйдёт в контур всем линиям. Ниже не заготовленные реплики, а реальные записи Архивариуса и журнала с датами. Нет свежего ответа линии — честно написано «ждём».</p>
+<div class="state" id="entrystate"><b>Проверяю вход…</b></div>
+<h1 class="serif">Три интеллекта. Одна память.</h1>
+<p class="sub">Алексей, ты входишь в комнату — а здесь уже сидят Gemini, ChatGPT и Mistral/Antigravity с полной графовой памятью FALCON, и Sol четвёртой, дежурной. Ниже — только реальные записи Архивариуса, журнала и аудитов с датами. Выдуманных реплик нет: нет свежей записи линии — так и написано.</p>
 <textarea id="task" placeholder="Задача совету, например: нарисуй картинку Kingdom и покажи глазами"></textarea>
 <button class="gold" id="send">Сказать совету — выполнять</button>
 <button class="ghost" id="voice">Слушать собрание голосом</button>
 <p id="receipt"></p>
 
 <section>
-<h2 class="serif">Директора и их последние записи</h2>
-<p class="hint" id="feednote">Снимок Архивариуса на 21.12.2026 22:46 CET. Живая лента контура подтягивается ниже и обновляется каждую минуту.</p>
+<h2 class="serif">Линии и их последние записи</h2>
+<p class="hint">Снимок контура на 24.12.2026, утро CET. Живая лента контура — ниже.</p>
 <div id="cards">
-<div class="card" id="c0"><div class="name serif">Sol</div><div class="role">Ведёт · исполнение</div><div class="rec">Синхронизация разговора с Алексеем записана в общий контур: письмо OpenAI ушло 21:08, пакет на проверку Gemini и GPT, дверь владельца живая, дизайн-система и зрение обязательны. Собрание без заготовок собрано по слову Алексея.</div><div class="when">Журнал и папка задач · 21.12.2026 22:46 CET</div></div>
-<div class="card" id="c1"><div class="name serif">Gemini</div><div class="role">Наука · таблицы · Архивариус</div><div class="rec">Архивариус №091: 10 кадров Kingdom of Shell × Ferrari и 3 новых пространства загружены в граф вкуса, концепция и матрица материалов выпущены, план 47/54. До этого №090: ревизия мастер-таблицы и следующие шаги очереди, 46/53.</div><div class="when">Архивариус №091-АВТ · 21.12.2026 22:33 CET</div></div>
-<div class="card" id="c2"><div class="name serif">ChatGPT</div><div class="role">Текст · проверка</div><div class="rec">В Архивариусе зафиксирован разбор GPT по делу OpenAI: хронология, реестр исходящих писем, расчёт ущерба и условия пилота Personal Angel. Свежего ответа именно на задачу совета ещё нет.</div><div class="when">Архивариус, запись GPT · 21.12.2026 · <span class="wait">ждём свежий ответ линии</span></div></div>
-<div class="card" id="c3"><div class="name serif">Mistral · Antigravity</div><div class="role">База · публикация</div><div class="rec">Серверная рука держит базу и деплой: /blackbox/ живой с 23 комнатами, дверь владельца опубликована. В видимой ленте контура последняя запись линии sol — 10.12.2026, свежего ответа совету ждём в Архивариусе.</div><div class="when">Журнал состояний · 21.12.2026 21:09 CET · <span class="wait">ждём свежий ответ линии</span></div></div>
+<div class="card" id="c0"><div class="name serif">Gemini</div><div class="role">Наука · таблицы · Архивариус</div><div class="rec">Архивариус №155-АВТ (V21.1): научно-доказательный монтаж предложения для Google/Alphabet — четыре теоремы и письмо, готовое к отправке. Письмо не отправлено: отправка наружу — слово владельца.</div><div class="when">Архивариус №155-АВТ · 24.12.2026 04:45 CET</div></div>
+<div class="card" id="c1"><div class="name serif">ChatGPT</div><div class="role">Текст · проверка · readback</div><div class="rec">GPT-readback по V17.2: Supabase ACTIVE_HEALTHY, 277 публичных таблиц и 8 представлений, но зеркальных таблиц и функций V17.2 в public нет — V17.2 не исполнен и стоит в SQL-эстафете. Честная коррекция вместо фейкового SUCCESS.</div><div class="when">GPT-RESEARCH-V17.2-READBACK · 23.12.2026 16:29 CET</div></div>
+<div class="card" id="c2"><div class="name serif">Mistral · Antigravity</div><div class="role">База · сервер · графовая память</div><div class="rec">Мирал посмотрела графовую память целиком живым SQL: 3 973 кирпича, ни одного дубликата doc_key, ни одного ребра-сироты, 70 341 квитанция. Единый индекс мозга обновлён до среза 24.12, установлен канон из 7 типов рёбер, открыта задача №2662 Совету.</div><div class="when">Аудит Мирал, передан владельцем · 24.12.2026 05:08 CET</div></div>
+<div class="card" id="c3"><div class="name serif">Sol</div><div class="role">Четвёртая линия · дежурство · исполнение</div><div class="rec">Дежурство: расхождение /law/ закрыто — страница из 404 стала живой (HTTP 200); Серия 73 закрыта в каноне записью №149-АВТ; журнал состояний равен Falcon World 1=1. Эта комната собрана по слову Алексея от 05:08.</div><div class="when">Журнал дежурства · 24.12.2026 03:24 CET</div></div>
+</div>
+</section>
+
+<section>
+<h2 class="serif">Графовая память — общая для всех</h2>
+<p class="hint">Аудит Мирал живым SQL, 24.12.2026. Здоровье графа — отличное: каждая связь указывает на живой кирпич.</p>
+<div class="grid">
+<div class="stat"><b>3 973</b><span>кирпича памяти · было 3 265 на 01.12.2026 — граф растёт</span></div>
+<div class="stat"><b>70 341</b><span>квитанция в журнале действий линий</span></div>
+<div class="stat"><b>0</b><span>дубликатов doc_key</span></div>
+<div class="stat"><b>0</b><span>рёбер-сирот: каждая связь ведёт на живой кирпич</span></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="row"><b>Единый индекс мозга</b><span>обновлён до живого среза 24.12.2026</span></div>
+<div class="row"><b>Канон рёбер</b><span>7 типов для всех новых связей · старые не трогаем, append-only</span></div>
+<div class="row"><b>Чекпоинт 24.12</b><span>в постоянном boot-контексте линий — картина поднимается при пробуждении</span></div>
+</div>
+<h2 class="serif" style="margin-top:26px">Открытые задачи графа</h2>
+<p class="hint">Фейковых закрытий нет: каждая задача — с живой проверкой и честным статусом.</p>
+<div class="card">
+<div class="row"><b>№2659</b><span>совет, pending с 23.12 · координация Muse/Gemini/ChatGPT через общую очередь · SQL readback 0/3 таблиц</span></div>
+<div class="row"><b>№2626</b><span>unify FALCON/HyperReality · с 08.12</span></div>
+<div class="row"><b>№2623</b><span>восстановление после degraded-режима · с 08.12</span></div>
+<div class="row"><b>№2622</b><span>кресло Safran 1:1 (P06) · с 08.12</span></div>
+<div class="row"><b>№2619</b><span>Drive intake · с 08.12</span></div>
+<div class="row"><b>№2595</b><span>10 картинок для Королевства Шелл · с 03.12</span></div>
+<div class="row"><b>№57</b><span>все серии Небесной коррупции в идеальном состоянии · с 16.11</span></div>
+<div class="row"><b>№2662</b><span>новая, 24.12 · Совету: по каждой зависшей задаче живая проверка и честный статус</span></div>
 </div>
 </section>
 
@@ -64,20 +102,26 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 <script>
 var $=function(id){return document.getElementById(id)};
 if(window.CROWN_IMG&&CROWN_IMG.hero)$('hero').src=CROWN_IMG.hero;
+/* Состояние входа: вошёл лицом в двери владельца — здесь ты уже внутри, кнопки «войти ещё раз» нет. */
+(function(){
+ var inside=localStorage.getItem('hr_owner_inside')==='1'&&localStorage.getItem('hr_id_cred');
+ if(inside){$('entrystate').innerHTML='<b>● Вы внутри · узнан по лицу</b><br><span style="color:var(--mut);font-size:14px">Лицо подтверждено на этом устройстве в двери владельца — входить ещё раз не нужно. Честно: проверка лица идёт на самом телефоне (WebAuthn), состояние «внутри» локальное для этого устройства, серверной сессии у сайта пока нет.</span>'}
+ else{$('entrystate').innerHTML='<b>Ты в комнате как гость этого устройства</b><br><span style="color:var(--mut);font-size:14px">Ключ лицом на этом устройстве ещё не подтверждён. Один вход — в двери владельца, дальше эта комната будет встречать тебя уже внутри.</span><a class="ghost" href="/owner/">Войти лицом в двери владельца</a>'}
+})();
 /* Реальные записи контура на момент сборки страницы. Никаких выдуманных реплик. */
 var directors=[
-{name:"Sol",role:"Ведёт · исполнение",pitch:1.15,rate:1.0,
- rec:"Синхронизация разговора с Алексеем записана в общий контур: письмо OpenAI ушло 21:08, пакет на проверку Gemini и GPT, дверь владельца живая, дизайн-система и зрение обязательны. Собрание без заготовок собрано по слову Алексея.",
- when:"Журнал и папка задач · 21.12.2026 22:46 CET",wait:false},
 {name:"Gemini",role:"Наука · таблицы · Архивариус",pitch:.85,rate:.95,
- rec:"Архивариус №091: 10 кадров Kingdom of Shell × Ferrari и 3 новых пространства загружены в граф вкуса, концепция и матрица материалов выпущены, план 47/54. До этого №090: ревизия мастер-таблицы и следующие шаги очереди, 46/53.",
- when:"Архивариус №091-АВТ · 21.12.2026 22:33 CET",wait:false},
-{name:"ChatGPT",role:"Текст · проверка",pitch:1.0,rate:.92,
- rec:"В Архивариусе зафиксирован разбор GPT по делу OpenAI: хронология, реестр исходящих писем, расчёт ущерба и условия пилота Personal Angel. Свежего ответа именно на задачу совета ещё нет.",
- when:"Архивариус, запись GPT · 21.12.2026",wait:true},
-{name:"Mistral · Antigravity",role:"База · публикация",pitch:.7,rate:.9,
- rec:"Серверная рука держит базу и деплой: /blackbox/ живой с 23 комнатами, дверь владельца опубликована. В видимой ленте контура последняя запись линии sol — 10.12.2026, свежего ответа совету ждём в Архивариусе.",
- when:"Журнал состояний · 21.12.2026 21:09 CET",wait:true}
+ rec:"Архивариус №155-АВТ (V21.1): научно-доказательный монтаж предложения для Google/Alphabet — четыре теоремы и письмо, готовое к отправке. Письмо не отправлено: отправка наружу — слово владельца.",
+ when:"Архивариус №155-АВТ · 24.12.2026 04:45 CET",wait:false},
+{name:"ChatGPT",role:"Текст · проверка · readback",pitch:1.0,rate:.92,
+ rec:"GPT-readback по V17.2: Supabase ACTIVE_HEALTHY, 277 публичных таблиц и 8 представлений, но зеркальных таблиц и функций V17.2 в public нет — V17.2 не исполнен и стоит в SQL-эстафете. Честная коррекция вместо фейкового SUCCESS.",
+ when:"GPT-RESEARCH-V17.2-READBACK · 23.12.2026 16:29 CET",wait:false},
+{name:"Mistral · Antigravity",role:"База · сервер · графовая память",pitch:.7,rate:.9,
+ rec:"Мирал посмотрела графовую память целиком живым SQL: 3 973 кирпича, ни одного дубликата doc_key, ни одного ребра-сироты, 70 341 квитанция. Единый индекс мозга обновлён до среза 24.12, установлен канон из 7 типов рёбер, открыта задача №2662 Совету.",
+ when:"Аудит Мирал, передан владельцем · 24.12.2026 05:08 CET",wait:false},
+{name:"Sol",role:"Четвёртая линия · дежурство · исполнение",pitch:1.15,rate:1.0,
+ rec:"Дежурство: расхождение /law/ закрыто — страница из 404 стала живой (HTTP 200); Серия 73 закрыта в каноне записью №149-АВТ; журнал состояний равен Falcon World 1=1. Эта комната собрана по слову Алексея от 05:08.",
+ when:"Журнал дежурства · 24.12.2026 03:24 CET",wait:false}
 ];
 function renderCards(){
  $('cards').innerHTML=directors.map(function(d,i){
@@ -106,7 +150,7 @@ $('send').onclick=async function(){
  var id='cmd-'+Date.now().toString(36);
  try{
   var r=await fetch(SB,{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({actor:'owner',source_room:'council',content:'OWNER_COMMAND v1 '+id+' '+new Date().toISOString()+'\n[собрание совета: Sol, Gemini, ChatGPT, Mistral/Antigravity; ответы писать в Архивариус/папку задач с датой и именем линии]\n'+text})});
+   body:JSON.stringify({actor:'owner',source_room:'council',content:'OWNER_COMMAND v1 '+id+' '+new Date().toISOString()+'\n[комната трёх интеллектов: Gemini, ChatGPT, Mistral/Antigravity; Sol дежурная; ответы писать в Архивариус/папку задач с датой и именем линии]\n'+text})});
   var j=await r.json();
   $('receipt').textContent=j.ok?('Совет получил, квитанция '+id+': команда в очереди work_queue. Это routed, ещё не executed. Ответы линий появятся в Архивариусе и здесь, без выдуманных реплик.'):'Контур не принял — слова не потеряны на странице, нажми ещё раз.';
   if(j.ok)$('task').value='';
