@@ -99,13 +99,15 @@ nav a.on{background:var(--gold);color:#171205;font-weight:700}
 </main>
 <nav><a href="/">Главная</a><a href="/blackbox/">Двери</a><a href="/council/" class="on">Совет</a><a href="/owner/">Владелец</a></nav>
 <script src="../assets/crown.js"></script>
+<script src="/scripts/hr-owner-auth.js"></script>
 <script>
 var $=function(id){return document.getElementById(id)};
 if(window.CROWN_IMG&&CROWN_IMG.hero)$('hero').src=CROWN_IMG.hero;
 /* Состояние входа: вошёл лицом в двери владельца — здесь ты уже внутри, кнопки «войти ещё раз» нет. */
-(function(){
+(async function(){
+ try{var s=await hrServerSession();if(s&&s.ok){$('entrystate').innerHTML='<b>● Вы внутри · серверное узнавание живо</b><br><span style="color:var(--mut);font-size:14px">Сессия контура HR-OWNER-ALEXEY подтверждена сервером (hr-owner-auth): подпись лица проверена на сервере, сессия 30 дней. Входить ещё раз не нужно.</span>';return}}catch(_e){}
  var inside=localStorage.getItem('hr_owner_inside')==='1'&&localStorage.getItem('hr_id_cred');
- if(inside){$('entrystate').innerHTML='<b>● Вы внутри · узнан по лицу</b><br><span style="color:var(--mut);font-size:14px">Лицо подтверждено на этом устройстве в двери владельца — входить ещё раз не нужно. Честно: проверка лица идёт на самом телефоне (WebAuthn), состояние «внутри» локальное для этого устройства, серверной сессии у сайта пока нет.</span>'}
+ if(inside){$('entrystate').innerHTML='<b>● Вы внутри · локальный запасной режим</b><br><span style="color:var(--mut);font-size:14px">Лицо подтверждено на этом устройстве в двери владельца — входить ещё раз не нужно. Честно: серверная сессия с этого устройства ещё не подтверждена, состояние «внутри» локальное — запасной режим.</span>'}
  else{$('entrystate').innerHTML='<b>Ты в комнате как гость этого устройства</b><br><span style="color:var(--mut);font-size:14px">Ключ лицом на этом устройстве ещё не подтверждён. Один вход — в двери владельца, дальше эта комната будет встречать тебя уже внутри.</span><a class="ghost" href="/owner/">Войти лицом в двери владельца</a>'}
 })();
 /* Реальные записи контура на момент сборки страницы. Никаких выдуманных реплик. */
