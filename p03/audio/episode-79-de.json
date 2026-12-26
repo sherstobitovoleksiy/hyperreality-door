@@ -1,0 +1,62 @@
+{
+  "episode": 79,
+  "language": "de",
+  "voice": "Thorsten",
+  "voice_id": "de_DE-thorsten-medium",
+  "duration": 1567.033469,
+  "source_sha256": "a22a5feaef8f6149b4ce9640327f24d74646bb3d4af4bda74ae3bc9bf87dd4c1",
+  "source_text_sha256": "0e8dda52b29ba71e928f977c9996f60e12893b5de53746abe536323ff840317a",
+  "source_audio_sha256": "e3ebf6c229e7842443b7686a3f097781422ff898dac4df9f2a4f491c635634fa",
+  "segments": [
+    {
+      "path": "episode-79-de-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "54398a5379c6338064afb616cfee6448a742f8f5dcfbd56a628e010400c478d3"
+    },
+    {
+      "path": "episode-79-de-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "8dc44581a83ccb70e09d0ae058c70355aab3710b8348ead06f60b960a7c5045b"
+    },
+    {
+      "path": "episode-79-de-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "9cd33112169c1b31e0b80dab38bdc43d26be7e7c0864adc4875e734d9b364446"
+    },
+    {
+      "path": "episode-79-de-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "a5749b09853d823088a623fca7e224d33759111620d52ba71e658f34d605a9b6"
+    },
+    {
+      "path": "episode-79-de-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "42810dece07899e677155593b429c78db251fbf9bdcab36cee72223dca4e2451"
+    },
+    {
+      "path": "episode-79-de-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "ecf1307a331f362e50e0d20fa6b27297e37094efcdfdc259a56f029fded1faa3"
+    },
+    {
+      "path": "episode-79-de-07.b64",
+      "start": 1440,
+      "duration": 127.03346899999997,
+      "bytes": 762245,
+      "sha256": "31090a4d2e2ca1decc45a72d400cf04d15660df9edef511c56d352e6eaa2cdd1"
+    }
+  ],
+  "verified": true
+}
