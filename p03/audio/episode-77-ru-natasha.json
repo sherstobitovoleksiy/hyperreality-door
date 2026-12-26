@@ -1,0 +1,55 @@
+{
+  "episode": 77,
+  "language": "ru",
+  "voice": "Наташа",
+  "voice_id": "ru_RU-natasha-medium",
+  "duration": 1172.845714,
+  "source_sha256": "e79f53d8dd8bb4893431736668a2bee5dc5b4bee8bee5c17a644648e0854f1ac",
+  "source_text_sha256": "0546e6f5935e01f83cbe29875cf0904ceb61cbe3a0af33777e731539e3c838eb",
+  "source_audio_sha256": "85949d2b4311e0255abc823c1fc48e4c549d190fa9425376f181158ca6f66e91",
+  "segments": [
+    {
+      "path": "episode-77-ru-natasha-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "cbd4aa4d29c98a8b31fd9fe3fad166c1e6f24ea0663d2b44a1c1b4554617aa02"
+    },
+    {
+      "path": "episode-77-ru-natasha-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "08e13e2e75ab799402e547beacbc9a50e186fc407a98f8ce770ed852cdf56717"
+    },
+    {
+      "path": "episode-77-ru-natasha-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "98e962b4c332245521622b4e554fefb4a5c792cf6fe2660c4963c9ea31c2703b"
+    },
+    {
+      "path": "episode-77-ru-natasha-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "ce79d9df382a250d6110ad3fe7660378d74b996726081bc4e1953b82396b2e17"
+    },
+    {
+      "path": "episode-77-ru-natasha-05.b64",
+      "start": 960,
+      "duration": 212.84571400000004,
+      "bytes": 1277118,
+      "sha256": "63b3777477169baa9dc5e03e1a7ece6b05753ea2f8a5471779ff36316069ac0e"
+    }
+  ],
+  "verified": true,
+  "dataset_attribution": {
+    "name": "SOVA TTS Natasha dataset",
+    "url": "http://dataset.sova.ai/SOVA-TTS/natasha",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "model_card": "https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/natasha/medium/MODEL_CARD"
+  }
+}
