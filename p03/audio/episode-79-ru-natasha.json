@@ -1,0 +1,69 @@
+{
+  "episode": 79,
+  "language": "ru",
+  "voice": "Наташа",
+  "voice_id": "ru_RU-natasha-medium",
+  "duration": 1642.579592,
+  "source_sha256": "a22a5feaef8f6149b4ce9640327f24d74646bb3d4af4bda74ae3bc9bf87dd4c1",
+  "source_text_sha256": "bfca81894a81541b91069d4f85c849afa2963275b97c2c923b6aba18b6581981",
+  "source_audio_sha256": "38c82ff0424da19d47946c5080473c4f5fc7d65e64841cdf4b7636e0555eafe3",
+  "segments": [
+    {
+      "path": "episode-79-ru-natasha-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "7b9f57d8c0af4fb5b74c30c99857ccb9dc8b13a02ce351ddf25a6175286032b6"
+    },
+    {
+      "path": "episode-79-ru-natasha-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "3f9f7307b349372c7b72fa7eec6b06b2c871253d34437dfd367d3acf9931ee0e"
+    },
+    {
+      "path": "episode-79-ru-natasha-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "a0371e96a4c55d016300bc2c1f056d1af01b676fcaeeecd6f7c8534263434deb"
+    },
+    {
+      "path": "episode-79-ru-natasha-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "1a774ef66ace33a8b79e4dc8b5f1fbcf56d11e3b40bf73a3e6c87ad1b06402be"
+    },
+    {
+      "path": "episode-79-ru-natasha-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "a87ecad7e4407867cf01596ce90292f4a1991d961bbf5af77c45f82807b09aad"
+    },
+    {
+      "path": "episode-79-ru-natasha-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "2312c223b4dd4c3692fbe8859783bab8d553a603ab455c1a8d0be77835b3c106"
+    },
+    {
+      "path": "episode-79-ru-natasha-07.b64",
+      "start": 1440,
+      "duration": 202.57959200000005,
+      "bytes": 1215521,
+      "sha256": "e08ac3d2964330f24bfc4e2c4790259240acac581c4f91608f47f7369d514dd4"
+    }
+  ],
+  "verified": true,
+  "dataset_attribution": {
+    "name": "SOVA TTS Natasha dataset",
+    "url": "http://dataset.sova.ai/SOVA-TTS/natasha",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "model_card": "https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/natasha/medium/MODEL_CARD"
+  }
+}
