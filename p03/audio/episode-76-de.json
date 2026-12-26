@@ -1,0 +1,55 @@
+{
+  "episode": 76,
+  "language": "de",
+  "voice": "Thorsten",
+  "voice_id": "de_DE-thorsten-medium",
+  "duration": 1419.755102,
+  "source_sha256": "b1cbb4d5edebaa0c0dc53bd85ab8230b0c86d4b1cd85c8379bf196d6d9b3af80",
+  "source_text_sha256": "953c5dcee32fc7e2245e814dda7404409f467870ca8c4b42811e489119200184",
+  "source_audio_sha256": "f0daac95e4c24c6be1aef1c8c485769e9f1c97837c1cf3b35db076adbffd3b1c",
+  "segments": [
+    {
+      "path": "episode-76-de-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "2ea1b540dfea04589672376437a7d33fd2e359ee8c2e96d92273348e4ad8b767"
+    },
+    {
+      "path": "episode-76-de-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "4671b39d1fb72777a91f929b295de7a3ce729846f72d7c176915ea3a50d5e13d"
+    },
+    {
+      "path": "episode-76-de-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "c14abc75bf78c952812cc8b51f7a09a49d2c7f33d44bd604365e7388b4f065d2"
+    },
+    {
+      "path": "episode-76-de-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "94e9d86e21865f221a05fa3b53104efd2b5af9940a16a9e91df52edf5063aef1"
+    },
+    {
+      "path": "episode-76-de-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "39b67111a0694c6eab2afe14b2cdea79fe0ca3515a718a9de53fbd29c70d8306"
+    },
+    {
+      "path": "episode-76-de-06.b64",
+      "start": 1200,
+      "duration": 219.75510200000008,
+      "bytes": 1318496,
+      "sha256": "65babf2f323705117a4b0459e3df7ce156d90b30dd3c74d4e319129ef0d1a0e9"
+    }
+  ],
+  "verified": true
+}
