@@ -31,7 +31,7 @@
   const href=cover.getAttribute('href');
   const stage=document.createElement('div');stage.className='crystal-stage';
   card.insertBefore(stage,cover);stage.append(cover);
-  const overlay=document.createElement('img');overlay.className='crystal-overlay';overlay.src=frame;overlay.alt='';overlay.setAttribute('aria-hidden','true');stage.append(overlay);
+  const overlay=document.createElement('img');overlay.className='crystal-overlay';overlay.alt='';overlay.setAttribute('aria-hidden','true');overlay.addEventListener('error',()=>{stage.before(cover);stage.remove();card.querySelector('.poster-action').style.display='inline-flex'});overlay.src=frame;stage.append(overlay);
   for(const [role,label,url] of [['read','Читать',href],['listen','Слушать',href+'#listen-player']]){
    const link=document.createElement('a');link.className='crystal-action crystal-'+role;link.href=url;link.setAttribute('aria-label',label+' '+card.id.replace('episode-','серию '));const span=document.createElement('span');span.textContent=label;link.append(span);stage.append(link);
   }
@@ -49,7 +49,7 @@
  const chunks=paragraphs.flatMap(p=>p.match(/.{1,190}(?:[.!?;…]\s|\s|$)|.{1,190}/gu)||[]);
  let i=0,active=false,utterance=null,epoch=0;
  function reset(message){active=false;start.disabled=false;pause.disabled=true;stop.disabled=true;pause.textContent='Пауза';status.textContent=message}
- function next(token){if(token!==epoch||!active)return;if(i>=chunks.length){reset('Серия завершена');return}const u=new SpeechSynthesisUtterance(chunks[i]);utterance=u;u.lang='ru-RU';u.rate=Number(rate.value);const voices=synth.getVoices();const voice=voices.find(v=>v.localService&&v.lang.toLowerCase().startsWith('ru'))||voices.find(v=>v.lang.toLowerCase().startsWith('ru'));if(voice)u.voice=voice;u.onstart=()=>{if(token===epoch)status.textContent='Воспроизведение · '+Math.round(100*i/chunks.length)+'%'};u.onend=()=>{if(token===epoch&&active){i++;next(token)}};u.onerror=e=>{if(token===epoch&&active){reset('Озвучивание прервано. Нажми «Слушать», чтобы начать снова.')}};synth.speak(u)}
+ function next(token){if(token!==epoch||!active)return;if(i>=chunks.length){reset('Серия завершена');return}const u=new SpeechSynthesisUtterance(chunks[i]);utterance=u;u.lang='ru-RU';u.rate=Number(rate.value);const voices=synth.getVoices();const voice=voices.find(v=>v.localService&&v.lang.toLowerCase().startsWith('ru'))||voices.find(v=>v.lang.toLowerCase().startsWith('ru'));if(voice)u.voice=voice;u.onstart=()=>{if(token===epoch)status.textContent='Воспроизведение · '+Math.round(100*i/chunks.length)+'%'};u.onend=()=>{if(token===epoch&&active){i++;next(token)}};u.onerror=e=>{if(token===epoch&&active){reset('Системный голос не запустился в этом браузере. Попробуй Safari или Chrome на устройстве с русским голосом. Текст и PDF доступны.')}};synth.speak(u)}
  start.onclick=()=>{epoch++;synth.cancel();i=0;active=true;start.disabled=true;pause.disabled=false;stop.disabled=false;status.textContent='Запускаю голос…';next(epoch)};
  pause.onclick=()=>{if(!active)return;if(synth.paused){synth.resume();pause.textContent='Пауза';status.textContent='Воспроизведение'}else{synth.pause();pause.textContent='Продолжить';status.textContent='Пауза'}};
  stop.onclick=()=>{epoch++;synth.cancel();reset('Остановлено')};
