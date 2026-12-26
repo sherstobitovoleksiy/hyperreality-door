@@ -1,0 +1,62 @@
+{
+  "episode": 76,
+  "language": "es",
+  "voice": "DaveFX",
+  "voice_id": "es_ES-davefx-medium",
+  "duration": 1586.546939,
+  "source_sha256": "b1cbb4d5edebaa0c0dc53bd85ab8230b0c86d4b1cd85c8379bf196d6d9b3af80",
+  "source_text_sha256": "c545b78ab8fb865d9cbf5d467055e338ac174c450d13b67fbb3605f3b614bc33",
+  "source_audio_sha256": "beddbd3cfe4a9a186c26341c7b09e21641e90829073f0f88c8389219508b8452",
+  "segments": [
+    {
+      "path": "episode-76-es-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "69da90e5f60f07735b4f6929f467a5f4dc739ae6eb2c9d9fdfab7a8ff9cd79f2"
+    },
+    {
+      "path": "episode-76-es-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "92fe9fe5c75f853ffc36800033b80411a66554aea45fb28074e9288bc246eb77"
+    },
+    {
+      "path": "episode-76-es-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "b8a247cb2ae418f55b2fc3e81c05e9bdce102bec6a267502a32eadf87c2391f1"
+    },
+    {
+      "path": "episode-76-es-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "f1471b151ed8df51e0c57b6f099de788693b4240adfc96c7a86f4b95e77c5ce3"
+    },
+    {
+      "path": "episode-76-es-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "dcff8d1a3c5f0a48bbbd31a8a35339e0ba66f77e4e295dd2b715b41d15645b4c"
+    },
+    {
+      "path": "episode-76-es-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "91babe3ab28f2d226d61abe981ae970fba16ffccb4d0d0f3b331b119414a3bd7"
+    },
+    {
+      "path": "episode-76-es-07.b64",
+      "start": 1440,
+      "duration": 146.54693900000007,
+      "bytes": 879325,
+      "sha256": "7407d0a18788910cdf7e3298dfc4eff8db953e73248722eb907e28e9f03ff002"
+    }
+  ],
+  "verified": true
+}
