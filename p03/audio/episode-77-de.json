@@ -1,0 +1,48 @@
+{
+  "episode": 77,
+  "language": "de",
+  "voice": "Thorsten",
+  "voice_id": "de_DE-thorsten-medium",
+  "duration": 1184.653061,
+  "source_sha256": "e79f53d8dd8bb4893431736668a2bee5dc5b4bee8bee5c17a644648e0854f1ac",
+  "source_text_sha256": "4ff6c2dfe28bdf7ef562dff51d58a17cc90b1961ddcccdd7b0f2cf561f67302d",
+  "source_audio_sha256": "3dbd274374af9448bf6bfe9022a398d38733fc602e22be66ad930456ba0f410f",
+  "segments": [
+    {
+      "path": "episode-77-de-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "698736c0f97945f5c19088b5b60715b4ce4501ff0514343f6ca864f730e73379"
+    },
+    {
+      "path": "episode-77-de-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "a5b0649a92a0fa7d2866bb4d08f315fc98d3f2e5cb6f8b1817108f112e4efdb8"
+    },
+    {
+      "path": "episode-77-de-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "795e3dad74744963437b279e0213c235c10d768acc0ae26584348a242c80dfe8"
+    },
+    {
+      "path": "episode-77-de-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "cf8fe29d10a9b43989ba4b83c73a4f3e2d3aa28f68cbd5a65f20757cb511a25c"
+    },
+    {
+      "path": "episode-77-de-05.b64",
+      "start": 960,
+      "duration": 224.65306099999998,
+      "bytes": 1347962,
+      "sha256": "22998a48b9f469f0aee244e7cbcd00d2edfb3fb9916e1b3b7658e172d4b100f5"
+    }
+  ],
+  "verified": true
+}
