@@ -1,0 +1,104 @@
+{
+  "episode": 78,
+  "language": "en",
+  "voice": "Joe",
+  "voice_id": "en_US-joe-medium",
+  "duration": 2980.362449,
+  "source_sha256": "85295551659ef3cec21c0c6b465117a0f43dc3ac8334add544add5ed6e6ecb3b",
+  "source_text_sha256": "0b1cc2bef625e3dfb6a58fe761f33d71966c7d40750ad1b53c8f1d7c398f095b",
+  "source_audio_sha256": "4b73c93b0da4b870065e481f787d1aad1366d0d2495a35aaa129d8734c6fd367",
+  "segments": [
+    {
+      "path": "episode-78-en-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "6531bc948c0fd186260524f2ebc0ae672102c4691a7ea1fa1dc887c8b407b82a"
+    },
+    {
+      "path": "episode-78-en-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "130eb3ac38907fd3d192e5747545dfdfd5dbc21bca64dcf58cd164e4bd003151"
+    },
+    {
+      "path": "episode-78-en-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "4e0fbacd3f40f9ea1692b192ebfb68f89fdcda457ef7a67764d3e730db6242a6"
+    },
+    {
+      "path": "episode-78-en-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "774b7e89e1686e442e29801a622256c3d1bc9c88218c2c0e1e5ba4e358fbc1f0"
+    },
+    {
+      "path": "episode-78-en-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "0fc6f4201232ba8a5176d842aca8c20b71724db2f7d0a85f8b9bae841d7f7474"
+    },
+    {
+      "path": "episode-78-en-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "e5e7f5d214773a44be4dd4e9c88bb62b2b426f050cdc2d62871b5c525fa16202"
+    },
+    {
+      "path": "episode-78-en-07.b64",
+      "start": 1440,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "c40d40b214637dce00a71587f3508745dc5a1d675029680c54c13d28cefbffb0"
+    },
+    {
+      "path": "episode-78-en-08.b64",
+      "start": 1680,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "da205224608545275476ff2bb7c30cbe1bff134a955e60fdc559ae506b524e0b"
+    },
+    {
+      "path": "episode-78-en-09.b64",
+      "start": 1920,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "7a404384b4b0b5f8c20d4b9c0dba7a60b31881cff434300e0ebe18eda2e75b62"
+    },
+    {
+      "path": "episode-78-en-10.b64",
+      "start": 2160,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "7b7c3e5b066824cd1e3d17e2aa85a7bafe49ae92f38c23e15dd0a3f5d1492cbd"
+    },
+    {
+      "path": "episode-78-en-11.b64",
+      "start": 2400,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "10e3556fca0e4055bd1452897206bf06a265cecf00cf0e2b66c432504f1d21eb"
+    },
+    {
+      "path": "episode-78-en-12.b64",
+      "start": 2640,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "11edd58ffddfa178a9edfbcdf9b0b7bca8c7cb28e0dfd7f83abed0e560c4e37f"
+    },
+    {
+      "path": "episode-78-en-13.b64",
+      "start": 2880,
+      "duration": 100.3624490000002,
+      "bytes": 602218,
+      "sha256": "cd8b33b4a1097113168393ed9fe3b0d5db9c21c78131d1cc232848cca8937ff5"
+    }
+  ],
+  "verified": true
+}
