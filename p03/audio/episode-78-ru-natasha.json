@@ -1,0 +1,111 @@
+{
+  "episode": 78,
+  "language": "ru",
+  "voice": "Наташа",
+  "voice_id": "ru_RU-natasha-medium",
+  "duration": 2984.724898,
+  "source_sha256": "85295551659ef3cec21c0c6b465117a0f43dc3ac8334add544add5ed6e6ecb3b",
+  "source_text_sha256": "467138245b2375925c0b50862378c1db2bd3f8f496eeaa63978a4c54b4e1ffec",
+  "source_audio_sha256": "f4ed6d133bc869dd57304388cc281583596aec23a3ba79f4e95692302cd8939e",
+  "segments": [
+    {
+      "path": "episode-78-ru-natasha-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "ddd20e4390353a199b41d0a4ed655b4580b7f9707b079dbd784c1e28e4544d52"
+    },
+    {
+      "path": "episode-78-ru-natasha-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "4a983a8c563231cf5e217da691ece50beb662248d50de116e2598240bb28bd55"
+    },
+    {
+      "path": "episode-78-ru-natasha-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "ddea0c8223b519d4338a834a62810d9399eef2ed1ab88175301a67dea2f08211"
+    },
+    {
+      "path": "episode-78-ru-natasha-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "060acc706591a4db08a8138abe5a1d0c52e7a70e820f0f30e95aba5e270f0252"
+    },
+    {
+      "path": "episode-78-ru-natasha-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "15654de0b051f9b1002738c75441e71c4031702ea6c95cff5ac46b090bc1c26e"
+    },
+    {
+      "path": "episode-78-ru-natasha-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "7628fa8a8b900fac4b0ac7d7bd7547522772152d7ca9047640647701e28c7fb8"
+    },
+    {
+      "path": "episode-78-ru-natasha-07.b64",
+      "start": 1440,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "73e2c763da38369e330086b02403d787e16fb615b3571a5eeeb2177d34e0eaa2"
+    },
+    {
+      "path": "episode-78-ru-natasha-08.b64",
+      "start": 1680,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "a2000e32941dff98fee41712628a76f542a87a6e9714f5b785bef0f250c175d2"
+    },
+    {
+      "path": "episode-78-ru-natasha-09.b64",
+      "start": 1920,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "51d5adb4c391e2303a49de73fe4e998d5d4d0c013e01cc86481eafa25b54662c"
+    },
+    {
+      "path": "episode-78-ru-natasha-10.b64",
+      "start": 2160,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "729f91a987188a40bdfaaff2153f129681888f3bafc5a1c7839843681dd45369"
+    },
+    {
+      "path": "episode-78-ru-natasha-11.b64",
+      "start": 2400,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "f84f9c688bf1dbcbcb747de92482547da80bc0e3b189f926f88c94362835fd26"
+    },
+    {
+      "path": "episode-78-ru-natasha-12.b64",
+      "start": 2640,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "82ddc611417aaf793d71e908ca4b97d894922fd9e70ee1e35cb31ee331b2328d"
+    },
+    {
+      "path": "episode-78-ru-natasha-13.b64",
+      "start": 2880,
+      "duration": 104.72489799999994,
+      "bytes": 628393,
+      "sha256": "a3342d2eb2cb5add00efd9ad50a9966b2e541635591b982c2b93f5e2efacc631"
+    }
+  ],
+  "verified": true,
+  "dataset_attribution": {
+    "name": "SOVA TTS Natasha dataset",
+    "url": "http://dataset.sova.ai/SOVA-TTS/natasha",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "model_card": "https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/natasha/medium/MODEL_CARD"
+  }
+}
