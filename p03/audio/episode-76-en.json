@@ -1,0 +1,62 @@
+{
+  "episode": 76,
+  "language": "en",
+  "voice": "Joe",
+  "voice_id": "en_US-joe-medium",
+  "duration": 1502.798367,
+  "source_sha256": "b1cbb4d5edebaa0c0dc53bd85ab8230b0c86d4b1cd85c8379bf196d6d9b3af80",
+  "source_text_sha256": "09cca5788c11ba4e29ff70c642d89da72249bbc814eaa859d705deb4470bc6c5",
+  "source_audio_sha256": "c8f48effc9af49e5070555511921b1331f188c83f7b81bec6573d2e1753b41d5",
+  "segments": [
+    {
+      "path": "episode-76-en-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "82e1f8e37da36b8cded3e141bdabaf44dd25a8e84bcc1a476890bed623e578b6"
+    },
+    {
+      "path": "episode-76-en-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "e08a922874c3021c97d41241760571e26721dd67974fb3b0d09460523781ca3f"
+    },
+    {
+      "path": "episode-76-en-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "113eece7aa918196c41ac47b22c7ac38a23134bc62a20935b84077a247f253d8"
+    },
+    {
+      "path": "episode-76-en-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "8d4aba3083c29c2fe41c11f96ec736a785fa3391e0c015897538a005211f79f8"
+    },
+    {
+      "path": "episode-76-en-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "03c3bbb7d00fdfc28a0ddd62c9d8f9a756ed61337a34cd9b297673cc63aff644"
+    },
+    {
+      "path": "episode-76-en-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "6cb283ae03676684a52158f637546c50f2f1a64ec3ffcbb70611ea781f416bd8"
+    },
+    {
+      "path": "episode-76-en-07.b64",
+      "start": 1440,
+      "duration": 62.7983670000001,
+      "bytes": 376834,
+      "sha256": "7bfbe3fbc1f08cb23d009121d4fa68d2dfb5ccf5d00e4fb650a52a15585bd9c5"
+    }
+  ],
+  "verified": true
+}
