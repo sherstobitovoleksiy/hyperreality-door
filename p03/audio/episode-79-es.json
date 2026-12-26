@@ -1,0 +1,69 @@
+{
+  "episode": 79,
+  "language": "es",
+  "voice": "DaveFX",
+  "voice_id": "es_ES-davefx-medium",
+  "duration": 1773.818776,
+  "source_sha256": "a22a5feaef8f6149b4ce9640327f24d74646bb3d4af4bda74ae3bc9bf87dd4c1",
+  "source_text_sha256": "1527025d09540082a694ac95ec68cc6cd74f7807975469059fdf5d1cb630bd28",
+  "source_audio_sha256": "fa8c31be36e52d8a075eb4284e9e00413f543519ac738a342ddc14e99e3bb486",
+  "segments": [
+    {
+      "path": "episode-79-es-01.b64",
+      "start": 0,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "13d9cf105dfb70dd80b529970aa90b62c0873646fb93afadfdb9265bc003b38e"
+    },
+    {
+      "path": "episode-79-es-02.b64",
+      "start": 240,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "6edf44bbdea2773f81db5b0abfadacb54446940f681959e798e60470522894b3"
+    },
+    {
+      "path": "episode-79-es-03.b64",
+      "start": 480,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "285eaf3b1b4ef87d1e0e7ab381e2e6499feda57f6f3c7b664d6fdb1db2b156a8"
+    },
+    {
+      "path": "episode-79-es-04.b64",
+      "start": 720,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "10089add03fce2ce7eaa9fab8448307707acf4a0458239999d4c2bf1404d1fa3"
+    },
+    {
+      "path": "episode-79-es-05.b64",
+      "start": 960,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "9f5bb9879f7950496a4a4e06970cf45ecfa67a1afce023678695176dbe7ce6d1"
+    },
+    {
+      "path": "episode-79-es-06.b64",
+      "start": 1200,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "9a7f30c8dcaa8fc99ad3e411af3be237e3f7c766b33dcbce8c882ec060d63374"
+    },
+    {
+      "path": "episode-79-es-07.b64",
+      "start": 1440,
+      "duration": 240,
+      "bytes": 1440436,
+      "sha256": "345f670e8ea81277b53a64e6cc1688a517b428e08deb58fa661cf65905b73c91"
+    },
+    {
+      "path": "episode-79-es-08.b64",
+      "start": 1680,
+      "duration": 93.81877600000007,
+      "bytes": 562878,
+      "sha256": "7edb897119d74e1fe924d564c1e00b8110f64f9eae90e1bd6232c2416eaf5bec"
+    }
+  ],
+  "verified": true
+}
