@@ -1,0 +1,3 @@
+export const asOf='2026-01-01T01:00:00Z';
+export const requests=[{id:'A',receivedAt:'2026-01-01T00:00:00Z',dueAt:'2026-01-01T00:30:00Z'},{id:'B',receivedAt:'2026-01-01T00:00:00Z',dueAt:'2026-01-01T00:30:00Z'},{id:'C',receivedAt:'2026-01-01T00:00:00Z',dueAt:'2026-01-01T01:30:00Z'}];
+export const events=[{eventId:'A1',requestId:'A',kind:'sent',at:'2026-01-01T00:10:00Z'},{eventId:'A2',requestId:'A',kind:'confirmed',at:'2026-01-01T00:20:00Z'},{eventId:'B1',requestId:'B',kind:'sent',at:'2026-01-01T00:10:00Z'},{eventId:'C1',requestId:'C',kind:'sent',at:'2026-01-01T00:10:00Z'},{eventId:'C2',requestId:'C',kind:'sent',at:'2026-01-01T00:15:00Z'},{eventId:'C2',requestId:'C',kind:'sent',at:'2026-01-01T00:15:00Z'}];
