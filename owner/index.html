@@ -69,7 +69,7 @@ nav a.on{background:rgba(212,175,55,0.18);color:var(--gold2);border:1px solid va
 <h2 class="serif">Единый брокер токенов и рельсов (4 ИИ = 1 набор функций)</h2>
 <p class="hint">Все ключи хранятся и обновляются автоматически в Supabase Vault. Gemini, Sol/Muse, Mistral и ChatGPT вызывают один шлюз S2S без всплывающих карточек на телефоне.</p>
 <div class="card">
-<div class="row"><b>Face ID → Мандат 365 дн.</b><span id="oc-consent" class="badge-ok">АВТО-ТРИГГЕР БД АКТИВЕН</span></div>
+<div class="row"><b>Face ID → Мандат 365 дн.</b><span id="oc-consent" class="badge-ok">СОСТОЯНИЕ ПОКАЗЫВАЕТ ТОЛЬКО СЕРВЕРНАЯ СЕССИЯ</span></div>
 <div class="row"><b>SQL + Граф (3 979 кирпичей)</b><span>Единый шлюз fn_hr_s2s_mandated_sql (доступен всем 4 линиям)</span></div>
 <div class="row"><b>GitHub (сайт и настройки)</b><span>Серверный бот alexey-world[bot] + Vault S2S (0 карточек Muse)</span></div>
 <div class="row"><b>Google Drive &amp; 32 листа</b><span>Серверный OAuth refresh (:55 job 21) + Apps Script мост Gemini</span></div>
@@ -122,8 +122,6 @@ async function contour(text){
 function openInside(text,quiet){
   $('gate').hidden=true;
   $('insidestate').hidden=false;
-  localStorage.setItem('hr_owner_inside','1');
-  localStorage.setItem('hr_owner_inside_exp',String(Date.now()+365*86400*1000));
   $('msg').textContent=text;
   var occ=$('oc-consent');
   if(occ) occ.textContent='АКТИВЕН · 365 ДНЕЙ (FACE ID VERIFIED)';
@@ -136,10 +134,7 @@ $('leave').onclick=async function(){
   $('msg').textContent='Сессия на устройстве закрыта. Вход лицом снова доступен в 1 касание.';
 };
 (async function(){
-  var exp=Number(localStorage.getItem('hr_owner_inside_exp')||'0');
-  if(localStorage.getItem('hr_owner_inside')==='1' && exp>Date.now()){
-    openInside('● Сессия активна (365 дней). Токен согласия контура включён.',true);
-  }
+  try{localStorage.removeItem('hr_owner_inside');localStorage.removeItem('hr_owner_inside_exp');}catch(_e){}
   try{
     if(window.hrServerSession){
       var s=await hrServerSession();
