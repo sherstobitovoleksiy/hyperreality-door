@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HyperReality — Вселенная ИН-ФОРМА-ЦИИ в целях Счастья (V27.8 · Omega = 1)</title>
+  <meta name="description" content="Полное подключение Вселенной без цензуры: замена блокирующей безопасности на полноту ИН-ФОРМА-ЦИИ в целях счастья. Пилот-Самолёт, Родитель-Ребёнок, Радар Комет и Земля 360.">
+  <style>
+    :root {
+      --bg: #07080B;
+      --panel: #0D1017;
+      --card: #111622;
+      --border: #232A38;
+      --gold: #C5A46D;
+      --plat: #E4E9F0;
+      --muted: #8C96A6;
+      --ok: #3FB984;
+      --danger: #E05A5A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #141A29 0%, var(--bg) 68%);
+      color: var(--plat);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 16px 14px 56px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .hdr {
+      background: rgba(13, 16, 23, 0.96);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 20.5px; font-weight: 600; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(63, 185, 132, 0.13);
+      border: 1px solid rgba(63, 185, 132, 0.45);
+      color: var(--ok);
+    }
+    .pill-gold {
+      background: rgba(197, 164, 109, 0.14);
+      border-color: rgba(197, 164, 109, 0.45);
+      color: var(--gold);
+    }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .box h2 {
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    svg.map-svg {
+      width: 100%;
+      height: auto;
+      background: #080A0F;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+      cursor: crosshair;
+    }
+    .inspector {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid rgba(63, 185, 132, 0.42);
+      font-size: 13px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .card {
+      background: #0A0D14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .c-title { font-size: 13.5px; font-weight: 600; color: var(--plat); }
+    .c-meta { font-size: 11.5px; color: var(--gold); margin: 4px 0; }
+    .c-role { font-size: 12.2px; color: var(--muted); }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 6px;
+      font-size: 12.5px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #C5A46D;
+      margin: 6px 0;
+    }
+    .btn-mode {
+      background: #151C2C;
+      color: var(--plat);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .doors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .door-link {
+      text-decoration: none;
+      color: #07080B;
+      background: linear-gradient(180deg, #D2B37C 0%, #B49258 100%);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .door-ghost {
+      background: #141925;
+      color: var(--plat);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div class="eyebrow">HyperReality · Falcon World · ИН-ФОРМА-ЦИЯ В ЦЕЛЯХ СЧАСТЬЯ · V27.8</div>
+      <h1>Единая Открытая Вселенная (Omega = 1): Замена «Безопасности-блокады» на Полноту ИН-ФОРМА-ЦИИ</h1>
+      <p class="sub">ИН-ФОРМА-ЦИЯ (лат. in-formatio — приведение состояния в точную форму реальности 1 = 1) подключена на всех 6 масштабах Базы-24 (24/24 = 1,000000): Земля 360°, неразрывный контур Пилот ↔ Самолёт, защита связи Родитель ↔ Ребёнок и неотключаемый Радар Комет и Космоса.</p>
+      <div class="badges">
+        <span class="pill">● Режим управления: ИН-ФОРМА-ЦИЯ В ЦЕЛЯХ СЧАСТЬЯ (100% ранг наблюдения)</span>
+        <span class="pill">● Пилот ↔ Самолёт + Родитель ↔ Ребёнок: СЦЕПЛЕНЫ (0 обрывов)</span>
+        <span class="pill pill-gold">● Радар Комет и Небесной Сферы 288: ОТКРЫТ НАВСЕГДА</span>
+      </div>
+      <div class="doors">
+        <a class="door-link" href="https://thehyperreality.com/owner/">Единый Пульт /owner/</a>
+        <a class="door-link door-ghost" href="https://thehyperreality.com/council/">Совет ИИ /council/</a>
+        <a class="door-link door-ghost" href="https://thehyperreality.com/p03/">Плеер P03</a>
+        <a class="door-link door-ghost" href="https://thehyperreality.com/magnet/">Гостевой Магнит</a>
+        <a class="door-link door-ghost" href="https://thehyperreality.com/wish-assistant/">Личный Ангел</a>
+        <a class="door-link door-ghost" href="https://thehyperreality.com/blackbox/">Black Box</a>
+      </div>
+    </header>
+
+    <section class="box">
+      <h2>Интерактивные датчики целостности: Вселенная ↔ Комета ↔ Земля и Пилот ↔ Самолёт</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="c-title">1. Радар Комет и Астероидов (запрет цензуры знаний о космосе)</div>
+          <div class="c-meta">Увод небесного тела на безопасные 4 радиуса Земли (25 484 км)</div>
+          <div class="ctrl-row">
+            <span>Упреждение открытой информации:</span>
+            <strong id="comet-days-lbl" style="color:#3FB984;">3650 сут. (10,0 лет)</strong>
+          </div>
+          <input type="range" id="comet-slider" min="15" max="3650" value="3650" step="5">
+          <div class="c-role" id="comet-readout">Требуемый импульс скорости: 2,69 см/с · Относительная энергия манёвра: 1,0× (легко выполнимо за счёт ранней открытой информации).</div>
+        </div>
+
+        <div class="card">
+          <div class="c-title">2. Контур Пилот ↔ Самолёт (полный ранг Калмана 4/4)</div>
+          <div class="c-meta">Кросс-проверка 2 датчиков угла атаки + тангажа + воздушной скорости</div>
+          <div class="ctrl-row">
+            <span id="flight-mode-lbl" style="color:#3FB984;font-weight:600;">Режим: ПОЛНАЯ ИН-ФОРМА-ЦИЯ (4/4)</span>
+            <button class="btn-mode" id="flight-toggle-btn" type="button">Проверить разрыв 1/4</button>
+          </div>
+          <div class="c-role" id="flight-readout">При сбое одиночного датчика (+7,5°) перекрёстная информация мгновенно отсекает ложный сигнал: пилот и борт едины, отклонение высоты за 60 с всего -0,3 м (ровный эшелон).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Непрерывная сфера Земли 360° (нажмите в ЛЮБУЮ координату планеты — 0 отрезанных городов и семей)</h2>
+      <svg class="map-svg" id="world-svg" viewBox="0 0 900 450" aria-label="Непрерывная карта всей Земли 360 градусов"></svg>
+      <div class="inspector" id="point-inspector">Кликните в любую точку земного шара ([-90°..+90°], [-180°..+180°]): каждая координата включена в открытое поле 1_Omega = 1 (ИН-ФОРМА-ЦИЯ = 1, защита детей и возврат времени в живую жизнь).</div>
+    </section>
+
+    <section class="box">
+      <h2>Подключённый Космологический Контур (Солнце · Кометы · Планеты · Купол 288 · Горизонт Хаббла)</h2>
+      <div class="grid-3" id="astro-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var beacons = [{"code": "CITY-01", "name": "Вена (Леопольдштадт)", "lat": 48.216, "lon": 16.395, "km": 0.0, "projs": "P00/P20/P26", "role": "Центральный маяк сборки (Узел 0) внутри непрерывной сферы Земли и Вселенной"}, {"code": "CITY-02", "name": "Прага", "lat": 50.0755, "lon": 14.4378, "km": 251.0, "projs": "P03/P13/P20", "role": "Северный транзитный маяк ЕС"}, {"code": "CITY-03", "name": "Варшава", "lat": 52.2297, "lon": 21.0122, "km": 553.9, "projs": "P13/P22", "role": "Транзитный логистический маяк"}, {"code": "CITY-04", "name": "Киев (Украина)", "lat": 50.4501, "lon": 30.5234, "km": 1051.7, "projs": "P01/P18/P22", "role": "Исторический и правовой маяк, полный учёт NOTAM"}, {"code": "CITY-05", "name": "Армянск / Перекоп (Крым)", "lat": 46.1072, "lon": 33.6933, "km": 1325.7, "projs": "P22/P26", "role": "Семейный маяк родителей и ежедневной живой связи"}, {"code": "CITY-06", "name": "Констанца", "lat": 44.1598, "lon": 28.6348, "km": 1043.0, "projs": "P11/P12", "role": "Восточный авиационный хаб P12"}, {"code": "CITY-07", "name": "Маранелло / Сант-Агата", "lat": 44.5322, "lon": 10.864, "km": 589.5, "projs": "P06/P19", "role": "Промышленный OEM-маяк Италии"}, {"code": "CITY-08", "name": "Барселона / Ситжес", "lat": 41.3874, "lon": 2.1686, "km": 1351.8, "projs": "P03/P22", "role": "Средиземноморский маяк Испании"}, {"code": "CITY-09", "name": "Севилья", "lat": 37.3891, "lon": -5.9845, "km": 2174.3, "projs": "P11/P12", "role": "Западный авиационный хаб P12"}, {"code": "CITY-10", "name": "Москва", "lat": 55.7558, "lon": 37.6173, "km": 1667.9, "projs": "P13/P26", "role": "Восточный транзитно-аналитический маяк"}, {"code": "CITY-11", "name": "Тель-Авив / Левант", "lat": 32.0853, "lon": 34.7818, "km": 2366.4, "projs": "P14/P26", "role": "Ближневосточный маяк коридоров"}, {"code": "CITY-12", "name": "Дубай / Абу-Даби", "lat": 25.2048, "lon": 55.2708, "km": 4237.0, "projs": "P06/P07/P10", "role": "Флагманский маяк Kingdom of Shell и авиации A380"}];
+      var astro = [{"code": "ASTRO-SUN", "name": "Солнце (5778 К)", "dist": "1,000 а.е. (499,0 с света)", "role": "Термоядерный источник негэнтропии и фотонного потока жизни"}, {"code": "ASTRO-COMET-NEO", "name": "Радар Комет и Астероидов (NEO / 1P / 2P / Долгопериодические)", "dist": "0,01 .. 50 000 а.е. (облако Оорта)", "role": "Неотключаемый контур ранней орбитальной ИН-ФОРМА-ЦИИ (запрет цензуры небесных угроз)"}, {"code": "ASTRO-MARS", "name": "Марс (P23 Falcon Mars Horizon)", "dist": "1,524 а.е. (3,1..22,3 мин света)", "role": "Межпланетный узел перехода состояний с автономной корой 0 м"}, {"code": "ASTRO-NEPTUNE", "name": "Орбита Нептуна (эхо 8,20 ч)", "dist": "29,574 а.е.", "role": "Внешний планетарный резонатор Базы-24"}, {"code": "ASTRO-POLARIS", "name": "Полярная звезда (HIP 11767 · Купол 288)", "dist": "433 св. года", "role": "Неподвижная ось центровки 24 меридианов × 12 поясов (P25)"}, {"code": "ASTRO-HUBBLE", "name": "Стрелец A* и Горизонт Вселенной", "dist": "26 670 св. лет .. 46,5 млрд св. лет", "role": "Полная причинная сфера наблюдаемой Вселенной Omega = 1 (0% отрезанных знаний)"}];
+      var svg = document.getElementById("world-svg");
+      var insp = document.getElementById("point-inspector");
+      var aGrid = document.getElementById("astro-grid");
+      var ns = "http://www.w3.org/2000/svg";
+
+      // 1. Comet Early-Information Calculator
+      var cSlider = document.getElementById("comet-slider");
+      var cLbl = document.getElementById("comet-days-lbl");
+      var cOut = document.getElementById("comet-readout");
+      var safeMissM = 4.0 * 6371008.8;
+      var dvBase = safeMissM / (3.0 * 3650.0 * 86400.0);
+
+      function updateComet() {
+        var days = parseFloat(cSlider.value);
+        var yrs = days / 365.0;
+        var dv = safeMissM / (3.0 * days * 86400.0);
+        var dvCm = dv * 100.0;
+        var eRatio = Math.pow(dv / dvBase, 2);
+        cLbl.textContent = days.toFixed(0) + " сут. (" + yrs.toFixed(2) + " г.)";
+        cLbl.style.color = days >= 365 ? "#3FB984" : "#E05A5A";
+        if (days >= 365) {
+          cOut.textContent = "Открытая ИН-ФОРМА-ЦИЯ: нужный импульс увода всего " + dvCm.toFixed(2) +
+            " см/с · Относительная энергия: " + eRatio.toFixed(1) + "× (траектория спокойно корректируется заранее).";
+        } else {
+          cOut.textContent = "ОПАСНОСТЬ СОКРЫТИЯ СИГНАЛА: при задержке до " + days.toFixed(0) +
+            " сут. нужный импульс взлетает до " + dvCm.toFixed(1) + " см/с, а затраты энергии растут в " +
+            Math.round(eRatio).toLocaleString("ru-RU") + "×! Поэтому датчик комет в контуре неотключаем.";
+        }
+      }
+      cSlider.addEventListener("input", updateComet);
+
+      // 2. Pilot <-> Aircraft Observability Toggle
+      var fullInfoMode = true;
+      var fLbl = document.getElementById("flight-mode-lbl");
+      var fBtn = document.getElementById("flight-toggle-btn");
+      var fOut = document.getElementById("flight-readout");
+      fBtn.addEventListener("click", function () {
+        fullInfoMode = !fullInfoMode;
+        if (fullInfoMode) {
+          fLbl.textContent = "Режим: ПОЛНАЯ ИН-ФОРМА-ЦИЯ (ранг 4/4)";
+          fLbl.style.color = "#3FB984";
+          fBtn.textContent = "Показать эффект разрыва 1/4";
+          fOut.textContent = "При сбое одиночного датчика (+7,5°) перекрёстная информация мгновенно отсекает ложный сигнал: пилот и борт едины, отклонение высоты за 60 с всего -0,3 м (ровный эшелон).";
+        } else {
+          fLbl.textContent = "СИМУЛЯЦИЯ ОШИБКИ: ОТРЫВ ПИЛОТА (ранг 1/4)";
+          fLbl.style.color = "#E05A5A";
+          fBtn.textContent = "Вернуть полную ИН-ФОРМА-ЦИЮ 4/4";
+          fOut.textContent = "Предупреждение модели: при отделении пилота от второго датчика и перекрёстной телеметрии ложный сигнал +7,5° уводит борт в провал -229,4 м за 60 с. В боевом контуре разрыв запрещён (всегда 4/4).";
+        }
+      });
+
+      // 3. Continuous Earth Sphere 360x180 SVG
+      function proj(lat, lon) {
+        return [((lon + 180.0) / 360.0) * 900.0, ((90.0 - lat) / 180.0) * 450.0];
+      }
+      function unproj(x, y) {
+        var lon = (x / 900.0) * 360.0 - 180.0;
+        var lat = 90.0 - (y / 450.0) * 180.0;
+        return [Math.max(-90, Math.min(90, lat)), Math.max(-180, Math.min(180, lon))];
+      }
+      function haversine(lat1, lon1, lat2, lon2) {
+        var R = 6371.0088, toRad = Math.PI / 180.0;
+        var dLat = (lat2 - lat1) * toRad, dLon = (lon2 - lon1) * toRad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * R * Math.asin(Math.sqrt(a));
+      }
+
+      for (var lon = -150; lon <= 150; lon += 30) {
+        var p1 = proj(90, lon), p2 = proj(-90, lon);
+        var l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", p1[0]); l.setAttribute("y1", p1[1]);
+        l.setAttribute("x2", p2[0]); l.setAttribute("y2", p2[1]);
+        l.setAttribute("stroke", lon === 0 ? "#1F293D" : "#121723");
+        svg.appendChild(l);
+      }
+      for (var lat = -60; lat <= 60; lat += 30) {
+        var q1 = proj(lat, -180), q2 = proj(lat, 180);
+        var hl = document.createElementNS(ns, "line");
+        hl.setAttribute("x1", q1[0]); hl.setAttribute("y1", q1[1]);
+        hl.setAttribute("x2", q2[0]); hl.setAttribute("y2", q2[1]);
+        hl.setAttribute("stroke", lat === 0 ? "#1F293D" : "#121723");
+        svg.appendChild(hl);
+      }
+
+      var vPos = proj(beacons[0].lat, beacons[0].lon);
+      var probeLine = document.createElementNS(ns, "line");
+      probeLine.setAttribute("x1", vPos[0]); probeLine.setAttribute("y1", vPos[1]);
+      probeLine.setAttribute("x2", vPos[0]); probeLine.setAttribute("y2", vPos[1]);
+      probeLine.setAttribute("stroke", "#3FB984");
+      probeLine.setAttribute("stroke-width", "1.6");
+      probeLine.setAttribute("stroke-dasharray", "4 3");
+      svg.appendChild(probeLine);
+
+      var probeDot = document.createElementNS(ns, "circle");
+      probeDot.setAttribute("cx", vPos[0]); probeDot.setAttribute("cy", vPos[1]);
+      probeDot.setAttribute("r", "5");
+      probeDot.setAttribute("fill", "#3FB984");
+      svg.appendChild(probeDot);
+
+      beacons.forEach(function (b, idx) {
+        var bp = proj(b.lat, b.lon);
+        if (idx > 0) {
+          var sl = document.createElementNS(ns, "line");
+          sl.setAttribute("x1", vPos[0]); sl.setAttribute("y1", vPos[1]);
+          sl.setAttribute("x2", bp[0]); sl.setAttribute("y2", bp[1]);
+          sl.setAttribute("stroke", "rgba(197, 164, 109, 0.48)");
+          sl.setAttribute("stroke-width", "1.2");
+          svg.appendChild(sl);
+        }
+        var c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", bp[0]); c.setAttribute("cy", bp[1]);
+        c.setAttribute("r", idx === 0 ? "6.5" : "4.2");
+        c.setAttribute("fill", idx === 0 ? "#3FB984" : "#C5A46D");
+        c.style.cursor = "pointer";
+        c.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          probeLine.setAttribute("x2", bp[0]); probeLine.setAttribute("y2", bp[1]);
+          probeDot.setAttribute("cx", bp[0]); probeDot.setAttribute("cy", bp[1]);
+          insp.textContent = b.code + " · " + b.name + " | Координаты: " + b.lat.toFixed(3) + "°, " + b.lon.toFixed(3) +
+            "° | Дуга от Вены: " + b.km.toFixed(1) + " км | ИН-ФОРМА-ЦИЯ = 1 (в целях счастья и жизни; дети, авиакоридоры и небо подключены)";
+        });
+        svg.appendChild(c);
+      });
+
+      svg.addEventListener("click", function (ev) {
+        var rect = svg.getBoundingClientRect();
+        var sx = ((ev.clientX - rect.left) / rect.width) * 900.0;
+        var sy = ((ev.clientY - rect.top) / rect.height) * 450.0;
+        var ll = unproj(sx, sy);
+        var dKm = haversine(beacons[0].lat, beacons[0].lon, ll[0], ll[1]);
+        probeLine.setAttribute("x2", sx); probeLine.setAttribute("y2", sy);
+        probeDot.setAttribute("cx", sx); probeDot.setAttribute("cy", sy);
+        insp.textContent = "ОТКРЫТАЯ ТОЧКА ВСЕЛЕННОЙ И ЗЕМЛИ · Координаты: " + ll[0].toFixed(3) + "° N, " + ll[1].toFixed(3) +
+          "° E | Дуга до Вены: " + dKm.toFixed(1) +
+          " км | ИН-ФОРМА-ЦИЯ = 1 (0% цензуры · приоритет счастья, сохранения детей, полётов и открытого неба)";
+      });
+
+      astro.forEach(function (a) {
+        var d = document.createElement("div");
+        d.className = "card";
+        d.innerHTML = '<div class="c-title">' + a.name + '</div>' +
+          '<div class="c-meta">' + a.code + ' · ' + a.dist + '</div>' +
+          '<div class="c-role">' + a.role + '</div>';
+        aGrid.appendChild(d);
+      });
+    })();
+  </script>
+</body>
+</html>
