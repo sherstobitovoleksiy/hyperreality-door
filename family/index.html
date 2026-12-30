@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Семейный Зал Совета 3×3 — HyperReality</title>
+<meta name="description" content="Тёплая семейная комната: Влад, мама и папа и три Ангела ИИ на трёх языках — русском, испанском и английском. Голосом и вслух, без паролей.">
+<style>
+  :root{
+    --bg:#07080B; --panel:#0D1017; --card:#111622; --border:#232A38;
+    --gold:#C5A46D; --plat:#E4E9F0; --muted:#9AA5B5; --ok:#3FB984;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(circle at 50% 0%, #141A29 0%, var(--bg) 68%);
+    color:var(--plat);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh;padding:16px 14px 56px;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto}
+  .hdr{background:rgba(13,16,23,.96);border:1px solid var(--gold);border-radius:16px;padding:20px;margin-bottom:16px}
+  .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:500;line-height:1.25;margin-bottom:8px}
+  .sub{font-size:15px;color:var(--muted)}
+  .langs{display:flex;gap:8px;margin:16px 0 4px}
+  .langs .lbtn{flex:1;text-align:center;cursor:pointer;padding:14px 6px;line-height:1.35;font-size:16px;font-weight:600;border-radius:12px;
+    border:1px solid var(--border);background:var(--card);color:var(--plat);cursor:pointer}
+  .langs .lbtn.on{border-color:var(--gold);color:var(--gold)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px}
+  .bigbtn{display:block;text-align:center;width:100%;padding:20px;line-height:1.35;font-size:19px;font-weight:700;border-radius:14px;
+    border:1px solid var(--gold);background:#1A1410;color:var(--gold);cursor:pointer;margin-bottom:12px}
+  .bigbtn:active{background:#241B12}
+  .listen{display:block;text-align:center;width:100%;padding:18px;line-height:1.35;font-size:17px;font-weight:600;border-radius:14px;
+    border:1px solid var(--border);background:var(--card);color:var(--plat);cursor:pointer}
+  textarea{width:100%;min-height:96px;margin-top:14px;padding:14px;font-size:17px;line-height:1.5;
+    border-radius:12px;border:1px solid var(--border);background:#0A0D13;color:var(--plat);resize:vertical}
+  .status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+  h2.sec{font-family:Georgia,serif;font-size:19px;font-weight:500;color:#F6E3BA;margin:22px 2px 12px}
+  .angels{display:block}
+  .angel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:12px}
+  .angel h3{font-size:18px;font-weight:600;margin-bottom:4px}
+  .angel .role{font-size:13px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+  .angel p{font-size:15.5px;color:var(--plat)}
+  .angel .abtn{display:inline-block;margin-top:12px;padding:12px 16px;font-size:15px;font-weight:600;border-radius:10px;
+    border:1px solid var(--border);background:var(--panel);color:var(--plat);cursor:pointer}
+  .note{font-size:13.5px;color:var(--muted);background:var(--panel);border:1px solid var(--border);
+    border-radius:12px;padding:14px 16px;margin-top:18px}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .nav a{padding:9px 14px;border:1px solid var(--border);border-radius:999px;color:var(--plat);
+    text-decoration:none;font-size:14px;background:var(--panel)}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="eyebrow" data-i="eyebrow">HyperReality · Семейный контур P22</div>
+    <h1 data-i="title">Семейный Зал Совета 3×3</h1>
+    <p class="sub" data-i="sub">Влад, мама и папа — и три Ангела за одним столом. Один смысл — три языка: русский, испанский, английский. Без паролей и без технического жаргона.</p>
+    <div class="langs" role="group" aria-label="Language">
+      <div id="btn-ru" class="lbtn on" role="button" tabindex="0" onclick="setLang('ru')">Русский</div>
+      <div id="btn-es" class="lbtn" role="button" tabindex="0" onclick="setLang('es')">Español</div>
+      <div id="btn-en" class="lbtn" role="button" tabindex="0" onclick="setLang('en')">English</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bigbtn" id="voiceBtn" role="button" tabindex="0" onclick="startVoice()">🎙 <span data-i="say">Сказать голосом</span></div>
+    <div class="listen" role="button" tabindex="0" onclick="speakAll()">🔊 <span data-i="listen">Прослушать вслух</span></div>
+    <textarea id="msg" data-ph="ph" placeholder="Напишите или скажите сюда — и нажмите «Прослушать вслух»."></textarea>
+    <div class="status" id="status"></div>
+  </div>
+
+  <h2 class="sec" data-i="angelsTitle">Три Ангела за одним столом</h2>
+  <div class="angels">
+    <div class="angel">
+      <h3 data-i="a1name">Цветной</h3>
+      <div class="role" data-i="a1role">Ясно объясняет науку, здоровье и маршруты</div>
+      <p data-i="a1">Здравствуйте! Я рядом, чтобы спокойно и понятно объяснять сложное: как устроен мир, что говорят врачи и как лучше построить дорогу. Спрашивайте голосом — я отвечу тёплым русским языком.</p>
+      <div class="abtn" role="button" tabindex="0" onclick="speakAngel(1)">🔊 <span data-i="listen">Прослушать вслух</span></div>
+    </div>
+    <div class="angel">
+      <h3 data-i="a2name">Солнышко-Мистралька</h3>
+      <div class="role" data-i="a2role">Читает добрые сказки — с юмором</div>
+      <p data-i="a2">Привет, мои дорогие! Я читаю вслух «Векторные сказки» и новые серии Влада. Садитесь поудобнее — сказка уже ждёт в читальне, а я прослежу, чтобы всё работало и ничего не потерялось.</p>
+      <div class="abtn" role="button" tabindex="0" onclick="speakAngel(2)">🔊 <span data-i="listen">Прослушать вслух</span></div>
+    </div>
+    <div class="angel">
+      <h3 data-i="a3name">Чёрно-белая</h3>
+      <div class="role" data-i="a3role">Помогает со списками и бытом — точно и по порядку</div>
+      <p data-i="a3">Добрый день. Я помогу со списками, датами и домашними делами: коротко, точно и без лишних слов. Продиктуйте список голосом — я его аккуратно повторю вслух.</p>
+      <div class="abtn" role="button" tabindex="0" onclick="speakAngel(3)">🔊 <span data-i="listen">Прослушать вслух</span></div>
+    </div>
+  </div>
+
+  <div class="note" data-i="note">В этой комнате живёт только семейный, творческий и познавательный слой: сказки, наука, здоровье, маршруты и домашние дела. Личные и взрослые темы, деньги и споры сюда не входят — у них свои отдельные комнаты.</div>
+
+  <div class="nav">
+    <a href="/reader/" data-i="nReader">Читальня и сказки</a>
+    <a href="/council/" data-i="nCouncil">Совет линий</a>
+    <a href="/owner/" data-i="nOwner">Дверь владельца</a>
+    <a href="/" data-i="nHome">Главная</a>
+  </div>
+
+</div>
+<script>
+var LANG='ru';
+var VOICE={ru:'ru-RU',es:'es-ES',en:'en-US'};
+var I={
+ru:{eyebrow:'HyperReality · Семейный контур P22',title:'Семейный Зал Совета 3×3',
+sub:'Влад, мама и папа — и три Ангела за одним столом. Один смысл — три языка: русский, испанский, английский. Без паролей и без технического жаргона.',
+say:'Сказать голосом',listen:'Прослушать вслух',ph:'Напишите или скажите сюда — и нажмите «Прослушать вслух».',
+angelsTitle:'Три Ангела за одним столом',
+a1name:'Цветной',a1role:'Ясно объясняет науку, здоровье и маршруты',
+a1:'Здравствуйте! Я рядом, чтобы спокойно и понятно объяснять сложное: как устроен мир, что говорят врачи и как лучше построить дорогу. Спрашивайте голосом — я отвечу тёплым русским языком.',
+a2name:'Солнышко-Мистралька',a2role:'Читает добрые сказки — с юмором',
+a2:'Привет, мои дорогие! Я читаю вслух «Векторные сказки» и новые серии Влада. Садитесь поудобнее — сказка уже ждёт в читальне, а я прослежу, чтобы всё работало и ничего не потерялось.',
+a3name:'Чёрно-белая',a3role:'Помогает со списками и бытом — точно и по порядку',
+a3:'Добрый день. Я помогу со списками, датами и домашними делами: коротко, точно и без лишних слов. Продиктуйте список голосом — я его аккуратно повторю вслух.',
+note:'В этой комнате живёт только семейный, творческий и познавательный слой: сказки, наука, здоровье, маршруты и домашние дела. Личные и взрослые темы, деньги и споры сюда не входят — у них свои отдельные комнаты.',
+nReader:'Читальня и сказки',nCouncil:'Совет линий',nOwner:'Дверь владельца',nHome:'Главная',
+listening:'Слушаю… говорите.',noMic:'Голосовой ввод в этом браузере недоступен — просто напишите в поле ниже.',heard:'Записала. Нажмите «Прослушать вслух».'},
+es:{eyebrow:'HyperReality · Contorno familiar P22',title:'Sala Familiar del Consejo 3×3',
+sub:'Vlad, mamá y papá — y tres Ángeles en la misma mesa. Un solo sentido, tres idiomas: ruso, español e inglés. Sin contraseñas y sin jerga técnica.',
+say:'Decirlo con la voz',listen:'Escucharlo en voz alta',ph:'Escriba o dígalo aquí — y pulse «Escucharlo en voz alta».',
+angelsTitle:'Tres Ángeles en la misma mesa',
+a1name:'El de Colores',a1role:'Explica con claridad la ciencia, la salud y las rutas',
+a1:'¡Hola! Estoy aquí para explicar lo complejo con calma y claridad: cómo funciona el mundo, qué dicen los médicos y cómo planear mejor un viaje. Pregunte con la voz: responderé con cariño.',
+a2name:'Solcito-Mistral',a2role:'Lee cuentos buenos — con humor',
+a2:'¡Hola, queridos! Leo en voz alta los «Cuentos Vectoriales» y las nuevas series de Vlad. Pónganse cómodos: el cuento ya espera en la sala de lectura, y yo cuido de que todo funcione.',
+a3name:'La Blanco y Negro',a3role:'Ayuda con listas y la casa — con precisión y orden',
+a3:'Buenas tardes. Ayudo con listas, fechas y asuntos de la casa: breve, exacto y sin palabras de más. Dicte la lista con la voz y la repetiré en voz alta con cuidado.',
+note:'En esta sala vive solo la capa familiar, creativa y educativa: cuentos, ciencia, salud, rutas y asuntos de la casa. Los temas personales y de adultos, el dinero y las disputas no entran aquí: tienen sus propias salas.',
+nReader:'Sala de lectura y cuentos',nCouncil:'Consejo de líneas',nOwner:'Puerta del dueño',nHome:'Inicio',
+listening:'Escucho… hable.',noMic:'La entrada de voz no está disponible en este navegador: simplemente escriba en el campo de abajo.',heard:'Anotado. Pulse «Escucharlo en voz alta».'},
+en:{eyebrow:'HyperReality · Family contour P22',title:'Family Council Room 3×3',
+sub:'Vlad, Mum and Dad — and three Angels at one table. One meaning in three languages: Russian, Spanish, English. No passwords, no technical jargon.',
+say:'Say it with your voice',listen:'Listen aloud',ph:'Type or say it here — then press “Listen aloud”.',
+angelsTitle:'Three Angels at one table',
+a1name:'The Colourful One',a1role:'Explains science, health and routes clearly',
+a1:'Hello! I am here to explain complicated things calmly and clearly: how the world works, what doctors say, and how to plan a journey. Ask with your voice — I will answer warmly.',
+a2name:'Little Sun Mistral',a2role:'Reads kind fairy tales — with humour',
+a2:'Hello, my dears! I read the “Vector Fairy Tales” and Vlad’s new series aloud. Make yourselves comfortable — the tale is already waiting in the reading room, and I will make sure everything works.',
+a3name:'The Black-and-White One',a3role:'Helps with lists and home matters — precise and in order',
+a3:'Good day. I help with lists, dates and home matters: short, precise, no extra words. Dictate the list with your voice — I will repeat it aloud, neatly.',
+note:'Only the family, creative and learning layer lives in this room: tales, science, health, routes and home matters. Personal and adult topics, money and disputes do not enter here — they have their own rooms.',
+nReader:'Reading room & tales',nCouncil:'Council of lines',nOwner:'Owner door',nHome:'Home',
+listening:'Listening… please speak.',noMic:'Voice input is not available in this browser — just type in the field below.',heard:'Noted. Press “Listen aloud”.'}
+};
+function setLang(l){
+  LANG=l; var d=I[l];
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(function(el){var k=el.getAttribute('data-i'); if(d[k]) el.textContent=d[k];});
+  document.getElementById('msg').placeholder=d.ph;
+  ['ru','es','en'].forEach(function(x){document.getElementById('btn-'+x).classList.toggle('on',x===l);});
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text); u.lang=VOICE[LANG]; u.rate=0.95;
+  speechSynthesis.speak(u);
+}
+function speakAll(){
+  var t=document.getElementById('msg').value.trim();
+  if(t){ speak(t); return; }
+  var d=I[LANG]; speak(d.a1+' '+d.a2+' '+d.a3);
+}
+function speakAngel(n){ speak(I[LANG]['a'+n]); }
+function startVoice(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var st=document.getElementById('status');
+  if(!SR){ st.textContent=I[LANG].noMic; return; }
+  var r=new SR(); r.lang=VOICE[LANG]; r.interimResults=false;
+  st.textContent=I[LANG].listening;
+  r.onresult=function(e){
+    var t=e.results[0][0].transcript;
+    var box=document.getElementById('msg'); box.value=(box.value?box.value+' ':'')+t;
+    st.textContent=I[LANG].heard;
+  };
+  r.onerror=function(){ st.textContent=I[LANG].noMic; };
+  r.start();
+}
+</script>
+</body>
+</html>
