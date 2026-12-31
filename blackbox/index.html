@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HYPERREALITY · BLACK BOX MARKET & KINGDOM OF SHELL CROWN PUZZLE (V10.1)</title>
+<title>HYPERREALITY · BLACK BOX MARKET & KINGDOM OF SHELL CROWN PUZZLE · 27 проектов</title>
 <style>
   :root {
     --obs-deep: #050507;
@@ -231,22 +231,17 @@
   .step-card h3 { color: var(--gold-bright); font-size: 14px; letter-spacing: 0.08em; margin-bottom: 8px; text-transform: uppercase; }
   .step-card p { font-size: 13px; color: var(--plat); }
 </style>
-</head>
+<style>
+body{background:#070709;color:#d5dce4;overflow-wrap:anywhere}header{background:#09090b}header .eyebrow a{color:#dbc18e;text-decoration:none}h1{font:normal clamp(38px,6vw,95px)/1.06 Georgia;letter-spacing:-.04em;text-transform:none;color:#eee;margin:14px auto}.entry{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;color:#f5e1b8;border:1px solid #816943;border-radius:32px;padding:12px 19px;margin:6px 6px 6px 0}.entry:hover{background:#30281b}.heroLinks{display:flex;justify-content:center;flex-wrap:wrap;margin:15px 0}.heroLinks .entry:first-child{color:#fff;border-color:#ad2337;background:#620c18}.finder{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}.finder input,.finder select{min-width:0;padding:13px;font-size:16px;border:1px solid #48484c;background:#111115;color:#efefef;border-radius:8px}.finder input{flex:1 1 200px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:15px}.room{display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:16px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(130deg,#17171a,#0a0a0d);border:1px solid #323238;color:#efefef;text-decoration:none;min-height:230px}.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.36;transition:transform .6s}.room:hover img{transform:scale(1.05)}.room:hover{border-color:#c5a46d}.room>*:not(img){position:relative;text-shadow:0 2px 6px #000}.room b{font:normal 28px/1.12 Georgia;letter-spacing:-.02em}.room small{color:#f3d9aa;letter-spacing:1px}.room span{font-size:14px;color:#ccc}.room[hidden]{display:none}.crown-hero>*{min-width:0}button{cursor:pointer}@media(max-width:680px){header{padding:22px 14px}main{padding:18px 14px}.nav-tabs{gap:6px}.tab-btn{font-size:11px;padding:11px}.entry{font-size:13px;padding:11px 14px}.finder select{max-width:100%}.finder input{flex-basis:100%}.vault-title{font-size:25px}.heroLinks{margin:8px 0}.room{min-height:185px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Black Box Market", "numberOfItems": 27}</script></head>
 <body>
-<header>
-  <div class="eyebrow">FALCON WORLD · NODE 0 · ЗАКОН ЕДИНОГО ОРГАНИЗМА · ВКУС АЛЕКСЕЯ (P19)</div>
-  <h1>BLACK BOX MARKET &amp; KINGDOM OF SHELL</h1>
-  <p class="subhead">Супермаркет интеллектуальной собственности (23 индивидуальные проектные комнаты P00–P22) · Пятичастная «Корона-Пазл» · Смысловой компилятор картинок по графам v10.1</p>
-  <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('crown', this)">1. Корона-Пазл: Kingdom of Shell (P06)</button>
-    <button class="tab-btn" onclick="switchTab('bbm', this)">2. Black Box Market: 23 Страницы Проектов</button>
-    <button class="tab-btn" onclick="switchTab('compiler', this)">3. Код Одной Кнопки и Графов Вкуса</button>
-  </div>
-</header>
+<header><div class="eyebrow"><a href="../index.html">← HYPERREALITY</a>　 /　 ВЕНА</div><h1>Black Box Market</h1><p class="subhead">27 авторских проектов Алексея Шерстобитова</p>
+<div class="heroLinks"><a class="entry" href="ferrari/index.html">Ferrari · Раскрыть цветок ↗</a><a class="entry" href="heavenly-corruption/index.html">Небесная коррупция · Слушать ↗</a></div>
+<div class="nav-tabs"><button class="tab-btn" onclick="navTo('kingdom')">Корона-пазл</button><button class="tab-btn active" onclick="navTo('key')">Все 27 комнат</button><button class="tab-btn" onclick="navTo('compiler')">Вкус Алексея</button></div></header>
 
 <main>
   <!-- TAB 1: P06 CROWN PUZZLE -->
-  <section id="tab-crown" class="section active">
+  <section id="tab-crown" class="section">
     <div class="crown-hero">
       <div class="crown-svg-box">
         <div class="eyebrow" style="margin-bottom:12px;">НАЖМИТЕ НА СВОЙ СЕГМЕНТ КОРОНЫ (ДОСТУП ПО ИНДИВИДУАЛЬНОМУ КЛЮЧУ L1)</div>
@@ -291,12 +286,7 @@
   </section>
 
   <!-- TAB 2: BLACK BOX MARKET 23 PROJECTS -->
-  <section id="tab-bbm" class="section">
-    <div class="bbm-layout">
-      <div class="project-list" id="proj-nav"></div>
-      <div class="proj-page" id="proj-view"></div>
-    </div>
-  </section>
+  <section id="tab-bbm" class="section active"><div class="finder"><input type="search" placeholder="Название, тема или P00–P26" aria-label="Поиск проектов" id="search"><select id="group" aria-label="Отрасль"><option value="">Все отрасли</option><option value="0">Цифровые системы</option><option value="1">Искусство</option><option value="2">Дизайн</option><option value="3">Сервисы</option><option value="4">Транспорт</option></select><span id="matches" aria-live="polite"></span><button class="tab-btn" id="reset">Сбросить</button></div><div class="tiles"><a data-group="0" class="room" href="rooms/p00.html"><small>P00　/　Цифровые системы</small><b>Memory OS и Одна Кнопка</b><span>Вчера вы выбрали эскиз. Сегодня вы открываете его вместе с решениями, которые к нему привели.</span><small>ВОЙТИ　↗</small></a><a data-group="1" class="room" href="rooms/p01.html"><small>P01　/　Искусство</small><b>Генеративная реальность</b><span>Как из одного замысла получаются книга, эксперимент и новая глава?</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p02.html"><small>P02　/　Цифровые системы</small><b>Structural Falcon D1-D128</b><span>Что именно проверила система перед тем, как назвать результат готовым?</span><small>ВОЙТИ　↗</small></a><a data-group="1" class="room" href="rooms/p03.html"><img data-crown="taste01" alt=""><small>P03　/　Искусство</small><b>Небесная коррупция (Центр исполнения желаний)</b><span>Желание попало в небесную канцелярию. Теперь у него есть регистрационный номер и ровно одна проблема. Оно всё ещё не исполнено.</span><small>ВОЙТИ　↗</small></a><a data-group="1" class="room" href="rooms/p04.html"><img data-crown="taste09" alt=""><small>P04　/　Искусство</small><b>Апокалипсис как искусство</b><span>Последний день мира в трёх музейных залах.</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p05.html"><small>P05　/　Цифровые системы</small><b>HyperReality 3D</b><span>Путешествие между проектами по объёмной карте.</span><small>ВОЙТИ　↗</small></a><a data-group="2" class="room" href="rooms/p06.html"><img data-crown="ferrari" alt=""><small>P06　/　Дизайн</small><b>Kingdom of Shell (Emirates A380 + Гиперкары + Отель)</b><span>На столе лежит маленькая модель дворца. Пока она выглядит как тарелка.</span><small>ВОЙТИ　↗</small></a><a data-group="2" class="room" href="rooms/p07.html"><img data-crown="bugatti" alt=""><small>P07　/　Дизайн</small><b>Ice Caviar</b><span>Как подать воду с церемонией подачи икры?</span><small>ВОЙТИ　↗</small></a><a data-group="3" class="room" href="rooms/p08.html"><img data-crown="pool07" alt=""><small>P08　/　Сервисы</small><b>Real Result Care</b><span>Гость возвращается в отель. В ванной его ждёт тот самый уход, который он выбрал в прошлый раз.</span><small>ВОЙТИ　↗</small></a><a data-group="1" class="room" href="rooms/p09.html"><small>P09　/　Искусство</small><b>Пазлбук</b><span>Один разворот даёт ключ к следующей главе.</span><small>ВОЙТИ　↗</small></a><a data-group="3" class="room" href="rooms/p10.html"><small>P10　/　Сервисы</small><b>Black Box Market</b><span>Сколько идеи показать до первой встречи?</span><small>ВОЙТИ　↗</small></a><a data-group="4" class="room" href="rooms/p11.html"><img data-crown="emirates" alt=""><small>P11　/　Транспорт</small><b>Reserve Air</b><span>Самолёт задержан. Какая из следующих стыковок окажется под угрозой?</span><small>ВОЙТИ　↗</small></a><a data-group="4" class="room" href="rooms/p12.html"><small>P12　/　Транспорт</small><b>Два авиахаба (Констанца - Севилья)</b><span>Два города на противоположных краях Европы работают как единое расписание.</span><small>ВОЙТИ　↗</small></a><a data-group="4" class="room" href="rooms/p13.html"><small>P13　/　Транспорт</small><b>Ночная доставка автобусами</b><span>Вечером посылка уезжает с рейсовым автобусом. Утром её получают в городе назначения.</span><small>ВОЙТИ　↗</small></a><a data-group="3" class="room" href="rooms/p14.html"><img data-crown="pool03" alt=""><small>P14　/　Сервисы</small><b>Коридор желаний</b><span>Вместо длинной анкеты гость выбирает одну из трёх дверей.</span><small>ВОЙТИ　↗</small></a><a data-group="3" class="room" href="rooms/p15.html"><small>P15　/　Сервисы</small><b>Страхование обещаний</b><span>Что должно произойти, чтобы обещание считалось исполненным?</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p16.html"><small>P16　/　Цифровые системы</small><b>Ортогональная верификация ИИ (Детектор лжи R = D XOR C)</b><span>Два одинаковых ответа могут быть одинаково неверны.</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p17.html"><small>P17　/　Цифровые системы</small><b>Data Router</b><span>Куда ушло разрешение, которое я только что дал?</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p18.html"><small>P18　/　Цифровые системы</small><b>Следствие и регуляторный аудит ИИ</b><span>Какие события можно восстановить по документам?</span><small>ВОЙТИ　↗</small></a><a data-group="2" class="room" href="rooms/p19.html"><img data-crown="lamborghini" alt=""><small>P19　/　Дизайн</small><b>Визуальная грамматика (Вкус Алексея)</b><span>Как передать скорость без единой эмблемы?</span><small>ВОЙТИ　↗</small></a><a data-group="2" class="room" href="rooms/p20.html"><img data-crown="hotel" alt=""><small>P20　/　Дизайн</small><b>Архитектурный музей (InterContinental Vienna Klimt)</b><span>Вена. На закате фасад складывается в мозаику Климта.</span><small>ВОЙТИ　↗</small></a><a data-group="3" class="room" href="rooms/p21.html"><small>P21　/　Сервисы</small><b>MIRA (Мои предпочтения)</b><span>Двое ищут место для ужина и видят только то, что выбрали оба.</span><small>ВОЙТИ　↗</small></a><a data-group="3" class="room" href="rooms/p22.html"><small>P22　/　Сервисы</small><b>Personal Angel — Личный ангел-хранитель</b><span>Как помочь близкому продолжить начатое, сохранив его право выбора?</span><small>ВОЙТИ　↗</small></a><a data-group="2" class="room" href="rooms/p23.html"><small>P23　/　Дизайн</small><b>Марсианский офис продаж</b><span>Что вы купили бы на Марсе первым? Здесь всё начинается с одного кирпича.</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p24.html"><small>P24　/　Цифровые системы</small><b>Клеточный API ДНК</b><span>Можно ли показать обмен сигналами в клетке как переписку?</span><small>ВОЙТИ　↗</small></a><a data-group="1" class="room" href="rooms/p25.html"><img data-crown="crown" alt=""><small>P25　/　Искусство</small><b>Купол · 288 плит</b><span>У каждой из 288 плит есть своя координата и свой голос.</span><small>ВОЙТИ　↗</small></a><a data-group="0" class="room" href="rooms/p26.html"><img data-crown="hero" alt=""><small>P26　/　Цифровые системы</small><b>Зеркальный глобус</b><span>Поверните мир на один проект.</span><small>ВОЙТИ　↗</small></a></div></section>
 
   <!-- TAB 3: GRAPH IMAGE ARCHITECTURE & ONE BUTTON -->
   <section id="tab-compiler" class="section">
@@ -370,7 +360,6 @@ const CROWN_DATA = {
   }
 };
 
-const PROJECTS = [{"code": "P00", "name": "Memory OS и Одна Кнопка", "lpr": "CTO / Chief AI Architect", "psych": "Эффект единого пульта без потерь памяти", "upgrade": "Дельта-шина <3 КБ + 7-осевой кодовый шлюз приёмки до показа владельцу", "mc_base": 48.0, "mc_upg": 91.5, "pass_upg": 99.8}, {"code": "P01", "name": "Генеративная реальность", "lpr": "Издательские дома / Научные фонды", "psych": "Карта связности 29 порядков масштаба", "upgrade": "Интерактивный навигатор [F]/[H]/[S] + исполняемые Python-тетради к главам", "mc_base": 44.1, "mc_upg": 90.3, "pass_upg": 99.7}, {"code": "P02", "name": "Structural Falcon D1-D128", "lpr": "CISO / Enterprise AI Governance", "psych": "Предсказуемая маршрутизация 128 классов сигналов", "upgrade": "Автоматический аудит EU AI Act ст. 14–15 с криптографическим журналом", "mc_base": 40.9, "mc_upg": 89.5, "pass_upg": 99.7}, {"code": "P03", "name": "Небесная коррупция (Центр исполнения желаний)", "lpr": "Head of Scripted Originals (Satel / Стриминги)", "psych": "Зеркало системных парадоксов эпохи ИИ", "upgrade": "Интерактивный тизер-пазл + библия сезона + аудио-антология EN/RU/DE", "mc_base": 50.1, "mc_upg": 91.1, "pass_upg": 99.8}, {"code": "P04", "name": "Апокалипсис как искусство", "lpr": "Музейные фонды / Luxury Fashion Houses", "psych": "Превентивная эстетическая разрядка страха", "upgrade": "Капсульная коллекция объектов + иммерсивная инсталляция 3 актов", "mc_base": 34.3, "mc_upg": 87.4, "pass_upg": 99.6}, {"code": "P05", "name": "HyperReality 3D", "lpr": "Институциональные партнёры портфеля", "psych": "Эффект присутствия внутри живой карты мира", "upgrade": "Интеграция 23 комнат Black Box Market с 3D-глобусом 8 гео-узлов", "mc_base": 46.1, "mc_upg": 91.0, "pass_upg": 99.8}, {"code": "P06", "name": "Kingdom of Shell (Emirates A380 + Гиперкары + Отель)", "lpr": "EVP Mobility & Convenience Shell / President Emirates / CEOs 3 автодомов", "psych": "Право первой коронации за $0 стартового CapEx (5 пазлов Короны)", "upgrade": "Пятичастная Корона-Пазл + ретрофит CMF в плановое ТО + посуда 3 домов + клуб 2 гостей", "mc_base": 47.3, "mc_upg": 92.4, "pass_upg": 99.9}, {"code": "P07", "name": "Ice Caviar", "lpr": "CEO LVMH Hospitality / Ultra-Luxury Hotels Gulf", "psych": "Ритуал абсолютной чистоты и прохлады пустыни", "upgrade": "Сменные хрустальные насадки-дозаторы + водный сомелье-паспорт источника", "mc_base": 38.1, "mc_upg": 88.6, "pass_upg": 99.5}, {"code": "P08", "name": "Real Result Care", "lpr": "Chief Innovation Officer L'Oréal / GM Отелей Вены", "psych": "Доказанный результат до и после вместо обещаний", "upgrade": "Калиброванная оптическая карта + рефил-подписка отельных сьютов", "mc_base": 43.1, "mc_upg": 90.2, "pass_upg": 99.7}, {"code": "P09", "name": "Пазлбук", "lpr": "Коллекционные издательства / EdTech", "psych": "Азарт сборки скрытого второго уровня смысла", "upgrade": "Связка печатных томов с цифровым ключом верификации глав в Black Box", "mc_base": 35.9, "mc_upg": 88.0, "pass_upg": 99.7}, {"code": "P10", "name": "Black Box Market", "lpr": "Управляющие партнёры фондов / Corp Dev (M&A)", "psych": "Покупка проверенного актива без риска утечки до сделки", "upgrade": "Трёхступенчатый шлюз L0 (интрига) -> L1 (психологический пазл) -> L2 (NDA + финмодель)", "mc_base": 45.0, "mc_upg": 91.7, "pass_upg": 99.8}, {"code": "P11", "name": "Reserve Air", "lpr": "COO / VP Network Operations Авиакомпаний", "psych": "Страховка расписания от простоя AOG без покупки лишнего флота", "upgrade": "Пул подписки SLA на A321XLR с динамическим перераспределением слотов", "mc_base": 40.3, "mc_upg": 88.9, "pass_upg": 99.7}, {"code": "P12", "name": "Два авиахаба (Констанца - Севилья)", "lpr": "Инфраструктурные операторы ЕС / Авиахабы", "psych": "Устойчивый мост Восток–Запад мимо закрытых зон NOTAM", "upgrade": "Симметричная пара Констанца — Севилья со стыковкой ночной наземной логистики", "mc_base": 32.9, "mc_upg": 86.4, "pass_upg": 99.4}, {"code": "P13", "name": "Ночная доставка автобусами", "lpr": "CEO FlixBus / Междугородние операторы ЕС", "psych": "Чистая маржа из уже оплаченного пустого багажного отсека ночью", "upgrade": "Стандартизированные смарт-контейнеры с пломбой и утренней выдачей в хабах", "mc_base": 42.2, "mc_upg": 89.7, "pass_upg": 99.7}, {"code": "P14", "name": "Коридор желаний", "lpr": "Директора по конверсии / Private Concierge", "psych": "Точное попадание в истинный мотив без анкетной усталости", "upgrade": "Дерево из 3 сценарных развилок с нулевым хранением лишних персональных данных", "mc_base": 36.9, "mc_upg": 88.0, "pass_upg": 99.6}, {"code": "P15", "name": "Страхование обещаний", "lpr": "InsurTech / Корпоративные юристы", "psych": "Защита от буквального искажения контрактов и пустых SLA", "upgrade": "Формальный верификатор условий исполнения с параметрическим триггером выплаты", "mc_base": 35.1, "mc_upg": 87.1, "pass_upg": 99.5}, {"code": "P16", "name": "Ортогональная верификация ИИ (Детектор лжи R = D XOR C)", "lpr": "Аудиторы ИИ / Регуляторный комплаенс", "psych": "Математическое отделение факта от правдоподобной галлюцинации", "upgrade": "Детектор R = D XOR C + эталонный пакет из 50 проверяемых задач Макнемара", "mc_base": 49.0, "mc_upg": 91.7, "pass_upg": 99.8}, {"code": "P17", "name": "Data Router", "lpr": "Enterprise Security / Архитекторы данных", "psych": "Суверенитет владельца над потоками данных без ручных токенов", "upgrade": "Серверный маршрутизатор согласия с мгновенным отзывом и журналом W3C PROV-O", "mc_base": 41.2, "mc_upg": 89.6, "pass_upg": 99.7}, {"code": "P18", "name": "Следствие и регуляторный аудит ИИ", "lpr": "Юридический архив (строго изолирован от продаж)", "psych": "Процессуальная чистота таймстемпов и первичных доказательств", "upgrade": "Полная ортогональная изоляция от коммерческих витрин L0/L1 Black Box Market", "mc_base": 50.9, "mc_upg": 90.9, "pass_upg": 99.8}, {"code": "P19", "name": "Визуальная грамматика (Вкус Алексея)", "lpr": "Креативные директора всех витрин портфеля", "psych": "Мгновенное считывание статуса ультра-люкса за 0,3 секунды", "upgrade": "Автоматический 7-осевой пиксельный компаратор + блокировка антивкуса в коде", "mc_base": 54.3, "mc_upg": 92.9, "pass_upg": 99.8}, {"code": "P20", "name": "Архитектурный музей (InterContinental Vienna Klimt)", "lpr": "Владельцы знаковых отелей Вены / Культурные фонды", "psych": "Превращение модернистского фасада в живую икону Климта", "upgrade": "Кинетические треугольные ламели день/ночь с энергосбережением фасада", "mc_base": 36.1, "mc_upg": 88.0, "pass_upg": 99.6}, {"code": "P21", "name": "MIRA (Мои предпочтения)", "lpr": "Приватный пользовательский контур (B2C)", "psych": "Достоинство и точное совпадение 1 AND 1 = 1 без раскрытия анкеты", "upgrade": "Слепое пересечение множеств (PSI) на 52 полях с нулевой утечкой при несовпадении", "mc_base": 44.0, "mc_upg": 90.2, "pass_upg": 99.8}, {"code": "P22", "name": "Personal Angel — Личный ангел-хранитель", "lpr": "Семья, близкий круг и доверенные партнёры", "psych": "Спокойствие, защита времени и аналитическая опора без перегрузки", "upgrade": "Гостевые контуры с трёхуровневой изоляцией и чистой голосовой подачей", "mc_base": 47.1, "mc_upg": 91.0, "pass_upg": 99.9}];
 
 function switchTab(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -390,7 +379,7 @@ function selectCrown(key) {
   document.getElementById('crown-detail').innerHTML = `
     <div>
       <span class="badge-lock">${d.badge}</span>
-      <h2 class="vault-title">${d.title}</h2>
+      <h2 class="vault-title">${d.title}</h2>${key==='ferrari'?'<a class="entry" href="ferrari/index.html">Раскрыть Тарелку-Цветок ↗</a>':'<a class="entry" href="kingdom-of-shell/index.html">Kingdom of Shell ↗</a>'}
       <p class="vault-meta">${d.lpr}</p>
       <div class="vault-block"><strong>Психологическая архитектура входа</strong>${d.psych}</div>
       <div class="vault-block"><strong>Связь со всем миром (Закон Единого Организма)</strong>${d.organism}</div>
@@ -402,41 +391,10 @@ function selectCrown(key) {
   `;
 }
 
-function renderProjects(selectedIndex = 0) {
-  const nav = document.getElementById('proj-nav');
-  nav.innerHTML = PROJECTS.map((p, idx) => `
-    <button class="proj-item ${idx === selectedIndex ? 'active' : ''}" onclick="renderProjects(${idx})">
-      <span class="proj-code">${p.code} · СТРАНИЦА BLACK BOX</span>
-      <span class="proj-name">${p.name}</span>
-    </button>
-  `).join('');
-  const p = PROJECTS[selectedIndex];
-  document.getElementById('proj-view').innerHTML = `
-    <span class="badge-lock">BLACK BOX MARKET · ИНДИВИДУАЛЬНАЯ КОМНАТА ПРОЕКТА ${p.code} · TIER L0 → L1 → NDA</span>
-    <h2 class="vault-title">${p.code} — ${p.name}</h2>
-    <p class="vault-meta">Целевой адресат (ЛПР): ${p.lpr}</p>
-    <div class="metric-row">
-      <div class="metric-box">
-        <div class="metric-val">${p.mc_base} → ${p.mc_upg}</div>
-        <div class="metric-lbl">Индекс синтетического теста (10 000 прогонов)</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">${p.pass_upg}%</div>
-        <div class="metric-lbl">Доля устойчивых сценариев после апгрейда V10</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-val">P19 · 1 = 1</div>
-        <div class="metric-lbl">Визуальный замок: Обсидиан / Платина / Золото 24K</div>
-      </div>
-    </div>
-    <div class="vault-block"><strong>Психологический триггер страницы для ЛПР</strong>${p.psych}</div>
-    <div class="vault-block"><strong>Архитектурное усиление V10 и связь с Единым Организмом мира</strong>${p.upgrade}. Проект сцеплен с научным ядром P01 (Разделы 1–9) и исключает отрицательную системную рефлексию на среду и человека.</div>
-    <div class="vault-block"><strong>Режим раскрытия в Супермаркете Идей (Bounded Disclosure)</strong>Уровень L0 показывает подтверждённый масштаб ценности и стресс-тест без утечки ноу-хау; уровень L1 открывает персональный отраслевой пазл для верифицированного ЛПР; уровень L2 передаёт полную финансово-техническую документацию после подписания NDA.</div>
-  `;
-}
-
-selectCrown('shell');
-renderProjects(6); // Start on P06 Kingdom of Shell in BBM view as well
-</script>
-</body>
-</html>
+const input=document.querySelector('#search'),sel=document.querySelector('#group'),rooms=[...document.querySelectorAll('.room')];
+function filterRooms(){let q=input.value.trim().toLowerCase().replaceAll('ё','е'),n=0;rooms.forEach((a,i)=>{let hit=(a.textContent+' '+['','','','heavenly corruption','','','феррари ferrari','','real result care','','','','','','','','north star','','','','','','','марс','днк','288','глобус'][i]).toLowerCase().replaceAll('ё','е').includes(q);a.hidden=!hit||(sel.value!==''&&sel.value!==a.dataset.group);if(!a.hidden)n++});document.getElementById('matches').textContent=n?n+' из 27':'Совпадений нет'}
+input.oninput=sel.onchange=filterRooms;document.querySelector('#reset').onclick=()=>{input.value=sel.value='';filterRooms()};filterRooms();
+function navTo(k){if(location.hash==='#'+k)show();else location.hash=k}
+function show(){let k=location.hash.slice(1);if(k==='heaven')return location.replace('heavenly-corruption/index.html');let i=k==='kingdom'?0:k==='compiler'?2:1;switchTab(['crown','bbm','compiler'][i],document.querySelectorAll('.nav-tabs button')[i])}
+onhashchange=show;selectCrown('shell');show()
+</script><script src="/assets/crown.js"></script></body></html>
