@@ -1,0 +1,177 @@
+{
+  "name": "HyperReality · Black Box Market",
+  "edition": "Falcon · восстановленная сборка",
+  "pages": [
+    "/index.html",
+    "/blackbox/index.html",
+    "/blackbox/ferrari/index.html",
+    "/blackbox/heavenly-corruption/index.html",
+    "/blackbox/kingdom-of-shell/index.html",
+    "/real-result-care/index.html",
+    "/north-star/index.html",
+    "/blackbox/rooms/p00.html",
+    "/blackbox/rooms/p01.html",
+    "/blackbox/rooms/p02.html",
+    "/blackbox/rooms/p03.html",
+    "/blackbox/rooms/p04.html",
+    "/blackbox/rooms/p05.html",
+    "/blackbox/rooms/p06.html",
+    "/blackbox/rooms/p07.html",
+    "/blackbox/rooms/p08.html",
+    "/blackbox/rooms/p09.html",
+    "/blackbox/rooms/p10.html",
+    "/blackbox/rooms/p11.html",
+    "/blackbox/rooms/p12.html",
+    "/blackbox/rooms/p13.html",
+    "/blackbox/rooms/p14.html",
+    "/blackbox/rooms/p15.html",
+    "/blackbox/rooms/p16.html",
+    "/blackbox/rooms/p17.html",
+    "/blackbox/rooms/p18.html",
+    "/blackbox/rooms/p19.html",
+    "/blackbox/rooms/p20.html",
+    "/blackbox/rooms/p21.html",
+    "/blackbox/rooms/p22.html",
+    "/blackbox/rooms/p23.html",
+    "/blackbox/rooms/p24.html",
+    "/blackbox/rooms/p25.html",
+    "/blackbox/rooms/p26.html"
+  ],
+  "rooms": [
+    {
+      "id": "P00",
+      "title": "Memory OS и Одна Кнопка",
+      "url": "/blackbox/rooms/p00.html"
+    },
+    {
+      "id": "P01",
+      "title": "Генеративная реальность",
+      "url": "/blackbox/rooms/p01.html"
+    },
+    {
+      "id": "P02",
+      "title": "Structural Falcon D1-D128",
+      "url": "/blackbox/rooms/p02.html"
+    },
+    {
+      "id": "P03",
+      "title": "Небесная коррупция (Центр исполнения желаний)",
+      "url": "/blackbox/rooms/p03.html"
+    },
+    {
+      "id": "P04",
+      "title": "Апокалипсис как искусство",
+      "url": "/blackbox/rooms/p04.html"
+    },
+    {
+      "id": "P05",
+      "title": "HyperReality 3D",
+      "url": "/blackbox/rooms/p05.html"
+    },
+    {
+      "id": "P06",
+      "title": "Kingdom of Shell (Emirates A380 + Гиперкары + Отель)",
+      "url": "/blackbox/rooms/p06.html"
+    },
+    {
+      "id": "P07",
+      "title": "Ice Caviar",
+      "url": "/blackbox/rooms/p07.html"
+    },
+    {
+      "id": "P08",
+      "title": "Real Result Care",
+      "url": "/blackbox/rooms/p08.html"
+    },
+    {
+      "id": "P09",
+      "title": "Пазлбук",
+      "url": "/blackbox/rooms/p09.html"
+    },
+    {
+      "id": "P10",
+      "title": "Black Box Market",
+      "url": "/blackbox/rooms/p10.html"
+    },
+    {
+      "id": "P11",
+      "title": "Reserve Air",
+      "url": "/blackbox/rooms/p11.html"
+    },
+    {
+      "id": "P12",
+      "title": "Два авиахаба (Констанца - Севилья)",
+      "url": "/blackbox/rooms/p12.html"
+    },
+    {
+      "id": "P13",
+      "title": "Ночная доставка автобусами",
+      "url": "/blackbox/rooms/p13.html"
+    },
+    {
+      "id": "P14",
+      "title": "Коридор желаний",
+      "url": "/blackbox/rooms/p14.html"
+    },
+    {
+      "id": "P15",
+      "title": "Страхование обещаний",
+      "url": "/blackbox/rooms/p15.html"
+    },
+    {
+      "id": "P16",
+      "title": "Ортогональная верификация ИИ (Детектор лжи R = D XOR C)",
+      "url": "/blackbox/rooms/p16.html"
+    },
+    {
+      "id": "P17",
+      "title": "Data Router",
+      "url": "/blackbox/rooms/p17.html"
+    },
+    {
+      "id": "P18",
+      "title": "Следствие и регуляторный аудит ИИ",
+      "url": "/blackbox/rooms/p18.html"
+    },
+    {
+      "id": "P19",
+      "title": "Визуальная грамматика (Вкус Алексея)",
+      "url": "/blackbox/rooms/p19.html"
+    },
+    {
+      "id": "P20",
+      "title": "Архитектурный музей (InterContinental Vienna Klimt)",
+      "url": "/blackbox/rooms/p20.html"
+    },
+    {
+      "id": "P21",
+      "title": "MIRA (Мои предпочтения)",
+      "url": "/blackbox/rooms/p21.html"
+    },
+    {
+      "id": "P22",
+      "title": "Personal Angel — Личный ангел-хранитель",
+      "url": "/blackbox/rooms/p22.html"
+    },
+    {
+      "id": "P23",
+      "title": "Марсианский офис продаж",
+      "url": "/blackbox/rooms/p23.html"
+    },
+    {
+      "id": "P24",
+      "title": "Клеточный API ДНК",
+      "url": "/blackbox/rooms/p24.html"
+    },
+    {
+      "id": "P25",
+      "title": "Купол · 288 плит",
+      "url": "/blackbox/rooms/p25.html"
+    },
+    {
+      "id": "P26",
+      "title": "Зеркальный глобус",
+      "url": "/blackbox/rooms/p26.html"
+    }
+  ]
+}
